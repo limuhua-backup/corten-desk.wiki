@@ -8,6 +8,11 @@ A self-hosted web console for RustDesk servers, with a native in-browser client.
 - [Single Sign-On (OIDC)](Single-Sign-On-(OIDC)) — console and RustDesk client sign-in via your identity provider
 - [Two-Factor Authentication](Two-Factor-Authentication) — TOTP and recovery codes
 
+## Installing
+
+- [Install with Docker](Install-with-Docker) — the published image, Compose with MySQL, TLS and the web-client bridge
+- [Install on a VM](Install-on-a-VM) — nginx + php-fpm + MySQL, no Docker
+
 ## Operations
 
 - [How to Upgrade](How-to-Upgrade) — Docker and manual installs
