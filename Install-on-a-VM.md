@@ -28,6 +28,11 @@ sudo apt install -y nginx mysql-server git unzip \
 If your distribution ships an older PHP, add a PPA (Ubuntu: `ondrej/php`) or use
 the Docker image instead.
 
+The RustDesk server is a prerequisite, not part of this install. If you do not
+have one, or yours is only half-working, see
+[RustDesk server in Docker](RustDesk-Server-in-Docker) — hbbs and hbbr from
+scratch, every port, and where the key comes from.
+
 ## 1. Database
 
 ```sql

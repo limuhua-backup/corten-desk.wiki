@@ -11,6 +11,7 @@ A self-hosted web console for RustDesk servers, with a native in-browser client.
 
 ## Installing
 
+- [RustDesk server in Docker](RustDesk-Server-in-Docker) — the prerequisite: hbbs and hbbr from scratch, every port, and the key
 - [Install with Docker](Install-with-Docker) — the published image, Compose with MySQL, TLS and the web-client bridge
 - [Install on a VM](Install-on-a-VM) — nginx + php-fpm + MySQL, no Docker
 - [Reverse proxy and TLS](Reverse-Proxy-and-TLS) — Caddy, Traefik and nginx examples, the WebSocket paths, and trusted proxies
