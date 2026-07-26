@@ -61,8 +61,8 @@ console.example.com {
 ```
 
 Remember the web client also needs `/ws/id` and `/ws/relay` proxied with
-WebSocket upgrade headers — see [Install with Docker](Install-with-Docker) or
-[Install on a VM](Install-on-a-VM).
+WebSocket upgrade headers. Full configs for Caddy, Traefik and nginx are in
+[Reverse proxy and TLS](Reverse-Proxy-and-TLS).
 
 **An internal CA.** If you already run one — AD Certificate Services, `step-ca`,
 Smallstep — issue from it. The CA root is usually already trusted on managed

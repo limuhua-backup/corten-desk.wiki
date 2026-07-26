@@ -210,7 +210,8 @@ the client's `--assign` flag.
 If something else terminates TLS and forwards to this VM over plain HTTP, the
 app honours `X-Forwarded-*` headers already. Set `APP_URL` to the public HTTPS
 URL and `SESSION_SECURE_COOKIE=true`. If your proxy sits outside the private
-address ranges, set `TRUSTED_PROXIES` in `.env` to its address.
+address ranges, set `TRUSTED_PROXIES` in `.env` to its address — see
+[Reverse proxy and TLS](Reverse-Proxy-and-TLS).
 
 ## Upgrading
 

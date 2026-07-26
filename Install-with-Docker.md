@@ -154,6 +154,9 @@ console.example.com {
 }
 ```
 
+Traefik labels, an nginx server block, and what `TRUSTED_PROXIES` is actually
+for: [Reverse proxy and TLS](Reverse-Proxy-and-TLS).
+
 ## Pointing devices at the console
 
 On each RustDesk client, **Settings → Network**: set ID Server, Relay Server,
