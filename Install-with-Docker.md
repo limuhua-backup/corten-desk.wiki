@@ -115,7 +115,7 @@ docker compose logs -f cortendesk
 | `CORTENDESK_ID_SERVER` | — | `host:21116`. Also the default host for the ws bridge. |
 | `CORTENDESK_RELAY_SERVER` | — | `host:21117`. |
 | `CORTENDESK_PUBLIC_KEY` | — | Contents of `id_ed25519.pub`. |
-| `CORTENDESK_NATIVE_WEBCLIENT` | `false` | Enables the in-browser client. |
+| `CORTENDESK_NATIVE_WEBCLIENT` | `true` | Enables the in-browser client. Set `false` to hide it. |
 | `CORTENDESK_WS_ID_URL` / `CORTENDESK_WS_RELAY_URL` | — | `wss://` URLs your proxy exposes. Browsers refuse `ws://` from an HTTPS page. |
 | `RUSTDESK_WS_HOST` | host of `CORTENDESK_ID_SERVER` | Override only if hbbs/hbbr are reachable at a different address from inside the container. |
 | `CORTENDESK_ADMIN_USER` | `admin` | First-boot account only. |
