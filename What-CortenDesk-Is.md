@@ -54,7 +54,7 @@ can ask a device to close one, but cannot itself see or intercept their contents
 
 ## Licence
 
-AGPL-3.0.
+AGPL-3.0. Aligned with RustDesk.
 
 ## Next
 
