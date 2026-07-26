@@ -3,9 +3,9 @@
 A self-hosted web console for open-source RustDesk servers, with a native
 in-browser client.
 
-<img width="100%" alt="CortenDesk - A Rust Desk Pro Console Alternative made entriely for the Open Source Rust Desk Server, API Relay and Client hbbs/hbbr" src="https://github.com/user-attachments/assets/7eb7ad86-48f5-42ea-b2d6-662a2a8a1dab" />
+<img width="100%" alt="CortenDesk - A Rust Desk Pro Console Alternative made entriely for the Open Source Rust Desk Server, API Relay and Client hbbs/hbbr" src="https://github.com/user-attachments/assets/7eb7ad86-48f5-42ea-b2d6-662a2a8a1dab" />  
 
-CortenDesk does not replace `hbbs`/`hbbr`. It runs alongside them and speaks the same HTTP API stock RustDesk clients already use, so you point clients at it as their **API Server** — no patched client, no fork.
+<br>CortenDesk does not replace `hbbs`/`hbbr`. It runs alongside them and speaks the same HTTP API stock RustDesk clients already use, so you point clients at it as their **API Server** — no patched client, no fork.
 
 **New here?** [What CortenDesk is](What-CortenDesk-Is) covers what it does, what
 it needs, and what it deliberately leaves to the RustDesk server.
