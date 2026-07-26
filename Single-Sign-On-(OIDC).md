@@ -59,9 +59,14 @@ both ways in. Only accounts created by the provider are password-less.
 **Disable password sign-in** hides the username and password form so SSO is the
 only way in.
 
-It takes effect only while SSO is enabled and configured. If the provider
-becomes unreachable or SSO is switched off, password sign-in comes back by
-itself — a broken provider cannot lock you out of your own console.
+It takes effect only while SSO is enabled **and configured** — meaning the
+discovery URL, client ID and client secret are all present. Switch SSO off, or
+clear any of those, and the password form returns by itself.
+
+Be clear about the limit of that: it is a check on the stored configuration, not
+on the provider. A provider that is **down, unreachable or rejecting requests
+while its settings remain filled in does not bring password sign-in back**. For
+that case, use the environment override below.
 
 If you need to force it off from the shell:
 

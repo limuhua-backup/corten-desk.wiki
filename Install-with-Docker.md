@@ -6,8 +6,8 @@ client, and a WebSocket bridge to your RustDesk server. It listens on **8080**.
 Images are published on every release:
 
 ```bash
-docker pull marcpope/cortendesk:0.9.0
-docker pull ghcr.io/marcpope/cortendesk:0.9.0
+docker pull marcpope/cortendesk:0.9.6
+docker pull ghcr.io/marcpope/cortendesk:0.9.6
 ```
 
 `latest` and the `<major>.<minor>` tag (e.g. `0.9`) move only on stable
@@ -41,7 +41,7 @@ docker run -d --name cortendesk \
   -e CORTENDESK_ID_SERVER=hbbs.example.com:21116 \
   -e CORTENDESK_RELAY_SERVER=hbbs.example.com:21117 \
   -e CORTENDESK_PUBLIC_KEY="<contents of id_ed25519.pub>" \
-  marcpope/cortendesk:0.9.0
+  marcpope/cortendesk:0.9.6
 ```
 
 Open <http://localhost:8080> and sign in as **admin / changeme**. Change that
@@ -54,7 +54,7 @@ Good enough to evaluate. For anything real, use MySQL.
 ```yaml
 services:
   cortendesk:
-    image: marcpope/cortendesk:0.9.0
+    image: marcpope/cortendesk:0.9.6
     ports:
       - "8080:8080"
     environment:

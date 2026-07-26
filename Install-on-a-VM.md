@@ -55,7 +55,7 @@ composer install --no-dev --optimize-autoloader
 `main` always equals the latest release. To pin a version:
 
 ```bash
-git checkout v0.9.0
+git checkout v0.9.6
 ```
 
 ## 3. Configure
