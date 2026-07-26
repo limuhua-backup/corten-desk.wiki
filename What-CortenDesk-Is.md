@@ -16,7 +16,7 @@ It gives you a management layer over a RustDesk deployment you already run:
 - a REST API for automation, and support for unattended deployment
 - an in-browser client with video, audio, clipboard and file transfer
 
-<img src="images/dashboard-overview.jpg" alt="CortenDesk Overview dashboard showing fleet statistics, a connections chart and a device platform breakdown" width="75%">
+<img src="images/dashboard-overview.jpg" alt="CortenDesk Overview dashboard showing fleet statistics, a connections chart and a device platform breakdown" width="100%">
 
 ## What it is not
 

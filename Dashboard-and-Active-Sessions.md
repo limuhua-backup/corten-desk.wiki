@@ -3,7 +3,7 @@
 The Overview screen is the console's landing page. It refreshes by polling — no
 websockets are involved, so it works through any proxy that passes ordinary HTTP.
 
-<img src="images/dashboard-overview.jpg" alt="CortenDesk Overview dashboard with stat tiles for devices, online count, users, sessions and alarms, plus a connections chart and platform breakdown" width="75%">
+<img src="images/dashboard-overview.jpg" alt="CortenDesk Overview dashboard with stat tiles for devices, online count, users, sessions and alarms, plus a connections chart and platform breakdown" width="100%">
 
 ## Stat tiles
 
@@ -25,7 +25,7 @@ preceding period.
 Sessions currently open across the fleet, with the device, the peer that
 connected, and when it started.
 
-<img src="images/dashboard-active-sessions.jpg" alt="Active Sessions panel listing connections open right now, beside client version share and recent security alerts" width="75%">
+<img src="images/dashboard-active-sessions.jpg" alt="Active Sessions panel listing connections open right now, beside client version share and recent security alerts" width="100%">
 
 ### Ending a session
 

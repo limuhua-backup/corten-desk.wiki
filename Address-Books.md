@@ -4,7 +4,7 @@ Address books are the peer lists RustDesk clients sync. CortenDesk implements
 both the modern multi-address-book API and the legacy single-book API, so old and
 current clients both work against the same data.
 
-<img src="images/address-books.jpg" alt="Address Books screen with a shared book selected, showing its coloured tags and peer entries" width="75%">
+<img src="images/address-books.jpg" alt="Address Books screen with a shared book selected, showing its coloured tags and peer entries" width="100%">
 
 ## Personal and shared books
 

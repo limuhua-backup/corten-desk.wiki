@@ -6,13 +6,13 @@ on their next heartbeat.
 
 The console calls them **Strategies**, matching RustDesk's own terminology.
 
-<img src="images/strategies-list.jpg" alt="Strategies screen listing two policies with their option counts, assignment counts and enabled state" width="75%">
+<img src="images/strategies-list.jpg" alt="Strategies screen listing two policies with their option counts, assignment counts and enabled state" width="100%">
 
 ## Creating one
 
 **Strategies → New Strategy.** Options are grouped:
 
-<img src="images/strategy-editor.jpg" alt="Add Strategy dialog showing the name and note fields, the Enabled, Default and Enforce toggles, and the start of the Permissions section where each control can be left unmanaged" width="75%">
+<img src="images/strategy-editor.jpg" alt="Add Strategy dialog showing the name and note fields, the Enabled, Default and Enforce toggles, and the start of the Permissions section where each control can be left unmanaged" width="100%">
 
 - **Permissions** — keyboard, clipboard, file transfer, audio, camera,
   terminal, tunnel, remote restart, recording, block input, privacy mode,
