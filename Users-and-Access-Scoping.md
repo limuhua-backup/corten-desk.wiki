@@ -4,6 +4,8 @@ Console accounts sign in with a **username**, not an email address. Email is
 optional per user, but without one that person cannot receive an invitation, a
 password reset, or an emailed sign-in code.
 
+<img src="images/users-list.jpg" alt="Users screen listing console accounts with their user group, assigned role, status and device count" width="75%">
+
 ## Account types
 
 | | |

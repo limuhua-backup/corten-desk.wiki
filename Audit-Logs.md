@@ -2,6 +2,8 @@
 
 Five log screens, under **Logs**. All of them filter and export to CSV.
 
+<img src="images/logs-connections.jpg" alt="Connection Log listing remote sessions with the controlled device, operator, type, IP address and duration" width="75%">
+
 | Screen | What it records | Source |
 |---|---|---|
 | **Connections** | Remote sessions: who connected to which device, when, and when it closed | Reported by the RustDesk client |
@@ -19,6 +21,8 @@ administrator activity, so they are held one level higher. See
 
 Alarms come from two places. The RustDesk client reports its own security events,
 and the console raises its own for sign-in abuse.
+
+<img src="images/logs-alarms.jpg" alt="Alarm Log showing console brute force and password spraying events alongside client-reported alarms, each with severity and details" width="75%">
 
 Reported by clients:
 

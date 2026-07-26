@@ -3,6 +3,8 @@
 A role is a permission matrix over the console. It lets you hand someone the
 Users screen, or the logs, without making them a full administrator.
 
+<img src="images/roles-list.jpg" alt="Roles screen showing two roles and the console areas each one grants, at View or Manage level" width="75%">
+
 Roles control **what a user can do**. They do not control **which devices a user
 sees** — that is [access scoping](Users-and-Access-Scoping), and the two are
 deliberately separate. Granting the Devices area does not widen anyone's fleet.

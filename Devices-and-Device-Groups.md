@@ -4,6 +4,8 @@ Every machine running a RustDesk client that points at CortenDesk as its **API
 Server** appears here. Devices register themselves — you do not add them by hand,
 though you can pre-register one before it ever connects.
 
+<img src="images/devices-list.jpg" alt="CortenDesk Devices screen listing a fleet with online status, device group, owner, client version and last-seen time" width="75%">
+
 ## How a device appears
 
 The client sends a heartbeat to CortenDesk roughly every 15 seconds, and a
@@ -42,6 +44,8 @@ desktop client. The web client is launched from the same row.
 
 Device groups are folders **and** the unit of access control. A device belongs to
 at most one group.
+
+<img src="images/device-groups.jpg" alt="Groups screen showing device groups, each acting as a folder with a device count" width="75%">
 
 Access is granted two ways:
 

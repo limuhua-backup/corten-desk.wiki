@@ -6,6 +6,8 @@ immediately, without a restart.
 Settings stored here override the equivalent environment variable. Environment
 variables set the initial value; the database is the source of truth afterwards.
 
+<img src="images/settings-server.jpg" alt="Settings screen on the Server tab, showing ID server, relay server, public key and build installers URL fields" width="75%">
+
 ## Client Setup
 
 Read-only. Shows the exact **ID Server** and **Relay Server** values to enter in
