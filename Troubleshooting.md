@@ -31,13 +31,14 @@ devices appear to bounce.
 
 Work through these in order.
 
-1. **Are you on HTTPS?** The in-browser client cannot work over plain `http://`.
-   WebCodecs and Web Crypto are both restricted to secure contexts, so the
-   browser blocks them. `http://localhost` is exempt. This is browser policy and
-   there is no workaround. See [Web client requires
+1. **Do the WebSocket URLs match the page's scheme?**
+   `CORTENDESK_WS_ID_URL` and `CORTENDESK_WS_RELAY_URL` must be reachable **from
+   the browser**, not from the container, and must be `wss://` on an HTTPS
+   console — a browser refuses `ws://` from an HTTPS page as mixed content. Over
+   plain HTTP, use `ws://`. HTTPS itself is not required; see [Web client and
    HTTPS](Web-Client-Requires-HTTPS).
-2. **Are the `wss://` URLs right?** They must be reachable **from the browser**,
-   not from the container. See [Reverse proxy and TLS](Reverse-Proxy-and-TLS).
+2. **Is the proxy reachable from the browser?** See [Reverse proxy and
+   TLS](Reverse-Proxy-and-TLS).
 3. **Does your proxy forward WebSocket upgrades** on `/ws/id` and `/ws/relay`?
 4. **Check the browser console** for a mixed-content or upgrade error — it names
    the failure directly.

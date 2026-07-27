@@ -237,8 +237,9 @@ behind the console's bridge or your own proxy.
 If the console is served over HTTPS, browsers refuse a plain `ws://` connection
 from the page, so `CORTENDESK_WS_ID_URL` and `CORTENDESK_WS_RELAY_URL` must be
 `wss://` URLs on a hostname your proxy terminates. That is the whole of
-[Reverse proxy and TLS](Reverse-Proxy-and-TLS), including why the in-browser
-client cannot work over plain HTTP at all.
+[Reverse proxy and TLS](Reverse-Proxy-and-TLS). Over plain HTTP use `ws://`
+instead — the in-browser client runs either way, at reduced video quality
+without TLS.
 
 ## Check it works
 
