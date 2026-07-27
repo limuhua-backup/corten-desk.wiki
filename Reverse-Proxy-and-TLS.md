@@ -318,7 +318,7 @@ secure context, so the handshake fails before the session opens. Getting a
 trusted certificate is the entire fix.
 
 Details and the options for internal networks that have no public DNS:
-[Web client requires HTTPS](Web-Client-Requires-HTTPS).
+[Web client and HTTPS](Web-Client-Requires-HTTPS).
 
 ## Troubleshooting
 
@@ -345,4 +345,4 @@ proxy is not in the trusted list — see [Trusted proxies](#trusted-proxies).
 **Certificate issuance fails.** For HTTP-01, port 80 must be open from the
 internet and DNS must already point here. If neither is possible, use a DNS-01
 challenge instead — covered in
-[Web client requires HTTPS](Web-Client-Requires-HTTPS).
+[Web client and HTTPS](Web-Client-Requires-HTTPS).

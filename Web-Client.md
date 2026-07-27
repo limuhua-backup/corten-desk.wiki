@@ -8,16 +8,14 @@ rendezvous, relay, NaCl handshake, login — not a WASM port of the desktop clie
 
 ## Requirements
 
-**HTTPS is mandatory.** Both WebCodecs (`VideoDecoder`) and Web Crypto
-(`crypto.subtle`) are restricted to secure contexts, so browsers block them over
-plain `http://`. This is browser policy, not a CortenDesk setting, and cannot be
-worked around in JavaScript.
+**HTTPS is recommended, not required.** Over HTTPS the client uses WebCodecs and
+can decode VP8, VP9, H.264, H.265 and AV1 with hardware acceleration. WebCodecs
+is restricted to secure contexts, so over plain `http://` the client falls back
+to H.264 through Media Source Extensions, which is not. The fallback is
+automatic; it is limited to H.264 and reports no per-frame statistics.
 
-`http://localhost` counts as a secure context, so local evaluation works.
-
-The console itself is perfectly usable over plain HTTP — only the in-browser
-client needs TLS. See [Web client requires
-HTTPS](Web-Client-Requires-HTTPS).
+`http://localhost` counts as a secure context, so local evaluation gets the full
+path. See [Web client and HTTPS](Web-Client-Requires-HTTPS).
 
 You also need the `wss://` bridge to your RustDesk server's WebSocket ports
 reachable from the browser. See [Reverse proxy and
@@ -58,7 +56,7 @@ exactly as it does for the desktop client.
 
 ## Related
 
-- [Web client requires HTTPS](Web-Client-Requires-HTTPS)
+- [Web client and HTTPS](Web-Client-Requires-HTTPS)
 - [Reverse proxy and TLS](Reverse-Proxy-and-TLS)
 - [Strategies (device policies)](Strategies-(Device-Policies))
 - [Troubleshooting](Troubleshooting)

@@ -1,39 +1,53 @@
-# Web client: why it requires HTTPS
+# Web client and HTTPS
 
-The in-browser client does not work over plain `http://`. This is a browser
-restriction, not a CortenDesk setting, and it cannot be worked around in
-JavaScript. The console itself is fine over HTTP — only the web client is
-affected.
+**The web client works over plain `http://`.** Earlier releases refused to run
+without HTTPS, and this page previously said that could not be changed. That was
+wrong, and 1.0 fixes it.
 
-## What you see
+HTTPS is still the better experience, and the difference is worth understanding
+before choosing.
 
-Over plain HTTP the browser console shows something like:
+## What you get either way
 
-```
-Uncaught (in promise) TypeError: Cannot read properties of undefined (reading 'digest')
-```
+| | HTTPS (or `localhost`) | Plain HTTP |
+|---|---|---|
+| Video | VP8, VP9, H.264, H.265, AV1 via WebCodecs | H.264 only, via Media Source Extensions |
+| Hardware decoding | Yes | Depends on the browser's own H.264 pipeline |
+| Per-frame statistics | Codec, FPS, bitrate, dropped frames | Not reported |
+| Keyboard, mouse, file transfer, chat | Yes | Yes |
+| Clipboard sync | Yes | Restricted by the browser |
 
-or a WebSocket error before the session opens. Since 0.9.3 the client says so
-directly instead, on the connect screen.
+The fallback is automatic. Nothing to configure and no separate URL — the client
+detects what the browser allows and picks the path.
 
-## Why
+## Why the difference exists
 
-Browsers restrict certain APIs to a **secure context** — HTTPS, or `localhost`.
-The web client is built on two of them:
+Browsers restrict some APIs to a **secure context** — HTTPS, or `localhost`.
+Two mattered here:
 
 - **`crypto.subtle`** (Web Crypto) — the login handshake hashes with SHA-256.
-- **`VideoDecoder`** ([WebCodecs](https://developer.mozilla.org/en-US/docs/Web/API/VideoDecoder)) — the entire video pipeline.
+- **`VideoDecoder`** ([WebCodecs](https://developer.mozilla.org/en-US/docs/Web/API/VideoDecoder)) — the full-quality video pipeline.
 
-Outside a secure context both are simply absent. `window.isSecureContext` is
-`false`, and the handshake fails first because it runs first.
+Neither turned out to be a hard wall:
 
-**A JavaScript crypto fallback would not help.** It is a reasonable idea — and
-CortenDesk already bundles libsodium and TweetNaCl, so the hash could be swapped
-in an afternoon — but the decoder cannot be polyfilled. Doing it would move the
-failure from the login to the video and change nothing for the operator.
+- The hash never needed Web Crypto. SHA-256 is small and well specified, and the
+  client now carries its own implementation.
+- Video does need a decoder, but WebCodecs is not the only one. **Media Source
+  Extensions is not secure-context gated**, and any browser that can play an MP4
+  can decode H.264 through it. The client muxes the incoming H.264 stream into
+  fragmented MP4 and hands it to a `<video>` element.
 
-Clipboard sync and file transfer are also secure-context APIs, so they degrade
-over HTTP too.
+The cost is real — one codec instead of five, and no per-frame numbers, because
+on that path nothing in the client ever sees an individual frame.
+
+## Should you still use HTTPS?
+
+Yes, where you can. Better codec choice, hardware decoding, working clipboard
+sync, and the ordinary reasons an admin console should be encrypted: the session
+carries keystrokes and screen contents whichever path renders them.
+
+The fallback is for where TLS genuinely is not available — an isolated LAN, a
+temporary deployment, a machine you cannot install a certificate on.
 
 ## Getting HTTPS on an internal network
 
@@ -69,33 +83,19 @@ Smallstep — issue from it. The CA root is usually already trusted on managed
 machines, which is what makes this painless where it applies and painful where
 it does not.
 
-**Chrome enterprise policy, for a managed fleet.** If deploying certificates is
-genuinely not an option, Chrome and Edge can be told to treat a specific origin
-as trustworthy via the
-[`OverrideSecurityRestrictionsOnInsecureOrigin`](https://chromeenterprise.google/policies/#OverrideSecurityRestrictionsOnInsecureOrigin)
-policy, pushed by GPO or MDM. Set it to your console's origin and the browser
-grants a secure context over HTTP.
-
-This is a real option for a locked-down internal fleet, and it is the only one
-that requires no certificate at all. It is also a deliberate weakening of a
-browser security boundary for that origin, so it is worth understanding rather
-than pasting.
-
 **Tailscale, or a similar overlay.** Tailscale issues trusted certificates for
 its own hostnames and needs no public DNS or open ports, which suits a clinic or
 office network well.
 
-## What does not work
+## Notes
 
-- A self-signed certificate that has not been installed on each client.
-- Clicking through the browser's certificate warning — it loads the page but
-  does **not** grant a secure context.
-- `--unsafely-treat-insecure-origin-as-secure` as a permanent answer. It works
-  for one machine for testing; it is a command-line flag, not deployment.
-
-## If you cannot use HTTPS at all
-
-The desktop RustDesk client has none of these restrictions. The console's
-per-device **Connect** links open it with `rustdesk://`, so an HTTP-only console
-is still fully usable for managing devices — you just launch sessions in the
-desktop app instead of the browser.
+- Clicking through a browser certificate warning loads the page but does **not**
+  grant a secure context, so it lands you on the HTTP path rather than the HTTPS
+  one.
+- Chrome's
+  [`OverrideSecurityRestrictionsOnInsecureOrigin`](https://chromeenterprise.google/policies/#OverrideSecurityRestrictionsOnInsecureOrigin)
+  policy still works if you want the full WebCodecs path over HTTP on a managed
+  fleet. It deliberately weakens a browser security boundary for that origin,
+  and it is no longer necessary just to make the client run.
+- The desktop RustDesk client has none of these restrictions. The console's
+  per-device **Connect** links open it with `rustdesk://`.

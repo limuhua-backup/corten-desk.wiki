@@ -22,9 +22,8 @@ part of CortenDesk.
 - [Install on a VM](Install-on-a-VM) — nginx, php-fpm and MySQL, without Docker
 - [Reverse proxy and TLS](Reverse-Proxy-and-TLS) — Caddy, Traefik and nginx, the
   WebSocket paths, and trusted proxies
-- [Web client requires HTTPS](Web-Client-Requires-HTTPS) — why the in-browser
-  client cannot run over plain `http://`, and how to get a certificate on an
-  internal network
+- [Web client and HTTPS](Web-Client-Requires-HTTPS) — what the in-browser
+  client gains from TLS, and how to get a certificate on an internal network
 
 ## Upgrade
 
