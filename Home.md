@@ -37,7 +37,7 @@ What the console does, and how to set each part up.
 
 | | |
 |---|---|
-| [Devices and device groups](Devices-and-Device-Groups) | Presence, aliases, folders, pre-registration, approval, recycle bin |
+| [Devices and device groups](Devices-and-Device-Groups) | Presence, aliases, folders, pre-registration, approval, recycle bin, custom columns, CSV export, bulk actions |
 | [Users and access scoping](Users-and-Access-Scoping) | Who sees which devices, and how that carries into the client API |
 | [Roles and delegated administration](Roles-and-Delegated-Administration) | Grant one screen without handing over the whole console |
 | [Address books](Address-Books) | Shared books, share rules, tags — modern and legacy client APIs |

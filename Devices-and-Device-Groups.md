@@ -4,7 +4,7 @@ Every machine running a RustDesk client that points at CortenDesk as its **API
 Server** appears here. Devices register themselves — you do not add them by hand,
 though you can pre-register one before it ever connects.
 
-<img src="images/devices-list.jpg" alt="CortenDesk Devices screen listing a fleet with online status, device group, owner, client version and last-seen time" width="100%">
+<img src="images/devices-list.jpg" alt="CortenDesk Devices screen listing a fleet with online status, device group, owner, client version and last-seen time, with toolbar links for choosing columns and exporting to CSV" width="100%">
 
 ## How a device appears
 
@@ -22,6 +22,72 @@ window — `online_window`, **60 seconds** by default, in **Settings → Server*
 Raise it if you have flaky links and devices flicker between states.
 
 The list filters by **all**, **online**, **offline**, and the recycle bin.
+
+## Choosing columns
+
+*Since 1.1.0.*
+
+<img src="images/devices-columns.jpg" alt="Column picker open above the device table, with IP, CPU and Memory columns added and their values showing" width="100%">
+
+The table opens with ID, Device, Alias, Group, Owner, Version, Last Seen and
+Status. **Columns** (above the table) adds more: **User**, **IP**, **CPU**,
+**Memory**, **UUID** and **First Seen**, or removes ones you don't need. ID,
+Status and the action links are always present.
+
+The selection is saved to your account, so it survives signing out and follows
+you between browsers. **Defaults** puts the original set back. The Owner column
+is admin-only. On phones the card list keeps its fixed layout regardless.
+
+CPU, memory and the rest arrive from the client's `sysinfo` report, so a
+freshly pre-registered device shows them empty until it first connects.
+
+## Exporting to CSV
+
+*Since 1.1.0.*
+
+**Export CSV** downloads the list as a spreadsheet — exactly the current view,
+so the search box, the status/group/owner filters and your own device
+visibility all apply. A non-administrator exports only the devices they can
+see, and every export is recorded in the console audit log.
+
+The first fifteen columns match the device export of `lejianwen/rustdesk-api`
+byte for byte:
+
+```
+row_id, id, cpu, hostname, memory, os, username, uuid, version,
+last_online_time, last_online_ip, group_id, alias, created_at, updated_at
+```
+
+so tooling built against that format keeps working unchanged. CortenDesk
+appends `group_name`, `owner`, `status` and `note` after them.
+
+For scripted, repeated pulls prefer the [Automation API](Automation-API) —
+device payloads carry the same inventory as JSON.
+
+## Bulk actions
+
+*Since 1.1.0.*
+
+<img src="images/devices-bulk-actions.jpg" alt="Three devices selected with the bulk actions bar showing Add to Address Book and Delete" width="100%">
+
+Tick the checkbox on a row — or the header checkbox for the whole page — and a
+bulk bar appears with two actions:
+
+- **Add to Address Book…** opens a picker listing your personal book plus any
+  shared book you can add entries to (read/write or better under its
+  [share rules](Address-Books)). Each new entry carries the device's alias,
+  hostname, platform and user; devices already in the chosen book are skipped,
+  and the result tells you how many of each.
+
+  <img src="images/devices-add-to-book.jpg" alt="Popup asking which address book to add the three selected devices to" width="100%">
+
+- **Delete** moves the selection to the recycle bin — one confirmation for the
+  batch, restorable as ever.
+
+Selection is deliberately scoped to the page you are looking at: it clears
+whenever you change filters, search or pages, so a bulk delete can never touch
+rows that are not in front of you. It composes with the filters — filter to a
+group, select the page, add it to a book.
 
 ## Editing a device
 

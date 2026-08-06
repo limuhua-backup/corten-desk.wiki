@@ -41,6 +41,18 @@ Manage does not bypass a book's own rules.
 An entry is a peer: its RustDesk ID, an alias, tags and a note. Entries are what
 the client actually sees in its address book pane.
 
+Entries come from three places:
+
+- **By hand** — the entry editor on this screen.
+- **Synced by clients** — clients with write access push peers, along with the
+  peer's hostname and platform.
+- **In bulk from the Devices screen** (*since 1.1.0*) — select devices and
+  choose **Add to Address Book…**. Each entry carries the device's alias,
+  hostname, platform and user, devices already present in the chosen book are
+  skipped, and the target list honours the book's share rules — you only see
+  books you can write to. See
+  [bulk actions](Devices-and-Device-Groups#bulk-actions).
+
 ## Tags
 
 Tags are per book and carry a colour. Clients can filter by them. They are the

@@ -81,6 +81,46 @@ Grouped by the permission area that governs them.
 
 Reads need `r` on the area; writes need `rw`.
 
+## Device payloads
+
+Device objects carry the full hardware and presence inventory (extended in
+1.1.0 with `cpu`, `memory`, `note`, `status`, `last_online_ip` and the
+timestamps):
+
+```json
+{
+  "id": 7,
+  "rustdesk_id": "118452907",
+  "uuid": "…",
+  "alias": "Reception",
+  "hostname": "HO-RECEPTION",
+  "os": "Windows 11 Pro",
+  "platform": "windows",
+  "cpu": "AMD Ryzen 7 5800X, 8 cores",
+  "memory": "32 GB",
+  "version": "1.4.2",
+  "username": "reception",
+  "note": null,
+  "status": "active",
+  "online": true,
+  "last_online_at": "2026-08-06T14:00:00+00:00",
+  "last_online_ip": "198.51.100.226",
+  "created_at": "2026-07-20T09:12:00+00:00",
+  "updated_at": "2026-08-06T14:00:00+00:00",
+  "user": { "id": 6, "username": "dana" },
+  "device_group": { "id": 1, "name": "Head Office" },
+  "disabled": false
+}
+```
+
+`status` is `active`, `pending` (held at the
+[approval gate](Devices-and-Device-Groups#the-approval-gate)) or `disabled`
+(recycle bin). Fields are only ever added, never renamed or removed, so it is
+safe to build against them.
+
+The Devices screen's **Export CSV** offers the same inventory as a
+spreadsheet for one-off pulls.
+
 ## Unattended deployment with `--assign`
 
 The RustDesk client's `--assign` flag lets an installer register a device against
