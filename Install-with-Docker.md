@@ -27,6 +27,10 @@ from it:
 CortenDesk does not replace hbbs/hbbr. It runs alongside them and speaks the
 same HTTP API the RustDesk clients already use.
 
+Run [CortenDesk Server](RustDesk-Server-in-Docker#images) for hbbs and hbbr. On
+the RustDesk images, a client that signs in to the console cannot connect to
+anything afterwards — see [why](RustDesk-Server-in-Docker#why-not-the-rustdesk-images).
+
 Do not have one yet, or not sure yours is set up correctly?
 [RustDesk server in Docker](RustDesk-Server-in-Docker) builds both services from
 scratch and covers the three things that usually go wrong: the key, UDP 21116,
