@@ -25,35 +25,72 @@ with a broken relay.
 
 ## Images
 
-Two official images are published, from the same source:
+Use **CortenDesk Server**:
 
 | Image | Contents |
 |---|---|
-| `rustdesk/rustdesk-server` | Both binaries, no init system. Run two containers, one per role. |
-| `rustdesk/rustdesk-server-s6` | Both processes supervised in a single container. |
+| `ghcr.io/marcpope/cortendesk-server` | hbbs and hbbr. Run two containers, one per role. |
+| `marcpope/cortendesk-server` | The same image on Docker Hub. |
 
-Both are mirrored to `ghcr.io/rustdesk/rustdesk-server` and
-`ghcr.io/rustdesk/rustdesk-server-s6`. Each release pushes `latest`, the exact
-version (`1.1.16`), and the major tag (`1`).
+Each release pushes `latest`, the exact version, and the major and minor tags
+(`1`, `1.0`). Source: [marcpope/cortendesk-server][cds]. It is a fork of the
+open-source RustDesk server, AGPL-3.0 like the original.
 
-The rest of this page uses the two-container image. Splitting hbbs and hbbr
-makes the ports and the logs obvious, and you can move the relay to another
-host later without changing anything else.
+[cds]: https://github.com/marcpope/cortendesk-server
+
+### Why not the RustDesk images
+
+Because signed-in clients cannot connect to them.
+
+RustDesk clients from 1.4.1 onwards encrypt their connection to the ID server
+whenever they are signed in to an API server — your console — because the access
+token travels over it. The client starts that exchange by waiting for the ID
+server to send it a signed key, and the open-source `hbbs` has no code to send
+one. The client waits 18 seconds and gives up:
+
+```
+Failed to secure tcp: deadline has elapsed
+```
+
+Every connection *from* a signed-in client fails that way — address book,
+recents, or a manually typed ID, direct or relayed. Sign the client out and it
+connects immediately. So the address book, which is the reason to sign in at
+all, is the thing that breaks. Nothing in the console can fix it: the failure is
+between the client and hbbs, before CortenDesk is involved.
+
+CortenDesk Server implements the missing half. It is otherwise the same
+software: same binaries, same ports, same flags, same data files.
+
+If nobody using your server ever signs a client in, the RustDesk images work
+fine and this page applies to them unchanged — substitute
+`rustdesk/rustdesk-server:latest` in the compose below.
 
 > **Do not run a second API server.** CortenDesk *is* the API server and
 > console — the thing clients set as their **API Server**, and the thing that
 > owns users, address books and device records. Some third-party server
 > bundles ship their own API server and web UI in the same container. Running
 > one alongside CortenDesk gives you two systems claiming the same clients, two
-> user databases, and address books that silently diverge. Use the official
-> images above, which are hbbs and hbbr and nothing else.
+> user databases, and address books that silently diverge. The images above are
+> hbbs and hbbr and nothing else.
+
+### Switching an existing server over
+
+Stop the containers, change the image, start them again. Keep the same data
+volume — the key pair and the peer database are read as they are, so device IDs
+and keys survive and no client needs reconfiguring.
+
+```bash
+docker compose down
+# edit the image: lines
+docker compose up -d
+```
 
 ## Compose
 
 ```yaml
 services:
   hbbs:
-    image: rustdesk/rustdesk-server:latest
+    image: ghcr.io/marcpope/cortendesk-server:1
     command: hbbs -r rustdesk.example.com:21117
     ports:
       - "21115:21115"
@@ -67,7 +104,7 @@ services:
     restart: unless-stopped
 
   hbbr:
-    image: rustdesk/rustdesk-server:latest
+    image: ghcr.io/marcpope/cortendesk-server:1
     command: hbbr -k _
     ports:
       - "21117:21117"
@@ -159,9 +196,9 @@ With the compose above they appear in `./data` on the host:
 cat data/id_ed25519.pub
 ```
 
-Read them on the host, not through `docker exec`. The two-container image is
-built `FROM scratch` — it contains the two binaries and no shell, so there is
-nothing to exec into.
+Read them on the host, not through `docker exec` — it is the same file and one
+fewer layer to be wrong about. (The RustDesk two-container image has no shell at
+all, being built `FROM scratch`, so there `docker exec` is not an option.)
 
 The **public** key is the one you distribute. It goes in three places:
 

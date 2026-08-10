@@ -21,6 +21,38 @@ If devices still do not appear:
 - **Key mismatch.** A public key with a stray trailing newline or space fails
   exactly like a wrong key. Re-paste it with no surrounding whitespace.
 
+## Connections work signed out and fail signed in
+
+Symptom: the client connects fine to any ID while signed out. Sign in to use the
+address book and every connection fails after about 18 seconds with
+
+```
+Failed to secure tcp: deadline has elapsed
+```
+
+The devices stay online in the console the whole time, and the address book
+loads normally. Only connecting *from* the signed-in client breaks.
+
+**Cause: the ID server.** Clients from 1.4.1 onwards encrypt their connection to
+the ID server whenever they hold a console access token, and they begin by
+waiting for the server to send a signed key. The open-source RustDesk `hbbs`
+never sends one, so the client waits and gives up. Signed out there is no token,
+no encryption, and no problem — which is what makes it look like the address
+book is at fault when it is not.
+
+**Fix: run [CortenDesk Server](RustDesk-Server-in-Docker#images)** for hbbs and
+hbbr. It answers the exchange. Same binaries, ports, flags and data files, so
+switching is a change of image and a restart, and every device keeps its ID and
+key.
+
+**Workaround, if you cannot change the server right now:** turn on **Settings →
+Network → Use WebSocket** on the machine you connect *from*. Clients skip the
+exchange on that transport. It needs ports 21118 and 21119 reachable, and it
+routes sessions through the relay rather than direct.
+
+Signing out also "works", at the cost of the address book. It is worth knowing
+as a diagnostic — if signing out fixes it, this is what you are looking at.
+
 ## Devices flicker between online and offline
 
 Raise **Settings → Server → online window** (default 60 seconds). A device counts
