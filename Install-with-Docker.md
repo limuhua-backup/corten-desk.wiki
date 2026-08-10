@@ -1,13 +1,15 @@
 # Install with Docker
 
-The image is self-contained: php-fpm, nginx, the scheduler, the native web
-client, and a WebSocket bridge to your RustDesk server. It listens on **8080**.
+The image is self-contained: the ID server (`hbbs`), the relay (`hbbr`),
+php-fpm, nginx, the scheduler, the native web client, and the WebSocket bridge
+between them. The console listens on **8080**; the servers on the usual
+**21115–21119**.
 
 Images are published on every release:
 
 ```bash
-docker pull marcpope/cortendesk:1.1.0
-docker pull ghcr.io/marcpope/cortendesk:1.1.0
+docker pull marcpope/cortendesk:1.5.0
+docker pull ghcr.io/marcpope/cortendesk:1.5.0
 ```
 
 `latest` and the `<major>.<minor>` tag (e.g. `0.9`) move only on stable
@@ -15,8 +17,12 @@ releases, never on a pre-release.
 
 ## Before you start
 
-You need a running open-source RustDesk server (`hbbs`/`hbbr`) and three values
-from it:
+Since 1.5 the image contains the ID server and the relay, so there is nothing to
+set up first: `APP_URL` is the address your clients and browsers reach, and the
+ID server, relay address and public key are all derived from it on first boot.
+
+Running your own `hbbs`/`hbbr` instead? Set `CORTENDESK_EMBEDDED_SERVER=false`
+and supply three values from that server:
 
 | Value | Where it comes from |
 |---|---|
@@ -24,32 +30,32 @@ from it:
 | Relay server | `hbbs.example.com:21117` |
 | Public key | contents of `id_ed25519.pub` on the server |
 
-CortenDesk does not replace hbbs/hbbr. It runs alongside them and speaks the
-same HTTP API the RustDesk clients already use.
+The bundled servers are [CortenDesk Server](https://github.com/marcpope/cortendesk-server),
+our fork of the open-source RustDesk server. If you point CortenDesk at the
+stock RustDesk images instead, a client that signs in to the console cannot
+connect to anything afterwards — see
+[why](RustDesk-Server-in-Docker#why-not-the-rustdesk-images).
 
-Run [CortenDesk Server](RustDesk-Server-in-Docker#images) for hbbs and hbbr. On
-the RustDesk images, a client that signs in to the console cannot connect to
-anything afterwards — see [why](RustDesk-Server-in-Docker#why-not-the-rustdesk-images).
-
-Do not have one yet, or not sure yours is set up correctly?
-[RustDesk server in Docker](RustDesk-Server-in-Docker) builds both services from
-scratch and covers the three things that usually go wrong: the key, UDP 21116,
-and an unreachable relay.
+Running them separately is documented in
+[RustDesk server in Docker](RustDesk-Server-in-Docker), which covers the three
+things that usually go wrong: the key, UDP 21116, and an unreachable relay.
 
 ## Quick trial (SQLite, no database to set up)
 
 ```bash
 docker run -d --name cortendesk \
-  -p 8080:8080 \
+  -e APP_URL=http://your-host:8080 \
+  -p 8080:8080 -p 21115-21119:21115-21119 -p 21116:21116/udp \
   -v cortendesk-data:/data \
-  -e CORTENDESK_ID_SERVER=hbbs.example.com:21116 \
-  -e CORTENDESK_RELAY_SERVER=hbbs.example.com:21117 \
-  -e CORTENDESK_PUBLIC_KEY="<contents of id_ed25519.pub>" \
-  marcpope/cortendesk:1.1.0
+  marcpope/cortendesk:1.5.0
 ```
 
 Open <http://localhost:8080> and sign in as **admin / changeme**. Change that
 password immediately.
+
+`APP_URL` has to be the address your clients reach, not `localhost`, or hbbs
+hands clients a relay address that does not resolve for them and sessions hang.
+The container warns about this at startup.
 
 Good enough to evaluate. For anything real, use MySQL.
 
@@ -58,9 +64,13 @@ Good enough to evaluate. For anything real, use MySQL.
 ```yaml
 services:
   cortendesk:
-    image: marcpope/cortendesk:1.1.0
+    image: marcpope/cortendesk:1.5.0
     ports:
       - "8080:8080"
+      - "21115:21115"
+      - "21116:21116"
+      - "21116:21116/udp"
+      - "21117:21117"
     environment:
       APP_URL: https://console.example.com
       SESSION_SECURE_COOKIE: "true"
@@ -71,9 +81,9 @@ services:
       DB_USERNAME: cortendesk
       DB_PASSWORD: use-a-real-password
 
-      CORTENDESK_ID_SERVER: hbbs.example.com:21116
-      CORTENDESK_RELAY_SERVER: hbbs.example.com:21117
-      CORTENDESK_PUBLIC_KEY: "<contents of id_ed25519.pub>"
+      # The ID server, relay and key come from APP_URL and the key pair the
+      # container generates on first boot. Set these three only when running
+      # your own servers, alongside CORTENDESK_EMBEDDED_SERVER: "false".
 
       # Web client endpoints as the BROWSER sees them (your TLS proxy):
       CORTENDESK_NATIVE_WEBCLIENT: "true"
@@ -88,6 +98,10 @@ services:
 
   db:
     image: mysql:8.4
+    # MySQL keeps 30 days of binary logs by default. Nothing replicates from a
+    # single-server install, and they are the thing most likely to fill a small
+    # disk — which stalls every write, not just the logging.
+    command: --binlog-expire-logs-seconds=259200
     environment:
       MYSQL_DATABASE: cortendesk
       MYSQL_USER: cortendesk
@@ -121,9 +135,10 @@ docker compose logs -f cortendesk
 | `SESSION_SECURE_COOKIE` | `false` | Set `true` when served over HTTPS. |
 | `DB_CONNECTION` | `sqlite` | `mysql` for anything real. |
 | `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | — | Standard Laravel. |
-| `CORTENDESK_ID_SERVER` | — | `host:21116`. Also the default host for the ws bridge. |
-| `CORTENDESK_RELAY_SERVER` | — | `host:21117`. |
-| `CORTENDESK_PUBLIC_KEY` | — | Contents of `id_ed25519.pub`. |
+| `CORTENDESK_EMBEDDED_SERVER` | `true` | Runs `hbbs` and `hbbr` in this container. `false` to use servers you run yourself. |
+| `CORTENDESK_ID_SERVER` | `<APP_URL host>:21116` | `host:21116`. Also the default host for the ws bridge. |
+| `CORTENDESK_RELAY_SERVER` | `<APP_URL host>:21117` | `host:21117`. What hbbs tells clients about the relay. |
+| `CORTENDESK_PUBLIC_KEY` | from the key pair | Contents of `id_ed25519.pub`. Read from `/data/rustdesk` when the servers are embedded. |
 | `CORTENDESK_NATIVE_WEBCLIENT` | `true` | Enables the in-browser client. Set `false` to hide it. |
 | `CORTENDESK_WS_ID_URL` / `CORTENDESK_WS_RELAY_URL` | — | `wss://` URLs your proxy exposes. Browsers refuse `ws://` from an HTTPS page. |
 | `RUSTDESK_WS_HOST` | host of `CORTENDESK_ID_SERVER` | Override only if hbbs/hbbr are reachable at a different address from inside the container. |
@@ -135,12 +150,15 @@ Most settings can also be changed later in **Settings** without restarting.
 
 ## What happens on first boot
 
-1. Generates `APP_KEY` into `/data` if you did not supply one.
-2. Waits for the database, then runs migrations.
-3. Creates the admin account — a no-op once any user exists.
-4. Renders the nginx config, pointing `/ws/id` and `/ws/relay` at your RustDesk
-   server.
-5. Starts php-fpm, nginx, and the Laravel scheduler.
+1. Generates the server key pair into `/data/rustdesk` if there is not one
+   already, and derives the ID server, relay address and public key from
+   `APP_URL`.
+2. Generates `APP_KEY` into `/data` if you did not supply one.
+3. Waits for the database, then runs migrations.
+4. Creates the admin account — a no-op once any user exists.
+5. Renders the nginx config, pointing `/ws/id` and `/ws/relay` at the ID server
+   and relay over loopback.
+6. Starts `hbbs`, `hbbr`, php-fpm, nginx, and the Laravel scheduler.
 
 Migrations run on every start, so upgrading is just a new image tag.
 
@@ -150,10 +168,11 @@ Put a TLS-terminating proxy in front (Traefik, Caddy, nginx, Cloudflare). The
 app honours `X-Forwarded-*`, so no extra configuration is needed beyond setting
 `APP_URL` and `SESSION_SECURE_COOKIE=true`.
 
-The in-browser client needs `wss://`. The container already bridges `/ws/id` and
-`/ws/relay` to hbbs/hbbr — your proxy just has to forward those two paths with
-WebSocket upgrade headers, and `CORTENDESK_WS_*_URL` must be the `wss://` URLs
-as the **browser** sees them, not the container's internal address.
+The in-browser client needs `wss://`. The container bridges `/ws/id` and
+`/ws/relay` to the ID server and relay over loopback, so your proxy only has to
+forward port 8080 with WebSocket upgrade headers. `CORTENDESK_WS_*_URL` must be
+the `wss://` URLs as the **browser** sees them, not the container's internal
+address.
 
 Caddy, which needs nothing else:
 
@@ -190,9 +209,11 @@ Migrations run automatically on start. Back up the database first — see
 Two things matter:
 
 - **The database** — everything except the app key.
-- **`/data`** — holds the generated `APP_KEY`. Lose it and encrypted values
-  (SMTP password, OIDC client secret, 2FA secrets) cannot be decrypted, even
-  with a good database backup.
+- **`/data`** — holds the generated `APP_KEY`, and `/data/rustdesk` holds the
+  **server key pair**. Lose the app key and encrypted values (SMTP password,
+  OIDC client secret, 2FA secrets) cannot be decrypted even with a good database
+  backup; lose `id_ed25519` and every existing client is locked out of
+  connecting, with no way to accept both an old and a new key.
 
 ```bash
 docker compose exec db mysqldump -u cortendesk -p cortendesk > cortendesk.sql

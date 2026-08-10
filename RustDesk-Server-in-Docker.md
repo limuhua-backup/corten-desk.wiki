@@ -1,12 +1,15 @@
 # RustDesk server in Docker
 
-CortenDesk is a console for a RustDesk server you already run. It does not
-include one. If devices never appear, the cause is usually the server rather
-than the console — a key that does not match, UDP 21116 closed, or a relay
-address the clients cannot reach.
+> **Since 1.5 you probably do not need this page.** The CortenDesk image ships
+> `hbbs` and `hbbr` and wires them up itself — see
+> [Install with Docker](Install-with-Docker). This page is for running them as
+> separate containers, which is still supported and worth doing if you want the
+> relay on its own host, or a console upgrade never to interrupt a live session.
 
 This page gets you from nothing to a working `hbbs`/`hbbr` pair, then points
-CortenDesk at it.
+CortenDesk at it with `CORTENDESK_EMBEDDED_SERVER=false`. If devices never
+appear, the cause is usually the server rather than the console — a key that
+does not match, UDP 21116 closed, or a relay address the clients cannot reach.
 
 ## What the two processes do
 

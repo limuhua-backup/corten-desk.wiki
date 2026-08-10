@@ -1,24 +1,28 @@
 # CortenDesk Wiki
 
-A self-hosted web console for open-source RustDesk servers, with a native
-in-browser client.
+A complete self-hosted replacement for the open-source RustDesk server — ID
+server, relay and console in one image, with a native in-browser client.
 
 <img width="100%" alt="CortenDesk - A Rust Desk Pro Console Alternative made entriely for the Open Source Rust Desk Server, API Relay and Client hbbs/hbbr" src="https://github.com/user-attachments/assets/7eb7ad86-48f5-42ea-b2d6-662a2a8a1dab" />  
 
-<br>CortenDesk does not replace `hbbs`/`hbbr`. It runs alongside them and speaks the same HTTP API stock RustDesk clients already use, so you point clients at it as their **API Server** — no patched client, no fork.
+<br>Since 1.5 the image ships `hbbs` and `hbbr` alongside the console, so one container is the whole deployment. It speaks the same HTTP API stock RustDesk clients already use — point clients at it as their **API Server**, with no patched client. Prefer to run your own servers? Set `CORTENDESK_EMBEDDED_SERVER=false` and CortenDesk is the console alone.
 
 **New here?** [What CortenDesk is](What-CortenDesk-Is) covers what it does, what
 it needs, and what it deliberately leaves to the RustDesk server.
 
 ## Install
 
-Work down this list in order. A running RustDesk server is a prerequisite, not
-part of CortenDesk.
+Work down this list in order. Since 1.5 the ID server and the relay ship inside
+the CortenDesk image, so a separate RustDesk server is no longer a prerequisite
+— run your own only if you want to.
 
-- [RustDesk server in Docker](RustDesk-Server-in-Docker) — `hbbs` and `hbbr` from
-  scratch: every port, the key, and the three things that usually go wrong
+- [RustDesk server in Docker](RustDesk-Server-in-Docker) — only if you run
+  `hbbs`/`hbbr` yourself: every port, the key, and the three things that usually
+  go wrong
 - [Install with Docker](Install-with-Docker) — the published image, Compose with
   MySQL, first boot
+- [Upgrading to 1.5](Upgrading-to-1.5) — the release that folded the ID server
+  and relay into the CortenDesk image, and how to move an existing install
 - [Install on a VM](Install-on-a-VM) — nginx, php-fpm and MySQL, without Docker
 - [Reverse proxy and TLS](Reverse-Proxy-and-TLS) — Caddy, Traefik and nginx, the
   WebSocket paths, and trusted proxies

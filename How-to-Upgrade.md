@@ -8,6 +8,10 @@ untouched.
 Always check the [release notes](https://github.com/marcpope/cortendesk/releases)
 for the version you're moving to first.
 
+> **Coming from 1.1.x or earlier?** 1.5 moved the ID server and the relay inside
+> the CortenDesk image, so that upgrade has steps this page does not cover.
+> Follow [Upgrading to 1.5](Upgrading-to-1.5) instead.
+
 ---
 
 ## Docker
