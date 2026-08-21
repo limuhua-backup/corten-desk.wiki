@@ -37,6 +37,20 @@ TLS](Reverse-Proxy-and-TLS).
   digests, conflict prompts and drag-and-drop. Uses the File System Access API on
   Chromium; falls back to a picker and the Downloads folder elsewhere.
 
+Since 1.8.0, session controls matching the desktop client:
+
+- **Remote power and security** — restart the remote device, request elevation,
+  privacy mode, block the host's own input, lock after disconnect
+- **Display** — change the remote resolution, virtual displays, codec, quality
+  and FPS, remote cursor behaviour
+- **Remote terminal** — text terminal sessions, shown only when the device
+  supports them; output is bounded and control-sequence-stripped
+- **Camera viewing** — likewise only when the device advertises it
+- **Local recording** — record the session in the browser; the file downloads
+  locally and is never uploaded
+- **Fullscreen** — the bars slide off-screen; a small arrow at each screen edge
+  brings them back, so nothing steals the pointer from the remote desktop
+
 ## Saved passwords
 
 A device's password can be saved for auto-login on subsequent connections. Saved

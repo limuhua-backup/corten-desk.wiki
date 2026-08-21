@@ -28,6 +28,7 @@ the ID Server, Relay Server and Key from here. See
 | **Online window** | `60` seconds | How long after its last heartbeat a device still counts as online. Raise it if devices flicker on unreliable links. |
 | **Require device approval** | Off | New devices register as pending and stay hidden until an administrator approves them. |
 | **rdgen URL** | — | Link to an [rdgen](https://github.com/bryangerlach/rdgen) instance for building custom clients. Adds the Build Installers item to the sidebar. Leave blank to hide it. |
+| **Link to client downloads on the sign-in page** | On | Shows a "Download the client" link under the sign-in form when builds are published in [Client Downloads](Client-Downloads). *Since 1.8.0.* |
 
 > **Whitespace in the public key.** The key is compared exactly. A trailing
 > newline or space picked up when copying through an editor makes it mismatch,
@@ -104,6 +105,12 @@ OpenID Connect for both the console and RustDesk clients. Full walkthrough in
 >
 > It forces SSO off regardless of the stored settings and brings the password
 > form back. Set it, restart, sign in, fix the provider.
+
+## Notifications
+
+Apprise-based fleet and security alerts — endpoint, delivery mode, per-event
+switches, cooldown and device scoping. Covered in full on
+[Notifications](Notifications).
 
 ## Maintenance
 

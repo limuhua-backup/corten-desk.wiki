@@ -21,7 +21,13 @@ A device counts as **online** when its last heartbeat is inside the online
 window — `online_window`, **60 seconds** by default, in **Settings → Server**.
 Raise it if you have flaky links and devices flicker between states.
 
-The list filters by **all**, **online**, **offline**, and the recycle bin.
+The summary chips above the list are filters — click **Online** or **Offline**
+to narrow the list, **Devices** to clear it. The active one is outlined. A
+**Pending** chip appears when the approval gate is holding something. *Since
+1.8.0; before that the chips were display-only.*
+
+The status dropdown in the toolbar does the same thing, and the recycle bin has
+its own link above the table.
 
 ## Choosing columns
 
@@ -30,9 +36,14 @@ The list filters by **all**, **online**, **offline**, and the recycle bin.
 <img src="images/devices-columns.jpg" alt="Column picker open above the device table, with IP, CPU and Memory columns added and their values showing" width="100%">
 
 The table opens with ID, Device, Alias, Group, Owner, Version, Last Seen and
-Status. **Columns** (above the table) adds more: **User**, **IP**, **CPU**,
-**Memory**, **UUID** and **First Seen**, or removes ones you don't need. ID,
-Status and the action links are always present.
+Status. **Columns** (above the table) adds more: **OS**, **User**, **IP**,
+**CPU**, **Memory**, **UUID** and **First Seen**, or removes ones you don't
+need. ID, Status and the action links are always present.
+
+Click a column heading to sort, again to reverse; blanks sort last, and the
+choice is saved to your account. *Since 1.6.0.* The Device cell's small print
+only shows what has no column of its own on screen — enable OS and User and it
+is just the hostname. *Since 1.8.0.*
 
 The selection is saved to your account, so it survives signing out and follows
 you between browsers. **Defaults** puts the original set back. The Owner column
@@ -88,6 +99,23 @@ Selection is deliberately scoped to the page you are looking at: it clears
 whenever you change filters, search or pages, so a bulk delete can never touch
 rows that are not in front of you. It composes with the filters — filter to a
 group, select the page, add it to a book.
+
+## The device detail page
+
+*Since 1.8.0.*
+
+<img src="images/device-detail.jpg" alt="Device detail page showing hardware facts, note, address book membership and recent connections for one device" width="100%">
+
+Click a device's name (or the eye icon on its row) for the full picture: OS,
+CPU, memory, client version and user, last and first IP, UUID, first and last
+seen, group, owner and strategy. The note is editable in place. Below that:
+which address books carry the device, and its recent connections, file
+transfers and alarms, each linking into the full log filtered to this device.
+
+The activity sections follow the audit permission, like the log screens they
+excerpt. **Registered from** is the address the device first appeared from —
+captured once and never rewritten, unlike the IP column, which tracks the
+current address. Devices that registered before 1.8.0 show it blank.
 
 ## Editing a device
 
