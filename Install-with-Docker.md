@@ -73,7 +73,6 @@ services:
       - "21117:21117"
     environment:
       APP_URL: https://console.example.com
-      SESSION_SECURE_COOKIE: "true"
 
       DB_CONNECTION: mysql
       DB_HOST: db
@@ -132,7 +131,7 @@ docker compose logs -f cortendesk
 |---|---|---|
 | `APP_URL` | `http://localhost:8080` | Your public URL. Generated links and the OIDC callback depend on it. |
 | `APP_KEY` | generated | Left unset, one is generated on first boot and kept in `/data/.app_key`. Keep that volume. |
-| `SESSION_SECURE_COOKIE` | `false` | Set `true` when served over HTTPS. |
+| `SESSION_SECURE_COOKIE` | follows the request | Leave unset: cookies are Secure on HTTPS requests and plain HTTP on the LAN still signs in. `true` refuses sign-in over HTTP. |
 | `DB_CONNECTION` | `sqlite` | `mysql` for anything real. |
 | `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | — | Standard Laravel. |
 | `CORTENDESK_EMBEDDED_SERVER` | `true` | Runs `hbbs` and `hbbr` in this container. `false` to use servers you run yourself. |
@@ -142,6 +141,8 @@ docker compose logs -f cortendesk
 | `CORTENDESK_NATIVE_WEBCLIENT` | `true` | Enables the in-browser client. Set `false` to hide it. |
 | `CORTENDESK_WS_ID_URL` / `CORTENDESK_WS_RELAY_URL` | — | `wss://` URLs your proxy exposes. Browsers refuse `ws://` from an HTTPS page. |
 | `RUSTDESK_WS_HOST` | host of `CORTENDESK_ID_SERVER` | Override only if hbbs/hbbr are reachable at a different address from inside the container. |
+| `CORTENDESK_DOWNLOADS_MAX_MB` | `512` | Largest client installer you can upload. Applied to nginx and PHP at boot. |
+| `CORTENDESK_SERVER_SECRET` | generated | Links the console and the ID server for [server access control](Server-Access-Control). Set it only when `hbbs` runs separately. |
 | `CORTENDESK_ADMIN_USER` | `admin` | First-boot account only. |
 | `CORTENDESK_ADMIN_PASSWORD` | `changeme` | First-boot account only. |
 | `TRUSTED_PROXIES` | private ranges | Override if your proxy sits outside RFC1918. |
@@ -166,7 +167,7 @@ Migrations run on every start, so upgrading is just a new image tag.
 
 Put a TLS-terminating proxy in front (Traefik, Caddy, nginx, Cloudflare). The
 app honours `X-Forwarded-*`, so no extra configuration is needed beyond setting
-`APP_URL` and `SESSION_SECURE_COOKIE=true`.
+`APP_URL`. The session cookie is marked Secure on HTTPS requests on its own.
 
 The in-browser client needs `wss://`. The container bridges `/ws/id` and
 `/ws/relay` to the ID server and relay over loopback, so your proxy only has to
@@ -233,8 +234,12 @@ mixed-content or upgrade error.
 **"Please provide a valid cache path" or permission errors on start.** The
 `/data` volume is not writable. Recreate it rather than chowning by hand.
 
-**Sign-in redirects back to the login page over HTTPS.** Set
-`SESSION_SECURE_COOKIE=true` and make sure `APP_URL` uses `https://`.
+**Sign-in redirects back to the login page over HTTPS.** Make sure `APP_URL`
+uses `https://` and your proxy sends `X-Forwarded-Proto`.
+
+**419 Page Expired when signing in over HTTP.** `SESSION_SECURE_COOKIE=true`
+makes the browser drop the session cookie on plain HTTP. Remove it, or use the
+`https://` address. The login page shows a warning when this applies.
 
 **Locked out of SSO or 2FA.** Break-glass paths exist:
 `CORTENDESK_OIDC_DISABLED=true` in the environment, and

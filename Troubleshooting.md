@@ -97,7 +97,13 @@ See the [command-line reference](Command-Line-Reference).
 
 ## Sign-in redirects back to the login page over HTTPS
 
-Set `SESSION_SECURE_COOKIE=true` and make sure `APP_URL` uses `https://`.
+Make sure `APP_URL` uses `https://` and your proxy sends `X-Forwarded-Proto`.
+
+## 419 Page Expired when signing in over HTTP
+
+`SESSION_SECURE_COOKIE=true` makes the browser drop the session cookie on plain
+HTTP. Remove it, or use the `https://` address. Left unset, cookies are Secure
+on HTTPS requests and HTTP on the LAN still signs in.
 
 ## Email is not sending
 

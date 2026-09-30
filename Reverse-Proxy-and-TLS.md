@@ -46,7 +46,7 @@ address the container can actually reach.
 | Setting | Value |
 |---|---|
 | `APP_URL` | `https://console.example.com` — the public URL, with the scheme |
-| `SESSION_SECURE_COOKIE` | `true` |
+| `SESSION_SECURE_COOKIE` | leave unset: cookies are Secure on HTTPS requests on their own |
 | `CORTENDESK_NATIVE_WEBCLIENT` | `true` to enable the in-browser client |
 | `CORTENDESK_WS_ID_URL` | `wss://console.example.com/ws/id` |
 | `CORTENDESK_WS_RELAY_URL` | `wss://console.example.com/ws/relay` |
@@ -95,7 +95,6 @@ services:
     # no ports: — only Caddy needs to reach it
     environment:
       APP_URL: https://console.example.com
-      SESSION_SECURE_COOKIE: "true"
       CORTENDESK_NATIVE_WEBCLIENT: "true"
       CORTENDESK_WS_ID_URL: wss://console.example.com/ws/id
       CORTENDESK_WS_RELAY_URL: wss://console.example.com/ws/relay
@@ -136,7 +135,6 @@ services:
     networks: [proxy]
     environment:
       APP_URL: https://console.example.com
-      SESSION_SECURE_COOKIE: "true"
       CORTENDESK_NATIVE_WEBCLIENT: "true"
       CORTENDESK_WS_ID_URL: wss://console.example.com/ws/id
       CORTENDESK_WS_RELAY_URL: wss://console.example.com/ws/relay
@@ -336,8 +334,7 @@ check `RUSTDESK_WS_HOST` and the firewall on the RustDesk server.
 read timeout. nginx defaults to 60s; raise `proxy_read_timeout` on `/ws/`.
 
 **Sign-in redirects back to the login page.** `X-Forwarded-Proto` is not getting
-through or the proxy is not trusted. Confirm `APP_URL` is `https://` and
-`SESSION_SECURE_COOKIE=true`.
+through or the proxy is not trusted. Confirm `APP_URL` is `https://`.
 
 **Every device shows the same IP, or logins are rate-limited constantly.** The
 proxy is not in the trusted list — see [Trusted proxies](#trusted-proxies).

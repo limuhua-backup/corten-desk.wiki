@@ -33,10 +33,12 @@ execute in the browser. Both public routes are rate-limited.
 
 ## Size limits
 
-The whole chain has to allow the file: nginx (`client_max_body_size 32m`), PHP
-(`upload_max_filesize`/`post_max_size` 32M), then the app limit
-(`CORTENDESK_DOWNLOADS_MAX_KB`, 30 MB). Raise the outer ones first — past nginx
-or PHP the request dies before CortenDesk can show an error.
+The default limit is 512 MB, set with `CORTENDESK_DOWNLOADS_MAX_MB`. The Docker
+image applies it to its own nginx and PHP at boot. A reverse proxy in front has
+its own limit (nginx defaults to 1 MB), so raise `client_max_body_size` there
+too. A manual install needs nginx `client_max_body_size` and PHP
+`upload_max_filesize`/`post_max_size` raised to match; past those the request
+dies before CortenDesk can show an error. *512 MB since 1.10.0; 30 MB before.*
 
 ## Related
 

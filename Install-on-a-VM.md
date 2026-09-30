@@ -89,8 +89,6 @@ CORTENDESK_NATIVE_WEBCLIENT=true
 CORTENDESK_WS_ID_URL=wss://console.example.com/ws/id
 CORTENDESK_WS_RELAY_URL=wss://console.example.com/ws/relay
 
-# Required when served over HTTPS
-SESSION_SECURE_COOKIE=true
 ```
 
 `APP_KEY` encrypts the SMTP password, the OIDC client secret and 2FA secrets.
@@ -214,8 +212,8 @@ the client's `--assign` flag.
 
 If something else terminates TLS and forwards to this VM over plain HTTP, the
 app honours `X-Forwarded-*` headers already. Set `APP_URL` to the public HTTPS
-URL and `SESSION_SECURE_COOKIE=true`. If your proxy sits outside the private
-address ranges, set `TRUSTED_PROXIES` in `.env` to its address — see
+URL. If your proxy sits outside the private address ranges, set
+`TRUSTED_PROXIES` in `.env` to its address — see
 [Reverse proxy and TLS](Reverse-Proxy-and-TLS).
 
 ## Upgrading
@@ -269,8 +267,8 @@ value in the client, and that this host is reachable from the device.
 **Web client will not connect.** The `/ws/` blocks are missing, point at the
 wrong host, or `CORTENDESK_WS_*_URL` is not the `wss://` URL the browser sees.
 
-**Sign-in loops back to the login page.** `SESSION_SECURE_COOKIE=true` without
-HTTPS, or an `APP_URL` that does not match the address in the browser.
+**Sign-in loops back to the login page, or 419 over HTTP.** `SESSION_SECURE_COOKIE=true`
+without HTTPS, or an `APP_URL` that does not match the address in the browser.
 
 **Locked out by SSO or 2FA.** Set `CORTENDESK_OIDC_DISABLED=true` in `.env`, or
 run `sudo -u www-data php artisan cortendesk:2fa-reset <username>`.

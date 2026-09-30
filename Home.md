@@ -47,6 +47,7 @@ What the console does, and how to set each part up.
 | [Address books](Address-Books) | Shared books, share rules, tags — modern and legacy client APIs |
 | [Strategies (device policies)](Strategies-(Device-Policies)) | Push client settings to devices over the heartbeat |
 | [Web client](Web-Client) | The in-browser RustDesk client: video, audio, clipboard, file transfer, terminal, session controls |
+| [Server access control](Server-Access-Control) | Approved devices only, incoming-only devices, LAN IP |
 | [Client downloads](Client-Downloads) | Publish your custom builds on a public downloads page |
 | [Notifications](Notifications) | Fleet and security events to Slack, Telegram and the rest via Apprise |
 | [Fleet diagnostics](Diagnostics) | One page for "is everything up?", with a sanitized export |
