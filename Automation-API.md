@@ -85,7 +85,7 @@ Reads need `r` on the area; writes need `rw`.
 
 Device objects carry the full hardware and presence inventory (extended in
 1.1.0 with `cpu`, `memory`, `note`, `status`, `last_online_ip` and the
-timestamps):
+timestamps, and in 1.8.0 with `registered_ip`):
 
 ```json
 {
@@ -105,6 +105,7 @@ timestamps):
   "online": true,
   "last_online_at": "2026-08-06T14:00:00+00:00",
   "last_online_ip": "198.51.100.226",
+  "registered_ip": "198.51.100.226",
   "created_at": "2026-07-20T09:12:00+00:00",
   "updated_at": "2026-08-06T14:00:00+00:00",
   "user": { "id": 6, "username": "dana" },
@@ -120,6 +121,30 @@ safe to build against them.
 
 The Devices screen's **Export CSV** offers the same inventory as a
 spreadsheet for one-off pulls.
+
+## Deleting a device
+
+`DELETE /devices/{id}` deletes the device permanently. Unlike the console, it
+does not go through the recycle bin.
+
+*Since 1.10.0* it takes `remove_from_address_books=true`, which also removes
+the device's entries from every address book. The token then needs
+`address_book: rw` as well, or the call gets `403`. The response `data` is
+`{"address_book_entries_removed": N}`. Left out, or `false`, address books are
+not touched.
+
+## Audit payloads
+
+New fields are appended; existing ones keep their names.
+
+- **Connections** (`/audits/conn`), *since 1.10.0*: `note`, `note_by` (the
+  console username, `null` for a note typed with the in-session Note button)
+  and `noted_at`. See [session notes](Audit-Logs#session-notes).
+- **File transfers** (`/audits/file`), *since 1.11.0*: `files`, the file names
+  and sizes the client listed as `[{"name": ..., "size": ...}]` (up to the 10
+  largest; empty for a single-file job, whose `path` is the file), and
+  `clipboard`, `true` for files copied through the clipboard, which have an
+  empty `path`.
 
 ## Unattended deployment with `--assign`
 

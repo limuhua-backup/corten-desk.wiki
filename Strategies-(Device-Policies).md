@@ -28,6 +28,24 @@ against a device's own settings screen.
 Leave an option unset and the strategy says nothing about it — the device keeps
 whatever it has. Only options you actually set are pushed.
 
+## Reviewing the impact
+
+*Since 1.10.0.*
+
+Saving a strategy (**Review Impact**), deleting one, or restoring an older
+revision first opens a preview. Nothing has changed at that point. It shows:
+
+- how many devices would get a different effective strategy or policy
+- high-impact controls that change, and managed options that would reset to
+  the client default
+- a before and after table of every option that changes
+- a sample of up to 50 affected devices, with the level the strategy wins at
+
+**Apply strategy** (or **Delete strategy**, **Restore revision**) writes the
+change. If the strategy was edited, or a device enrolled or moved, after the
+preview, the console refuses and asks you to review again. Turning a strategy
+on or off with its switch still applies at once.
+
 ## Assigning
 
 A strategy can be assigned to **devices**, **users** and **device groups**, from

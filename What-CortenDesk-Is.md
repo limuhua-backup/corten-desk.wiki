@@ -20,10 +20,12 @@ It gives you a management layer over a RustDesk deployment you already run:
 
 ## What it is not
 
-**It is not a RustDesk server.** `hbbs` and `hbbr` do the actual connection
-brokering and relaying. CortenDesk runs alongside them and never replaces them.
-If you do not have a RustDesk server yet, start with [RustDesk server in
-Docker](RustDesk-Server-in-Docker).
+**It does not need a separate RustDesk server.** Since 1.5 the Docker image
+bundles `hbbs` and `hbbr` ([CortenDesk Server](https://github.com/marcpope/cortendesk-server),
+our fork of the open-source server), so one container is the ID server, the
+relay and the console. If you already run your own `hbbs`/`hbbr`, set
+`CORTENDESK_EMBEDDED_SERVER=false` and CortenDesk is the console only; see
+[RustDesk server in Docker](RustDesk-Server-in-Docker).
 
 **It does not require a patched client.** It implements the HTTP API that stock
 RustDesk clients already speak — login and tokens, heartbeat and `sysinfo`
@@ -46,15 +48,22 @@ can ask a device to close one, but cannot itself see or intercept their contents
 
 ## What you need
 
-- A running open-source **RustDesk server** (`hbbs`/`hbbr`) reachable by your
-  devices
+- Nothing else for the RustDesk side with the Docker image: it runs `hbbs` and
+  `hbbr` itself. A manual install needs a RustDesk server (`hbbs`/`hbbr`)
+  reachable by your devices.
 - **PHP 8.4+**, or just use the Docker image
 - **MySQL or MariaDB** (SQLite is fine for evaluation)
-- **TLS**, if you want the in-browser client — it cannot run over plain HTTP
+- **TLS** is recommended for the in-browser client. Over plain HTTP it falls
+  back to H.264 only; see [Web client](Web-Client)
 
 ## Licence
 
 AGPL-3.0. Aligned with RustDesk.
+
+Since 1.11.0 everything the console ships is open source. The front end is
+built on stock Bootstrap 5.3.8, with Remix Icon, ApexCharts and the Figtree
+font, each under its own permissive licence. `NOTICE` in the repository lists
+them.
 
 ## Next
 

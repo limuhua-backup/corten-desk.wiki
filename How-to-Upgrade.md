@@ -33,12 +33,14 @@ Pull the new image and recreate the container with the same options and volumes
 you started it with:
 
 ```bash
-docker pull marcpope/cortendesk:0.8.0-beta.1        # or a newer tag / :latest
+docker pull marcpope/cortendesk:1.11.0              # or a newer tag / :latest
 docker stop cortendesk && docker rm cortendesk
-docker run -d --name cortendesk -p 8080:8080 -v cortendesk-data:/data \
-  -e CORTENDESK_ID_SERVER=hbbs.example.com:21116 \
+docker run -d --name cortendesk \
+  -p 8080:8080 -p 21115-21119:21115-21119 -p 21116:21116/udp \
+  -v cortendesk-data:/data \
+  -e APP_URL=https://console.example.com \
   # ...the rest of your original -e flags...
-  marcpope/cortendesk:0.8.0-beta.1
+  marcpope/cortendesk:1.11.0
 ```
 
 The `/data` volume keeps your SQLite database and app key; a separate database
@@ -78,6 +80,15 @@ assets, which are cache-busted automatically).
   updates along with everything else. No separate build step.
 - **Behind a reverse proxy?** Nothing changes on upgrade. See the README's
   reverse-proxy section if you're setting one up.
+- **Manual install on 1.10.0 or earlier, moving to 1.10.1 or later:** run
+  `php artisan schedule:clear-cache` once after upgrading. It clears task locks
+  that older releases could leave stuck. See
+  [Command-line reference](Command-Line-Reference#clear-stuck-task-locks-after-upgrading-to-1101).
+- **RustDesk 1.5.0 clients, moving to 1.11.0 or later:** earlier releases
+  stored their audit records three times. Run
+  `php artisan cortendesk:dedupe-audits` to see the copies, then add `--force`
+  to remove them. See
+  [Command-line reference](Command-Line-Reference#remove-duplicate-audit-records).
 - **Rollback:** re-deploy the previous version (pull the older image tag, or
   `git checkout` the previous release) and run migrations again. If a release
   ever ships a breaking migration it will be called out in its release notes;

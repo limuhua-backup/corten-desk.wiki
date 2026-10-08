@@ -20,7 +20,7 @@ the CortenDesk image, so a separate RustDesk server is no longer a prerequisite
   `hbbs`/`hbbr` yourself: every port, the key, and the three things that usually
   go wrong
 - [Install with Docker](Install-with-Docker) — the published image, Compose with
-  MySQL, first boot
+  MySQL, first boot, sizing for larger fleets
 - [Upgrading to 1.5](Upgrading-to-1.5) — the release that folded the ID server
   and relay into the CortenDesk image, and how to move an existing install
 - [Install on a VM](Install-on-a-VM) — nginx, php-fpm and MySQL, without Docker
@@ -41,19 +41,19 @@ What the console does, and how to set each part up.
 
 | | |
 |---|---|
-| [Devices and device groups](Devices-and-Device-Groups) | Presence, aliases, folders, pre-registration, approval, recycle bin, custom columns, CSV export, bulk actions |
-| [Users and access scoping](Users-and-Access-Scoping) | Who sees which devices, and how that carries into the client API |
+| [Devices and device groups](Devices-and-Device-Groups) | Presence, aliases, folders, the device page, pre-registration, approval, deleting and the recycle bin, custom columns, CSV export, bulk actions |
+| [Users and access scoping](Users-and-Access-Scoping) | Who sees which devices, how that carries into the client API, and the user page |
 | [Roles and delegated administration](Roles-and-Delegated-Administration) | Grant one screen without handing over the whole console |
 | [Address books](Address-Books) | Shared books, share rules, tags — modern and legacy client APIs |
-| [Strategies (device policies)](Strategies-(Device-Policies)) | Push client settings to devices over the heartbeat |
-| [Web client](Web-Client) | The in-browser RustDesk client: video, audio, clipboard, file transfer, terminal, session controls |
+| [Strategies (device policies)](Strategies-(Device-Policies)) | Push client settings to devices over the heartbeat, with an impact preview before each change |
+| [Web client](Web-Client) | The in-browser RustDesk client: video, audio, clipboard, file transfer, terminal, session controls, remembered settings |
 | [Server access control](Server-Access-Control) | Approved devices only, incoming-only devices, LAN IP |
 | [Client downloads](Client-Downloads) | Publish your custom builds on a public downloads page |
-| [Notifications](Notifications) | Fleet and security events to Slack, Telegram and the rest via Apprise |
+| [Notifications](Notifications) | Fleet and security events to Slack, Telegram and the rest via Apprise, with retries |
 | [Fleet diagnostics](Diagnostics) | One page for "is everything up?", with a sanitized export |
 | [Two-factor authentication](Two-Factor-Authentication) | TOTP, recovery codes, enforcement, and the break-glass reset |
 | [Single sign-on (OIDC)](Single-Sign-On-(OIDC)) | Console and RustDesk client sign-in through your identity provider |
-| [Audit logs](Audit-Logs) | Connections, file transfers, logins, alarms, console actions |
+| [Audit logs](Audit-Logs) | Connections, session notes, file transfers, logins, alarms, console actions |
 | [Email, invitations and password reset](Email-and-Invitations) | SMTP, inviting users, self-service reset, sign-in codes |
 | [Automation API](Automation-API) | Scoped bearer tokens, the REST API, and `--assign` for unattended rollout |
 | [Dashboard and active sessions](Dashboard-and-Active-Sessions) | Live stats, charts, and ending a session from the console |

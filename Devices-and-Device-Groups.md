@@ -37,8 +37,10 @@ its own link above the table.
 
 The table opens with ID, Device, Alias, Group, Owner, Version, Last Seen and
 Status. **Columns** (above the table) adds more: **OS**, **User**, **IP**,
-**CPU**, **Memory**, **UUID** and **First Seen**, or removes ones you don't
-need. ID, Status and the action links are always present.
+**LAN IP**, **CPU**, **Memory**, **UUID** and **First Seen**, or removes ones
+you don't need. ID, Status and the action links are always present. LAN IP
+comes from the ID server; see [Server access
+control](Server-Access-Control#lan-ip). *LAN IP since 1.10.0.*
 
 Click a column heading to sort, again to reverse; blanks sort last, and the
 choice is saved to your account. *Since 1.6.0.* The Device cell's small print
@@ -70,7 +72,10 @@ last_online_time, last_online_ip, group_id, alias, created_at, updated_at
 ```
 
 so tooling built against that format keeps working unchanged. CortenDesk
-appends `group_name`, `owner`, `status` and `note` after them.
+appends `group_name`, `owner`, `status`, `note`, `registered_ip`,
+`incoming_only`, `lan_ip` and `lan_ip_seen_at` after them. A value that a
+spreadsheet would run as a formula gets an apostrophe in front; see
+[Audit logs](Audit-Logs).
 
 For scripted, repeated pulls prefer the [Automation API](Automation-API) —
 device payloads carry the same inventory as JSON.
@@ -82,7 +87,7 @@ device payloads carry the same inventory as JSON.
 <img src="images/devices-bulk-actions.jpg" alt="Three devices selected with the bulk actions bar showing Add to Address Book and Delete" width="100%">
 
 Tick the checkbox on a row — or the header checkbox for the whole page — and a
-bulk bar appears with two actions:
+bulk bar appears with these actions:
 
 - **Add to Address Book…** opens a picker listing your personal book plus any
   shared book you can add entries to (read/write or better under its
@@ -92,8 +97,13 @@ bulk bar appears with two actions:
 
   <img src="images/devices-add-to-book.jpg" alt="Popup asking which address book to add the three selected devices to" width="100%">
 
-- **Delete** moves the selection to the recycle bin — one confirmation for the
-  batch, restorable as ever.
+- **Move to Group…** puts the selection in one device group you can access, or
+  in no group. *Since 1.8.1.*
+- **Incoming only** and **Allow outgoing** stop the selected devices starting
+  sessions, or let them again. See [Server access
+  control](Server-Access-Control#incoming-only). *Since 1.10.0.*
+- **Delete** moves the selection to the recycle bin after one confirmation for
+  the batch. See [Deleting a device](#deleting-a-device).
 
 Selection is deliberately scoped to the page you are looking at: it clears
 whenever you change filters, search or pages, so a bulk delete can never touch
@@ -104,13 +114,21 @@ group, select the page, add it to a book.
 
 *Since 1.8.0.*
 
-<img src="images/device-detail.jpg" alt="Device detail page showing hardware facts, note, address book membership and recent connections for one device" width="100%">
+<img src="images/device-detail.jpg" alt="Device detail page with Edit and Delete buttons, hardware facts including LAN IP, recent connections with session notes, and clipboard file transfers" width="100%">
 
-Click a device's name (or the eye icon on its row) for the full picture: OS,
-CPU, memory, client version and user, last and first IP, UUID, first and last
-seen, group, owner and strategy. The note is editable in place. Below that:
-which address books carry the device, and its recent connections, file
-transfers and alarms, each linking into the full log filtered to this device.
+Click a device's name or alias (or the eye icon on its row) for the full
+picture: OS, CPU, memory, client version and user, last IP, LAN IP, whether it
+may start sessions, the address it registered from, the full UUID, first and
+last seen, group, owner and strategy. The note is editable in place. Below
+that: which address books carry the device, and its recent connections (with
+[session notes](Audit-Logs#session-notes)), file transfers, alarms and
+notifications, each linking into the full log filtered to this device.
+
+Since 1.10.0 the page has **Edit** and **Delete** buttons, which open the same
+editor and [delete dialog](#deleting-a-device) as the device list. Under
+**Address books** you can add the device to a book or remove it from one,
+limited to books you can write to. The alias in the device list links here, and
+read-only roles get the eye icon too.
 
 The activity sections follow the audit permission, like the log screens they
 excerpt. **Registered from** is the address the device first appeared from —
@@ -127,7 +145,8 @@ Open a device to set:
 | **Device group** | The "folder" it belongs to. Drives access — see below. |
 | **Assigned user** | The owner. A non-admin sees their own devices. |
 | **Strategy** | A [device policy](Strategies-(Device-Policies)) pinned to this device. |
-| **Note** | Free text. |
+| **Note** | Free text, up to 500 characters. |
+| **Can start sessions** | Off makes the device [incoming only](Server-Access-Control#incoming-only). *Since 1.10.0.* |
 
 The RustDesk ID itself is only editable when pre-registering.
 
@@ -165,7 +184,7 @@ right policy from their first connection.
 
 ## The approval gate
 
-**Settings → Security → require device approval**, off by default.
+**Settings → Server → Require device approval**, off by default.
 
 With it on, a device that registers for the first time is created with status
 `pending` instead of `active`. Pending devices are held in a separate tab and do
@@ -175,6 +194,22 @@ removes it.
 Turn this on when you do not want an unknown machine appearing in the fleet just
 because someone pointed a client at your server. Devices already approved are
 unaffected when you toggle it.
+
+## Deleting a device
+
+<img src="images/device-delete.jpg" alt="Delete device dialog with the Also remove from address books (2 entries) option ticked" width="100%">
+
+**Delete** on a row, in the bulk bar or on the device page asks once before
+moving the device to the recycle bin. Since 1.10.0 the dialog also offers
+**Also remove from address books**, with the number of entries the device has
+across all books, ticked when there are any. Only books you can edit are
+changed, and the result says how many entries were removed and how many were
+kept in books you cannot edit. Each book changed gets a console audit entry.
+
+Restoring the device does not put its address book entries back.
+
+The [Automation API](Automation-API#deleting-a-device) deletes permanently and
+leaves address books alone unless you pass `remove_from_address_books=true`.
 
 ## Recycle bin
 

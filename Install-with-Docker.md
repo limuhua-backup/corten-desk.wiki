@@ -2,14 +2,14 @@
 
 The image is self-contained: the ID server (`hbbs`), the relay (`hbbr`),
 php-fpm, nginx, the scheduler, the native web client, and the WebSocket bridge
-between them. The console listens on **8080**; the servers on the usual
-**21115–21119**.
+between them. The console listens on **8080** (`CORTENDESK_HTTP_PORT` changes
+it); the servers on the usual **21115–21119**.
 
 Images are published on every release:
 
 ```bash
-docker pull marcpope/cortendesk:1.5.0
-docker pull ghcr.io/marcpope/cortendesk:1.5.0
+docker pull marcpope/cortendesk:1.11.0
+docker pull ghcr.io/marcpope/cortendesk:1.11.0
 ```
 
 `latest` and the `<major>.<minor>` tag (e.g. `0.9`) move only on stable
@@ -47,7 +47,7 @@ docker run -d --name cortendesk \
   -e APP_URL=http://your-host:8080 \
   -p 8080:8080 -p 21115-21119:21115-21119 -p 21116:21116/udp \
   -v cortendesk-data:/data \
-  marcpope/cortendesk:1.5.0
+  marcpope/cortendesk:1.11.0
 ```
 
 Open <http://localhost:8080> and sign in as **admin / changeme**. Change that
@@ -64,7 +64,7 @@ Good enough to evaluate. For anything real, use MySQL.
 ```yaml
 services:
   cortendesk:
-    image: marcpope/cortendesk:1.5.0
+    image: marcpope/cortendesk:1.11.0
     ports:
       - "8080:8080"
       - "21115:21115"
@@ -146,8 +146,26 @@ docker compose logs -f cortendesk
 | `CORTENDESK_ADMIN_USER` | `admin` | First-boot account only. |
 | `CORTENDESK_ADMIN_PASSWORD` | `changeme` | First-boot account only. |
 | `TRUSTED_PROXIES` | private ranges | Override if your proxy sits outside RFC1918. |
+| `CORTENDESK_HTTP_PORT` | `8080` | Port nginx listens on inside the container. The healthcheck and the built-in `hbbs` follow it. Publish it with `-p <host>:<port>`. Not 9000 or 21115–21119; the container refuses to start on those. *Since 1.11.0.* |
+| `CORTENDESK_UPDATE_CHECK` | `true` | `false` stops the GitHub release check (every 6 hours) and hides the update badge and status line. *Since 1.11.0.* |
+| `CORTENDESK_LOG_LEVEL` | unset | One level for the console and `hbbs`/`hbbr`: `debug`, `info`, `notice`, `warning`, `error` or `critical`. `warning` and above also drop php-fpm's line per request. See below. *Since 1.11.0.* |
+| `CORTENDESK_FPM_MAX_CHILDREN` | `24`, or less under a memory limit | PHP workers. See [sizing](#sizing-for-larger-fleets). *Since 1.11.0.* |
+| `CORTENDESK_NGINX_WORKER_CONNECTIONS` | `4096` | Connections per nginx worker, at least 64. See [sizing](#sizing-for-larger-fleets). *Since 1.11.0.* |
+| `CORTENDESK_NOTIFY_TIMEOUT` | `15` | Seconds (1 to 60) a scheduled [notification](Notifications#retries) waits for Apprise. *Since 1.11.0.* |
 
 Most settings can also be changed later in **Settings** without restarting.
+
+### Log levels
+
+`CORTENDESK_LOG_LEVEL` sets Laravel's `LOG_LEVEL` and the `RUST_LOG` that
+`hbbs` and `hbbr` read. `LOG_LEVEL` or `RUST_LOG` set on their own win over it.
+
+If you set `RUST_LOG` directly, set it on the container (`-e` or Compose
+`environment:`), and use a level the servers know: `off`, `error`, `warn`,
+`info`, `debug` or `trace`. Laravel's `warning` is not one of them, and an
+unknown word silences `hbbs` and `hbbr`. `RUST_LOG` also takes the filter
+syntax, such as `RUST_LOG=info,hbbs=debug,hbbr=debug`. A plain `RUST_LOG=debug`
+also logs the HTTP client `hbbs` uses to poll the console every few seconds.
 
 ## What happens on first boot
 
@@ -157,11 +175,58 @@ Most settings can also be changed later in **Settings** without restarting.
 2. Generates `APP_KEY` into `/data` if you did not supply one.
 3. Waits for the database, then runs migrations.
 4. Creates the admin account — a no-op once any user exists.
-5. Renders the nginx config, pointing `/ws/id` and `/ws/relay` at the ID server
+5. Sizes php-fpm and nginx (see [sizing](#sizing-for-larger-fleets)) and
+   renders the nginx config, pointing `/ws/id` and `/ws/relay` at the ID server
    and relay over loopback.
 6. Starts `hbbs`, `hbbr`, php-fpm, nginx, and the Laravel scheduler.
 
 Migrations run on every start, so upgrading is just a new image tag.
+
+## Sizing for larger fleets
+
+*Since 1.11.0. Before that the image ran 5 PHP workers and 1,024 nginx
+connections, which took the console and client API down at around 700
+devices.*
+
+Every heartbeat, inventory upload and console page takes a PHP worker while it
+runs. The image starts up to 24 workers. Under a container memory limit it
+starts fewer, about one per 80 MB of the limit and never fewer than 5. A worker
+uses about 35 MB, most of it shared. If the log shows `server reached
+pm.max_children setting`, raise `CORTENDESK_FPM_MAX_CHILDREN`. With MySQL, keep
+it below the database's `max_connections`.
+
+SQLite commits one write at a time. For several hundred devices or more, use
+MySQL or MariaDB.
+
+nginx runs one worker per CPU with 4,096 connections each. Each proxied request
+holds two open files, so the container needs a high open-file limit. Many
+Docker hosts start containers at 1,024. The container raises its own limit as
+far as the host's hard limit allows (up to 65,536), and logs a warning when it
+is still under 4,096:
+
+```
+[cortendesk] WARNING: only 1024 open files allowed (hard limit 1024).
+[cortendesk]          Larger fleets need more: docker run --ulimit nofile=65536:65536
+```
+
+If you see it, start the container with `--ulimit nofile=65536:65536`, or in
+Compose:
+
+```yaml
+services:
+  cortendesk:
+    ulimits:
+      nofile: 65536
+```
+
+The startup log shows what was applied:
+
+```
+[cortendesk] php-fpm 24 workers, nginx 4096 connections per worker, 65536 open files
+```
+
+A reverse proxy in front has its own connection, open-file and timeout limits.
+Raise those too, or it becomes the bottleneck.
 
 ## TLS and the web client
 
@@ -233,6 +298,14 @@ mixed-content or upgrade error.
 
 **"Please provide a valid cache path" or permission errors on start.** The
 `/data` volume is not writable. Recreate it rather than chowning by hand.
+
+**`Console link: policy pull failed ... Connection refused` at start.** Harmless
+when `Console link: reachable again` follows a few seconds later: `hbbs` started
+before the console was answering. See
+[Troubleshooting](Troubleshooting#console-link-policy-pull-failed-in-the-log).
+
+**Console slow or timing out with many devices.** See
+[sizing](#sizing-for-larger-fleets).
 
 **Sign-in redirects back to the login page over HTTPS.** Make sure `APP_URL`
 uses `https://` and your proxy sends `X-Forwarded-Proto`.

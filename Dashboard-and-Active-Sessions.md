@@ -58,6 +58,10 @@ The sweep runs on the scheduler. **Docker** runs it automatically; a **manual
 install must have the cron entry**, or sessions from powered-off machines will
 accumulate as permanently "active".
 
+Active sessions from RustDesk 1.5.0 clients that never end, recorded before
+1.11.0, are duplicate rows rather than open sessions. See [duplicate
+records](Audit-Logs#duplicate-records-from-rustdesk-150).
+
 ## Related
 
 - [Audit logs](Audit-Logs)

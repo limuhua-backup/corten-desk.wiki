@@ -78,6 +78,35 @@ closed, so without this it would show as active indefinitely.
 
 Runs every five minutes on the scheduler.
 
+### Remove duplicate audit records
+
+*Since 1.11.0.*
+
+```bash
+php artisan cortendesk:dedupe-audits            # report only
+php artisan cortendesk:dedupe-audits --force    # remove the copies
+```
+
+Removes the connection, file transfer and alarm rows that RustDesk 1.5.0
+clients stored two or three times before 1.11.0 (see
+[Audit logs](Audit-Logs#duplicate-records-from-rustdesk-150)). Without
+`--force` it only prints how many copies it found in each table.
+
+A row counts as a copy when it matches an earlier row from the same device and
+arrived on the client's retry schedule: about 10 seconds after the first, then
+about 30 seconds after that. The same transfer repeated by hand a minute later
+is kept, and a second run finds nothing. For connections, the authorized row is
+kept and takes the earliest start time. Rows with a note or a disconnect
+request are never removed.
+
+| Option | Effect |
+|---|---|
+| `--force` | Remove the copies. Without it nothing changes (`--dry-run` is the default). |
+| `--all` | Look at every row. By default only rows since 2026-10-01, when RustDesk 1.5.0 shipped. |
+| `--any-version` | Also look at devices that report a client older than 1.5.0, or none. By default only devices on 1.5.0 or later. |
+
+Back up the database before running it with `--force`.
+
 ## Migration
 
 ### Import from lejianwen/rustdesk-api
@@ -104,6 +133,20 @@ running.
 
 Without it, logs grow forever and sessions from powered-off machines pile up as
 permanently active.
+
+### Clear stuck task locks after upgrading to 1.10.1
+
+Before 1.10.1, a manual install whose PHP has `pcntl_signal` in
+`disable_functions` (a common hosting-panel default) ran each locked task once
+and then left it locked for 24 hours. Notifications, the stale-session sweep
+and the diagnostics heartbeat stopped. 1.10.1 fixes this and lets locks expire
+after minutes. After upgrading, clear the old locks once:
+
+```bash
+php artisan schedule:clear-cache
+```
+
+Docker installs are not affected.
 
 ## Related
 

@@ -152,10 +152,59 @@ Docker runs it automatically. A manual install needs the cron entry:
 The same cron entry drives log pruning, so if logs are also growing without
 bound, this is the cause.
 
+## Scheduled tasks stopped on a manual install
+
+Notifications stop, sessions stay open and **Diagnostics** shows no fresh
+scheduler heartbeat, even though the cron entry runs. On releases before
+1.10.1 this happens when PHP has `pcntl_signal` in `disable_functions`, which
+many hosting panels set: each task ran once and then stayed locked for 24
+hours. Upgrade to 1.10.1 or later, then clear the stuck locks once:
+
+```bash
+php artisan schedule:clear-cache
+```
+
 ## Logs grow forever
 
 Retention is `0`, which means keep everything, or the scheduler is not running.
 See above and [Audit logs](Audit-Logs).
+
+## Every session appears three times
+
+RustDesk 1.5.0 clients with a console before 1.11.0 stored each connection,
+file transfer and alarm three times, and the copies stayed on the dashboard as
+active sessions. Upgrade to 1.11.0, then remove the copies with
+[`cortendesk:dedupe-audits`](Command-Line-Reference#remove-duplicate-audit-records).
+
+## Console slow or unreachable with many devices
+
+Requests queue when every PHP worker is busy, and nginx refuses connections
+when it runs out of open files. The Docker image sizes both for larger fleets
+since 1.11.0; see [sizing in Docker](Install-with-Docker#sizing-for-larger-fleets)
+and [on a VM](Install-on-a-VM#sizing-for-larger-fleets). Look for
+`server reached pm.max_children setting` or `Too many open files` in the log.
+
+## `Console link: policy pull failed` in the log
+
+```
+Console link: policy pull failed, keeping the last policy: ... Connection refused ...
+Console link: reachable again
+```
+
+Right after the container starts this is harmless. `hbbs` asks the console for
+the [server access](Server-Access-Control) policy every few seconds and
+started before the console was answering. When `reachable again` follows, the
+link works.
+
+If it does not follow:
+
+- `HTTP 401`: the console and `hbbs` have different `CORTENDESK_SERVER_SECRET`
+  values.
+- `HTTP 404`: the console has no `CORTENDESK_SERVER_SECRET`.
+- Connection refused or a timeout that persists: `CORTENDESK_CONSOLE_URL` on a
+  separate `hbbs` does not reach the console.
+
+**Diagnostics → ID server link** shows when `hbbs` last fetched the policy.
 
 ## Permission errors on start, or "Please provide a valid cache path"
 

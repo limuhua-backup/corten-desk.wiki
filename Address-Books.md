@@ -41,7 +41,7 @@ Manage does not bypass a book's own rules.
 An entry is a peer: its RustDesk ID, an alias, tags and a note. Entries are what
 the client actually sees in its address book pane.
 
-Entries come from three places:
+Entries come from four places:
 
 - **By hand** — the entry editor on this screen.
 - **Synced by clients** — clients with write access push peers, along with the
@@ -52,6 +52,18 @@ Entries come from three places:
   skipped, and the target list honours the book's share rules — you only see
   books you can write to. See
   [bulk actions](Devices-and-Device-Groups#bulk-actions).
+- **From the device page** (*since 1.10.0*): add one device to a book or remove
+  it, limited to books you can write to.
+
+Deleting a device can also remove its entries from the books you can edit; see
+[Deleting a device](Devices-and-Device-Groups#deleting-a-device).
+
+## Audit trail
+
+Creating, renaming and deleting books, adding and removing tags, adding,
+editing and removing entries, and changing share rules are all written to the
+console audit log, with the book's name. *Before 1.10.0 the Address Books
+screen did not record entry, tag or rename changes.*
 
 ## Tags
 

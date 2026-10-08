@@ -29,7 +29,9 @@ SHA-256 recorded so you can compare against what you built.
   published. Switch it off in **Settings → Server**.
 
 Downloads stream as attachments with `nosniff`, so an uploaded file can never
-execute in the browser. Both public routes are rate-limited.
+execute in the browser. Both public routes are rate-limited. In the Docker
+image nginx sends the file itself once the console has checked it is published
+(*since 1.10.0*); a manual install streams it through PHP.
 
 ## Size limits
 

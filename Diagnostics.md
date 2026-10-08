@@ -4,8 +4,13 @@
 
 **System → Diagnostics**: one page that answers "is everything up?" — the
 application, database, ID server and relay reachability, local API, WebSocket
-readiness, scheduler heartbeat and SMTP state, plus fleet counts and the client
-version spread.
+readiness, scheduler heartbeat, the ID server link and SMTP state, plus fleet
+counts and the client version spread.
+
+**ID server link** (*since 1.10.0*) shows when `hbbs` last fetched the
+[server access](Server-Access-Control) policy. A stale **Scheduler** card on a
+manual install, with cron running, is the lock problem fixed in 1.10.1; see
+[Troubleshooting](Troubleshooting#scheduled-tasks-stopped-on-a-manual-install).
 
 <img src="images/diagnostics.jpg" alt="Fleet diagnostics page with status cards for application, database, ID server, relay, API, WebSocket bridge, scheduler and SMTP" width="100%">
 

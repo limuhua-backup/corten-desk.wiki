@@ -15,6 +15,28 @@ password reset, or an emailed sign-in code.
 
 Only a full administrator can grant the administrator flag or assign a role.
 
+## The user detail page
+
+*Since 1.10.0.*
+
+<img src="images/user-detail.jpg" alt="User detail page with the profile card (username, email, role, groups, two-factor, sign-in method) and the user's recent sign-ins" width="100%">
+
+Click a username on **Users** (or the eye icon on its row) for one person in
+full: role, groups, two-factor, sign-in method, when the account was created
+and last signed in, the devices and address books they own, recent sign-ins,
+recent console actions and connections.
+
+Each section follows the permission of the screen it comes from. Sign-ins and
+console actions need **Manage** on Logs, connections need **View** on Logs,
+devices need **View** on Devices (and list only devices you can see), and
+address books need **View** on Address books. Lists stop at 25 rows and link to
+the full log where there is one.
+
+Connections are listed two ways: into devices the user owns, and from the
+RustDesk IDs the user has signed in on with the RustDesk client. The log
+records devices, not people, so anyone else using that machine shows up there
+too.
+
 ## Disabling and force-logout
 
 A user can be **disabled** rather than deleted. A disabled account cannot sign

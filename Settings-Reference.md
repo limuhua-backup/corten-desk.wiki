@@ -1,6 +1,6 @@
 # Settings reference
 
-**Settings** is administrator-only and has six tabs. Most settings take effect
+**Settings** is administrator-only and has seven tabs. Most settings take effect
 immediately, without a restart.
 
 Settings stored here override the equivalent environment variable. Environment
@@ -114,6 +114,11 @@ Apprise-based fleet and security alerts — endpoint, delivery mode, per-event
 switches, cooldown and device scoping. Covered in full on
 [Notifications](Notifications).
 
+Since 1.11.0 a send that fails with a timeout or a temporary error is retried
+about 1 and 5 minutes later, and Recent deliveries shows the attempts. See
+[retries](Notifications#retries). How long scheduled sends wait for Apprise is
+the `CORTENDESK_NOTIFY_TIMEOUT` environment variable, not a setting here.
+
 ## Maintenance
 
 | Setting | Default | What it does |
@@ -124,6 +129,15 @@ switches, cooldown and device scoping. Covered in full on
 Retention covers connections, file transfers, logins, alarms and the console
 audit trail. Automatic pruning needs the scheduler — running inside the Docker
 image already, but a manual install must add the cron entry.
+
+## Environment only
+
+Some settings have no screen and are read from the environment at start, among
+them `CORTENDESK_DOWNLOADS_MAX_MB`, `CORTENDESK_UPDATE_CHECK` and
+`CORTENDESK_NOTIFY_TIMEOUT`, and in the Docker image `CORTENDESK_HTTP_PORT`,
+`CORTENDESK_LOG_LEVEL`, `CORTENDESK_FPM_MAX_CHILDREN` and
+`CORTENDESK_NGINX_WORKER_CONNECTIONS`. See
+[Install with Docker](Install-with-Docker#environment-variables).
 
 ## Related
 

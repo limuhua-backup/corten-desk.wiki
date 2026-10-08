@@ -23,6 +23,10 @@ TLS](Reverse-Proxy-and-TLS).
 
 **Browser:** best in Chrome or Edge. The desktop stream requires WebCodecs.
 
+The client connects with the ID server and key saved in **Settings → Server**.
+*Since 1.10.0; before that it read only the environment variables, so a key
+changed in Settings did not reach it.*
+
 ## What it does
 
 - **Screen** — hardware-accelerated video via WebCodecs (VP8, VP9, H.264, H.265
@@ -49,7 +53,21 @@ Since 1.8.0, session controls matching the desktop client:
 - **Local recording** — record the session in the browser; the file downloads
   locally and is never uploaded
 - **Fullscreen** — the bars slide off-screen; a small arrow at each screen edge
-  brings them back, so nothing steals the pointer from the remote desktop
+  brings them back, so nothing steals the pointer from the remote desktop.
+  Since 1.11.0 the button sits in the toolbar next to the monitor selector. It
+  is hidden in browsers without fullscreen support, such as Safari on iPhone.
+
+## Remembered settings
+
+*Since 1.11.0.*
+
+Display and media choices carry over to the next session: image quality
+(including custom quality), FPS and adaptive FPS, codec, scale mode, the remote
+cursor options, text clipboard, and audio (receive, mute and volume). They are
+stored in the browser and apply to every device, not one at a time.
+
+**Reset settings to defaults**, at the bottom of the **More options** menu, puts
+them back and resets the session you are in.
 
 ## Saved passwords
 

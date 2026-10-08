@@ -51,9 +51,10 @@ Docker Desktop), can pass as each other. Prefer having users sign in.
 
 ## Incoming only
 
-Set per device in the device editor, or with the **Incoming only** bulk action
-on Devices. The device can be controlled, but `hbbs` refuses sessions it
-starts. Works in both modes (best effort for signed-out clients in Open mode).
+Turn off **Can start sessions** in the device editor, or select devices and use
+the **Incoming only** bulk action (**Allow outgoing** undoes it). The device
+can be controlled, but `hbbs` refuses sessions it starts. The device page shows
+**Sessions: Incoming only**. Works in both modes (best effort for signed-out clients in Open mode).
 
 ## What users see
 

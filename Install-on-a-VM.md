@@ -55,7 +55,7 @@ composer install --no-dev --optimize-autoloader
 `main` always equals the latest release. To pin a version:
 
 ```bash
-git checkout v1.1.0
+git checkout v1.11.0
 ```
 
 ## 3. Configure
@@ -93,6 +93,11 @@ CORTENDESK_WS_RELAY_URL=wss://console.example.com/ws/relay
 
 `APP_KEY` encrypts the SMTP password, the OIDC client secret and 2FA secrets.
 Back it up with the database — one without the other is not a usable restore.
+
+Two optional settings since 1.11.0: `CORTENDESK_UPDATE_CHECK=false` stops the
+GitHub release check and hides the update badge, and
+`CORTENDESK_NOTIFY_TIMEOUT` (default 15 seconds) sets how long scheduled
+[notifications](Notifications#retries) wait for Apprise.
 
 ## 4. Migrate and cache
 
@@ -134,7 +139,8 @@ server {
     root /opt/cortendesk/public;
     index index.php;
 
-    client_max_body_size 64m;
+    # Client installer uploads, up to 512 MB by default (CORTENDESK_DOWNLOADS_MAX_MB)
+    client_max_body_size 528m;
 
     location / {
         try_files $uri $uri/ /index.php?$query_string;
@@ -143,6 +149,7 @@ server {
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_read_timeout 300s;   # copying and hashing a large upload
     }
 
     location ~ /\.(?!well-known).* {
@@ -185,6 +192,17 @@ sudo nginx -t && sudo systemctl reload nginx
 Skip the two `/ws/` blocks if you are not using the in-browser client. The
 console itself works without them.
 
+PHP has its own upload limits. Raise them to match nginx, then restart
+php-fpm:
+
+```ini
+; /etc/php/8.4/fpm/conf.d/99-cortendesk.ini
+upload_max_filesize = 528M
+post_max_size = 528M
+```
+
+See [Client downloads](Client-Downloads#size-limits).
+
 ## 7. Scheduler
 
 Log retention, pruning and other maintenance run through Laravel's scheduler.
@@ -197,6 +215,10 @@ sudo crontab -u www-data -e
 ```
 * * * * * cd /opt/cortendesk && php artisan schedule:run >> /dev/null 2>&1
 ```
+
+If your PHP lists `pcntl_signal` in `disable_functions` (hosting panels often
+do), use 1.10.1 or later. Earlier releases ran each scheduled task once and
+then left it locked for a day.
 
 ## 8. Point your devices at it
 
@@ -215,6 +237,42 @@ app honours `X-Forwarded-*` headers already. Set `APP_URL` to the public HTTPS
 URL. If your proxy sits outside the private address ranges, set
 `TRUSTED_PROXIES` in `.env` to its address — see
 [Reverse proxy and TLS](Reverse-Proxy-and-TLS).
+
+## Sizing for larger fleets
+
+Every heartbeat, inventory upload and console page takes a php-fpm worker
+while it runs. Ubuntu's pool starts with `pm.max_children = 5`, which a few
+hundred devices fill: requests queue in nginx and the console stops answering.
+The Docker image uses 24 since 1.11.0. Set the same in
+`/etc/php/8.4/fpm/pool.d/www.conf` if the VM has the memory (about 40 MB per
+worker):
+
+```ini
+pm = dynamic
+pm.max_children = 24
+pm.start_servers = 6
+pm.min_spare_servers = 3
+pm.max_spare_servers = 12
+pm.max_requests = 1000
+```
+
+With MySQL, keep `pm.max_children` below the database's `max_connections`. If
+the php-fpm log shows `server reached pm.max_children setting`, raise it.
+
+nginx needs enough connections and open files for every device's requests.
+The image uses 4096 connections per worker and twice that in open files. In
+`/etc/nginx/nginx.conf`:
+
+```nginx
+worker_rlimit_nofile 8192;      # top level
+
+events {
+    worker_connections 4096;    # Ubuntu ships 768
+}
+```
+
+Restart php-fpm and reload nginx afterwards. Use MySQL or MariaDB, not SQLite, past a few hundred devices: SQLite commits
+one write at a time.
 
 ## Upgrading
 
@@ -272,3 +330,13 @@ without HTTPS, or an `APP_URL` that does not match the address in the browser.
 
 **Locked out by SSO or 2FA.** Set `CORTENDESK_OIDC_DISABLED=true` in `.env`, or
 run `sudo -u www-data php artisan cortendesk:2fa-reset <username>`.
+
+**Notifications stopped and Diagnostics shows no fresh scheduler heartbeat,
+though cron runs.** Before 1.10.1, with `pcntl_signal` in PHP's
+`disable_functions`, scheduled tasks ran once and then stayed locked. Upgrade,
+then clear the stuck locks once:
+`sudo -u www-data php artisan schedule:clear-cache`.
+
+**Uploads of large installers fail with 413 or an empty error.** nginx
+`client_max_body_size` or PHP `upload_max_filesize`/`post_max_size` is below
+the file size. See step 6.
