@@ -110,9 +110,14 @@ timestamps, and in 1.8.0 with `registered_ip`):
   "updated_at": "2026-08-06T14:00:00+00:00",
   "user": { "id": 6, "username": "dana" },
   "device_group": { "id": 1, "name": "Head Office" },
-  "disabled": false
+  "disabled": false,
+  "possible_duplicates": []
 }
 ```
+
+`possible_duplicates` (since 1.12.0) lists the IDs of devices that look like
+the same machine under another ID, the same pairs the Devices screen flags. It
+is empty when there are none or the pair was marked not a duplicate.
 
 `status` is `active`, `pending` (held at the
 [approval gate](Devices-and-Device-Groups#the-approval-gate)) or `disabled`

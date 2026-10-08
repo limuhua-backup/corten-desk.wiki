@@ -195,6 +195,26 @@ Turn this on when you do not want an unknown machine appearing in the fleet just
 because someone pointed a client at your server. Devices already approved are
 unaffected when you toggle it.
 
+## Possible duplicates
+
+*Since 1.12.0.* RustDesk gives a machine a new ID after a reinstall, a cloned
+image or a UUID mismatch, which leaves two entries for one machine: the old one
+goes quiet and the new one reports in. CortenDesk flags pairs that look like
+this:
+
+- the same machine UUID on two IDs, or
+- the same hostname, signed-in user and platform. Generic hostnames
+  (`localhost`, `ubuntu`, `MacBook-Pro` and the like) and phones are left out,
+  because unrelated devices share them.
+
+Flagged devices get a badge on the list, and the **Possible duplicates** chip
+lists only them, with each pair together. The device page names the other
+device and offers **Open**, **Delete** and **Not a duplicate**. If both still
+report in, they are probably two machines cloned from one image: mark them
+**Not a duplicate** and the flag goes away for that pair. Devices in the
+recycle bin or waiting for approval are not checked, and you only see pairs
+inside the devices you can see.
+
 ## Deleting a device
 
 <img src="images/device-delete.jpg" alt="Delete device dialog with the Also remove from address books (2 entries) option ticked" width="100%">

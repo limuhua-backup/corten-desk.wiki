@@ -37,6 +37,13 @@ RustDesk IDs the user has signed in on with the RustDesk client. The log
 records devices, not people, so anyone else using that machine shows up there
 too.
 
+## Appearance
+
+*Since 1.12.0.* The light/dark switch in the top bar is saved to the account, so
+it holds in every tab, browser and device. **My Account → Appearance** also
+offers **Match system**, which follows the operating system's setting. The
+sign-in page uses the last choice made in that browser.
+
 ## Disabling and force-logout
 
 A user can be **disabled** rather than deleted. A disabled account cannot sign
