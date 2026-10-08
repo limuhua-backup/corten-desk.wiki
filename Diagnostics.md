@@ -23,9 +23,11 @@ vendor feed.
 identities stripped, so it can be pasted into a bug report as-is.
 
 This is a status page, not monitoring: it reports when you open it. For alerts
-that come to you, see [Notifications](Notifications).
+that come to you, see [Notifications](Notifications). For load balancers and
+uptime monitors, see [Health checks](Health-Checks).
 
 ## Related
 
 - [Notifications](Notifications)
+- [Health checks](Health-Checks)
 - [Troubleshooting](Troubleshooting)

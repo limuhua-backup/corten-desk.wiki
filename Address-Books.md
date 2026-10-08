@@ -11,6 +11,10 @@ current clients both work against the same data.
 Every user gets a **personal** book automatically. It is theirs, it is not
 shared, and it cannot be shared.
 
+Deleting a user deletes their personal book. A personal book left behind by a
+user deleted before 1.0.2 shows an **Orphaned** badge, and an administrator can
+delete it.
+
 **Shared** books are created in the console and handed out with share rules. Use
 them for the peer lists a team works from.
 

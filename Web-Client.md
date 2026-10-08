@@ -44,7 +44,8 @@ changed in Settings did not reach it.*
 Since 1.8.0, session controls matching the desktop client:
 
 - **Remote power and security** — restart the remote device, request elevation,
-  privacy mode, block the host's own input, lock after disconnect
+  privacy mode, block the host's own input, lock after disconnect, and since
+  1.9.0 [lock the screen](#lock-remote-screen)
 - **Display** — change the remote resolution, virtual displays, codec, quality
   and FPS, remote cursor behaviour
 - **Remote terminal** — text terminal sessions, shown only when the device
@@ -56,6 +57,56 @@ Since 1.8.0, session controls matching the desktop client:
   brings them back, so nothing steals the pointer from the remote desktop.
   Since 1.11.0 the button sits in the toolbar next to the monitor selector. It
   is hidden in browsers without fullscreen support, such as Safari on iPhone.
+
+**View only**, in the toolbar, stops everything you do from reaching the remote
+device: mouse, keyboard, clipboard sends and the remote terminal. Turning it on
+closes an open terminal. The picture, audio and voice calls carry on.
+
+For touch screens the dock at the bottom has two input modes. In **Pointer**
+mode a touch acts as a pressed mouse button. In **Touch** mode a drag moves the
+cursor, a tap clicks and a long press right-clicks.
+
+## Voice calls
+
+*Since 1.9.0.*
+
+Talk to the person at the remote device. Open the side panel's **Chat** tab and
+click **Voice call**. The remote user gets a call request in their RustDesk
+client and accepts or declines it. Audio flows both ways only after they
+accept; until then the status reads "Waiting for the remote user…". Click
+**End call** to hang up. The call also ends when either side hangs up or the
+session closes.
+
+Requirements:
+
+- **Chrome or Edge**, on HTTPS or `http://localhost`. The microphone and the
+  Opus encoder the client uses are only available there. Elsewhere the button
+  is disabled and says so.
+- **Microphone permission.** The browser asks the first time.
+- **Receive remote audio** on, under **Session media** in the **More options**
+  menu. With it off the peer never opens its microphone, so the client refuses
+  to start a call.
+- **Audio allowed by the device.** A device or
+  [strategy](Strategies-(Device-Policies)) that turns audio off blocks calls,
+  and switching it off mid-call ends the call.
+
+Your microphone is sent as mono Opus with echo cancellation and noise
+suppression. Any microphone sample rate works: the client tells the peer the
+rate the encoder actually produces, so a 44.1 kHz microphone decodes correctly.
+
+## Lock remote screen
+
+*Since 1.9.0.*
+
+**More options → Remote controls → Lock remote screen** locks the remote
+device's screen at once, the same as the user locking it themselves. The
+session stays connected.
+
+It is offered when the device allows keyboard input and **View only** is off.
+Unlike most remote controls it also appears for mobile peers.
+
+It differs from **Request lock after disconnect**, which asks the device to
+lock when the session ends and gets no confirmation back.
 
 ## Remembered settings
 
@@ -85,6 +136,12 @@ Permissions pushed by a [strategy](Strategies-(Device-Policies)) — file transf
 clipboard, audio and the rest — are enforced by the **device**, not by the
 client. Disabling file transfer in a strategy disables it for the web client
 exactly as it does for the desktop client.
+
+## Debug logging
+
+Add `?debug=1` to the web client's URL, or run `window.__rdDebug = true` in the
+browser console during a session, to log input mapping and display switching
+to the browser console. Off by default; it logs every input event.
 
 ## Related
 

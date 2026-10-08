@@ -182,6 +182,9 @@ also logs the HTTP client `hbbs` uses to poll the console every few seconds.
 
 Migrations run on every start, so upgrading is just a new image tag.
 
+The image's healthcheck calls `/health/live`. Point uptime monitors and load
+balancers at `/health/ready` instead. See [Health checks](Health-Checks).
+
 ## Sizing for larger fleets
 
 *Since 1.11.0. Before that the image ran 5 PHP workers and 1,024 nginx

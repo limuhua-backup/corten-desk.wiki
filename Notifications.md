@@ -30,6 +30,51 @@ The **cooldown** (default 15 minutes) is per event and subject — a flapping
 device cannot flood a channel, and one noisy device cannot silence another's
 alarm.
 
+Each message carries an Apprise type, and Slack, Discord and similar colour it
+by that: device recovered is success, device offline is info, pending approval
+and failed console sign-in are warning, security alarm and repeated connection
+failure are failure. *Since 1.9.1; before that every message was warning.*
+
+## Offline alert grace
+
+*Since 1.8.1.*
+
+**Offline alert grace (minutes)** holds back the device offline alert. Default
+**0**, up to 1440. A device counts as offline once the **Online window** (60
+seconds by default, [Settings → Server](Settings-Reference#server)) passes
+after its last heartbeat, and the grace starts then. A device that comes back
+within the grace sends nothing. Use it for machines that reboot or drop off the
+network for a few minutes.
+
+The scheduler checks presence once a minute, so an alert can arrive up to a
+minute after the grace ends.
+
+A recovery alert follows only an offline alert that was delivered. That record
+is kept in the database, so a restart in between does not lose the recovery.
+
+## Maintenance snoozes
+
+*Since 1.8.1. Administrators only.*
+
+**Presence alert maintenance**, below the notification settings, mutes device
+offline and device recovered alerts for one device or one device group. Use it
+for planned work.
+
+<img src="images/notifications-maintenance.jpg" alt="Presence alert maintenance card with Apply to, Target and Minutes fields and a Snooze alerts button, listing one snoozed device and one snoozed group with their end times and End now buttons" width="100%">
+
+Choose **Device** or **Device group** under **Apply to**, pick the target, set
+**Minutes** (15 to 10080, default 60) and click **Snooze alerts**. Snoozing a
+target again replaces its end time. Active snoozes are listed with their end
+time, and **End now** removes one. Both are recorded in the console audit log.
+
+- A group snooze covers the devices in that group at the time of the check.
+- A device that goes offline during a snooze sends no alert. If it is still
+  offline when the snooze ends, the alert goes out then.
+- A device that comes back during a snooze sends no recovery alert, even if its
+  offline alert went out before the snooze started.
+- Pending approval, failed sign-in, security alarm and connection failure
+  alerts are not affected.
+
 ## Retries
 
 *Since 1.11.0.*

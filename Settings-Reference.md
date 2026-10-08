@@ -114,6 +114,15 @@ Apprise-based fleet and security alerts — endpoint, delivery mode, per-event
 switches, cooldown and device scoping. Covered in full on
 [Notifications](Notifications).
 
+| Setting | Default | What it does |
+|---|---|---|
+| **Cooldown (minutes)** | `15` | Minimum gap between alerts for the same event and subject. |
+| **Offline alert grace (minutes)** | `0` | Wait this long after a device goes offline before alerting, up to 1440. See [offline alert grace](Notifications#offline-alert-grace). *Since 1.8.1.* |
+
+**Presence alert maintenance**, on the same tab, snoozes offline and recovery
+alerts for a device or group. See [maintenance
+snoozes](Notifications#maintenance-snoozes).
+
 Since 1.11.0 a send that fails with a timeout or a temporary error is retried
 about 1 and 5 minutes later, and Recent deliveries shows the attempts. See
 [retries](Notifications#retries). How long scheduled sends wait for Apprise is

@@ -18,6 +18,17 @@ Disables TOTP on that account so they can sign in with their password and
 re-enrol. This is the answer to "the administrator lost their phone" and it does
 not require console access.
 
+### Turn the two-factor requirement off
+
+```bash
+php artisan cortendesk:2fa-requirement status
+php artisan cortendesk:2fa-requirement off
+```
+
+For when **Require 2FA for everyone** or **for administrators** is on and nobody
+who can reach Settings has enrolled. `off` clears both switches. Users who
+already enrolled are still asked for their code. *Since 1.0.5.*
+
 ### Turn emailed sign-in verification off
 
 ```bash

@@ -45,12 +45,13 @@ What the console does, and how to set each part up.
 | [Users and access scoping](Users-and-Access-Scoping) | Who sees which devices, how that carries into the client API, and the user page |
 | [Roles and delegated administration](Roles-and-Delegated-Administration) | Grant one screen without handing over the whole console |
 | [Address books](Address-Books) | Shared books, share rules, tags — modern and legacy client APIs |
-| [Strategies (device policies)](Strategies-(Device-Policies)) | Push client settings to devices over the heartbeat, with an impact preview before each change |
-| [Web client](Web-Client) | The in-browser RustDesk client: video, audio, clipboard, file transfer, terminal, session controls, remembered settings |
+| [Strategies (device policies)](Strategies-(Device-Policies)) | Push client settings to devices over the heartbeat, with an impact preview, revision history and compliance |
+| [Web client](Web-Client) | The in-browser RustDesk client: video, audio, voice calls, clipboard, file transfer, terminal, session controls, remembered settings |
 | [Server access control](Server-Access-Control) | Approved devices only, incoming-only devices, LAN IP |
 | [Client downloads](Client-Downloads) | Publish your custom builds on a public downloads page |
-| [Notifications](Notifications) | Fleet and security events to Slack, Telegram and the rest via Apprise, with retries |
+| [Notifications](Notifications) | Fleet and security events to Slack, Telegram and the rest via Apprise, with retries, offline grace and maintenance snoozes |
 | [Fleet diagnostics](Diagnostics) | One page for "is everything up?", with a sanitized export |
+| [Health checks](Health-Checks) | `/health/live` and `/health/ready` for load balancers and uptime monitors |
 | [Two-factor authentication](Two-Factor-Authentication) | TOTP, recovery codes, enforcement, and the break-glass reset |
 | [Single sign-on (OIDC)](Single-Sign-On-(OIDC)) | Console and RustDesk client sign-in through your identity provider |
 | [Audit logs](Audit-Logs) | Connections, session notes, file transfers, logins, alarms, console actions |

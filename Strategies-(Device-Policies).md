@@ -33,7 +33,7 @@ whatever it has. Only options you actually set are pushed.
 *Since 1.10.0.*
 
 Saving a strategy (**Review Impact**), deleting one, or restoring an older
-revision first opens a preview. Nothing has changed at that point. It shows:
+[revision](#revision-history) first opens a preview. Nothing has changed at that point. It shows:
 
 - how many devices would get a different effective strategy or policy
 - high-impact controls that change, and managed options that would reset to
@@ -45,6 +45,80 @@ revision first opens a preview. Nothing has changed at that point. It shows:
 change. If the strategy was edited, or a device enrolled or moved, after the
 preview, the console refuses and asks you to review again. Turning a strategy
 on or off with its switch still applies at once.
+
+## Revision history
+
+*Since 1.9.0.*
+
+Every change to a strategy is kept as a numbered revision: a save from the
+editor, a flip of its **Enabled** switch, and a restore. A strategy that loses
+**Default** to another one gets a revision too. Each revision records who made
+it, when, how many devices the strategy was in force on, and a change note.
+Revisions cannot be edited or deleted.
+
+The editor's **Change note** field is where the reason goes. Left blank, the
+note reads "Saved from the strategy editor", or "Initial revision" for a new
+strategy.
+
+<img src="images/strategy-history.jpg" alt="Revision history for a strategy, comparing revision 3 with revision 4: three options went from not managed to set. Below, revision 4 is marked active and revision 3 has a Restore as new revision button" width="100%">
+
+**History** on a strategy's row lists its revisions, newest first, and marks
+the active one. Pick two under **Compare from** and **Compare to** to see every
+field and option that differs between them.
+
+**Restore as new revision** loads an old revision into the editor and opens the
+impact preview. Applying it writes a new revision; the old one is left as it
+was. A restore brings back the note, **Enforce** and the options. It keeps the
+strategy's current name, **Enabled** and **Default** settings, and confirmation
+timeout.
+
+Viewing history needs read access to strategies; restoring needs write access.
+
+Some changes are not revisions:
+
+- Assigning a strategy or removing an assignment. Those are in the
+  [console audit log](Audit-Logs).
+- Deleting a strategy. Its revisions stay in the database and its name is free
+  for a new strategy, but a deleted strategy leaves the list, so its history
+  can no longer be opened from the console.
+
+Strategies that existed before 1.9.0 start at revision 1, a baseline written
+by the upgrade.
+
+## Compliance
+
+*Since 1.9.0. Administrators only.*
+
+**Compliance** on a strategy's row shows which devices have picked it up. A
+device confirms a policy by echoing it back on the heartbeat after it arrives.
+
+<img src="images/strategy-compliance.jpg" alt="Compliance view for a strategy with filter buttons for Confirmed, Pending, Stale, Offline and Overridden, and a device table with last online, sent and confirmed times" width="100%">
+
+| State | Meaning |
+|---|---|
+| **Confirmed** | The device echoed the strategy's current options after they were sent. |
+| **Pending** | The options were sent, or changed, less than the confirmation timeout ago. |
+| **Stale** | The timeout has passed, the device is online, and it has not confirmed. |
+| **Offline** | The timeout has passed and the device is offline. |
+| **Overridden** | The strategy is assigned to the device, directly, through its owner or through its group, but a more specific assignment won. |
+
+The first four cover devices the strategy is in force on. The default strategy
+never shows Overridden devices, because it only applies where nothing else is
+assigned.
+
+The buttons filter by state and show the count for each. The table lists when
+each device was last online, when the current options were sent and when it
+confirmed. It shows the first 200 devices; the counts cover all of them.
+
+**Confirmation timeout (minutes)** in the editor sets how long a device may go
+unconfirmed before it counts as stale or offline. Default **15**, from 1 to
+10080 (a week). The clock starts when the current options were sent to that
+device, or when they last changed if they have not been sent yet. Online and
+offline follow the **Online window** in [Settings](Settings-Reference#server).
+
+Confirmed means the device received the options. With **Enforce** off, the
+person at the device can still change a setting afterwards, and compliance does
+not see that.
 
 ## Assigning
 
