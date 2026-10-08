@@ -36,7 +36,7 @@ you started it with:
 docker pull marcpope/cortendesk:1.11.0              # or a newer tag / :latest
 docker stop cortendesk && docker rm cortendesk
 docker run -d --name cortendesk \
-  -p 8080:8080 -p 21115-21119:21115-21119 -p 21116:21116/udp \
+  -p 8080:8080 -p 21115-21117:21115-21117 -p 21116:21116/udp \
   -v cortendesk-data:/data \
   -e APP_URL=https://console.example.com \
   # ...the rest of your original -e flags...

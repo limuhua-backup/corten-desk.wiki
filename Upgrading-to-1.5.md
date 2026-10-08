@@ -48,12 +48,12 @@ services:
   hbbs:
     image: rustdesk/rustdesk-server:latest
     command: hbbs -r rd.example.com:21117
-    ports: ["21115:21115", "21116:21116", "21116:21116/udp", "21118:21118"]
+    ports: ["21115:21115", "21116:21116", "21116:21116/udp"]
     volumes: ["./data:/root"]
   hbbr:
     image: rustdesk/rustdesk-server:latest
     command: hbbr -k _
-    ports: ["21117:21117", "21119:21119"]
+    ports: ["21117:21117"]
     volumes: ["./data:/root"]
 ```
 

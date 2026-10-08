@@ -45,7 +45,7 @@ things that usually go wrong: the key, UDP 21116, and an unreachable relay.
 ```bash
 docker run -d --name cortendesk \
   -e APP_URL=http://your-host:8080 \
-  -p 8080:8080 -p 21115-21119:21115-21119 -p 21116:21116/udp \
+  -p 8080:8080 -p 21115-21117:21115-21117 -p 21116:21116/udp \
   -v cortendesk-data:/data \
   marcpope/cortendesk:1.11.0
 ```

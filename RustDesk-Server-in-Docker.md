@@ -99,7 +99,7 @@ services:
       - "21115:21115"
       - "21116:21116"
       - "21116:21116/udp"
-      - "21118:21118"
+      - "21118:21118"   # WebSocket: for the CortenDesk container only, firewall it from the internet
     volumes:
       - ./data:/root
     depends_on:
@@ -111,7 +111,7 @@ services:
     command: hbbr -k _
     ports:
       - "21117:21117"
-      - "21119:21119"
+      - "21119:21119"   # WebSocket: same
     volumes:
       - ./data:/root
     restart: unless-stopped
@@ -171,8 +171,10 @@ CortenDesk. There is nothing in the client log to look at, because from the
 client's point of view it sent a packet and simply got no reply.
 
 ```bash
-sudo ufw allow 21115:21119/tcp
+sudo ufw allow 21115:21117/tcp
 sudo ufw allow 21116/udp
+# 21118/21119 only from the CortenDesk host, never from anywhere:
+sudo ufw allow from <cortendesk-host-ip> to any port 21118:21119 proto tcp
 ```
 
 Check the cloud security group separately — that is a second firewall, and on
