@@ -47,16 +47,19 @@ Retention has three tiers that all apply at once:
 | Weekly | 8 | the first backup of each of the last 8 weeks |
 | Monthly | 6 | the first backup of each of the last 6 months |
 
-Anything no tier covers is deleted after each scheduled run, locally and at
-the off-site copy. With the defaults you have every day for a week, every
+Anything no tier covers is deleted after each run. With the defaults you have every day for a week, every
 week for two months and every month for half a year. Set a tier to 0 to turn
 it off; all three at 0 keeps everything.
 
 ## Off-site copy
 
-Every backup, scheduled or manual, is copied after it is written. The local
-copy stays either way. A failed copy is reported on the tab and in the log and
-does not stop the next run.
+The target mirrors the list on this server. After each run, scheduled or
+manual, the new backup is uploaded and anything the server no longer has is
+removed there, whether retention pruned it or you deleted it on the tab (a
+delete on the tab also removes the off-site copy straight away). Backups that
+are missing at the target, say after it was set up or after a failed copy, go
+up on the next run. The local copy stays either way. A failed copy is reported
+on the tab and in the log and does not stop the next run.
 
 **FTP / FTPS.** Host, port, username, password, directory (created if missing,
 relative to the sign-in directory), and a TLS switch for explicit FTPS. Plain
@@ -131,4 +134,6 @@ Set `CORTENDESK_BACKUPS_PATH` to a directory PHP can write and that is backed
 up itself. Set `CORTENDESK_RUSTDESK_DIR` to your `hbbs` data directory if the
 console can read it; a restore then stages `*.restore` files there for you to
 move into place while `hbbs` is stopped. The `ftp` PHP extension is needed for
-FTP copies.
+FTP copies; distro packages ship it with TLS. If you build PHP yourself, the
+FTPS switch needs an extension built with `--with-ftp-ssl` (the console says so
+when it is missing).
