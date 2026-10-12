@@ -6,6 +6,9 @@ Upload the installers you build — with [Build Installers](Settings-Reference)
 or any other way — and hand them out from the console itself, instead of a file
 share or a USB stick.
 
+Installed clients do not update from this page. The client's auto-update only
+fetches stock releases from GitHub; see [Updating clients](Updating-Clients).
+
 <img src="images/client-downloads.jpg" alt="Client Downloads screen with two uploaded builds, publish state, ordering and a sign-in page preview" width="100%">
 
 ## Publishing a build

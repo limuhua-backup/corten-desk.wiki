@@ -51,6 +51,7 @@ What the console does, and how to set each part up.
 | [Web client](Web-Client) | The in-browser RustDesk client: video, audio, voice calls, clipboard, file transfer, terminal, session controls, remembered settings |
 | [Server access control](Server-Access-Control) | Approved devices only, incoming-only devices, LAN IP |
 | [Client downloads](Client-Downloads) | Publish your custom builds on a public downloads page |
+| [Updating clients](Updating-Clients) | What the client's auto-update does, what the console can and cannot do about it |
 | [Notifications](Notifications) | Fleet and security events to Slack, Telegram and the rest via Apprise, with retries, offline grace and maintenance snoozes |
 | [Fleet diagnostics](Diagnostics) | One page for "is everything up?", with a sanitized export |
 | [Health checks](Health-Checks) | `/health/live` and `/health/ready` for load balancers and uptime monitors |
