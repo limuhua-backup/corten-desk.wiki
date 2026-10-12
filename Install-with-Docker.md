@@ -21,45 +21,20 @@ Since 1.5 the image contains the ID server and the relay, so there is nothing to
 set up first: `APP_URL` is the address your clients and browsers reach, and the
 ID server, relay address and public key are all derived from it on first boot.
 
-Running your own `hbbs`/`hbbr` instead? Set `CORTENDESK_EMBEDDED_SERVER=false`
-and supply three values from that server:
+**Already running `hbbs`/`hbbr`?** Move them into the container. Mount the old
+data directory at `/data/rustdesk` and the key pair, device IDs and peer
+database carry over; no client needs reconfiguring. The steps are in
+[Upgrading to 1.5](Upgrading-to-1.5#consolidating-the-recommended-path).
 
-| Value | Where it comes from |
-|---|---|
-| ID server | `hbbs.example.com:21116` |
-| Relay server | `hbbs.example.com:21117` |
-| Public key | contents of `id_ed25519.pub` on the server |
-
-The bundled servers are [CortenDesk Server](https://github.com/marcpope/cortendesk-server),
-our fork of the open-source RustDesk server. If you point CortenDesk at the
-stock RustDesk images instead, a client that signs in to the console cannot
+Running separate servers is no longer the recommended setup. If you have to,
+`CORTENDESK_EMBEDDED_SERVER=false` plus the ID server, relay and public key
+settings in the [table below](#environment-variables) does it. Run those servers
+on the [CortenDesk Server](https://github.com/marcpope/cortendesk-server) image:
+against the stock RustDesk images, a client that signs in to the console cannot
 connect to anything afterwards — see
 [why](RustDesk-Server-in-Docker#why-not-the-rustdesk-images).
 
-Running them separately is documented in
-[RustDesk server in Docker](RustDesk-Server-in-Docker), which covers the three
-things that usually go wrong: the key, UDP 21116, and an unreachable relay.
-
-## Quick trial (SQLite, no database to set up)
-
-```bash
-docker run -d --name cortendesk \
-  -e APP_URL=http://your-host:8080 \
-  -p 8080:8080 -p 21115-21117:21115-21117 -p 21116:21116/udp \
-  -v cortendesk-data:/data \
-  marcpope/cortendesk:1.11.0
-```
-
-Open <http://localhost:8080> and sign in as **admin / changeme**. Change that
-password immediately.
-
-`APP_URL` has to be the address your clients reach, not `localhost`, or hbbs
-hands clients a relay address that does not resolve for them and sessions hang.
-The container warns about this at startup.
-
-Good enough to evaluate. For anything real, use MySQL.
-
-## Production (Docker Compose with MySQL)
+## Install (Docker Compose with MySQL)
 
 ```yaml
 services:
@@ -125,6 +100,16 @@ docker compose up -d
 docker compose logs -f cortendesk
 ```
 
+The entrypoint waits for the database, runs migrations, creates the first
+administrator and rebuilds every cache. Open <http://localhost:8080> and sign in
+as **admin / changeme**. Change that password immediately.
+
+`APP_URL` has to be the address your clients reach, not `localhost`, or hbbs
+hands clients a relay address that does not resolve for them and sessions hang.
+The container warns about this at startup.
+
+MariaDB works the same way: swap the `db` image and the healthcheck command.
+
 ## Environment variables
 
 | Variable | Default | Notes |
@@ -132,7 +117,7 @@ docker compose logs -f cortendesk
 | `APP_URL` | `http://localhost:8080` | Your public URL. Generated links and the OIDC callback depend on it. |
 | `APP_KEY` | generated | Left unset, one is generated on first boot and kept in `/data/.app_key`. Keep that volume. |
 | `SESSION_SECURE_COOKIE` | follows the request | Leave unset: cookies are Secure on HTTPS requests and plain HTTP on the LAN still signs in. `true` refuses sign-in over HTTP. |
-| `DB_CONNECTION` | `sqlite` | `mysql` for anything real. |
+| `DB_CONNECTION` | `sqlite` | Set `mysql`. The compose file above does. Unset, the container falls back to a SQLite file in `/data`; see [the note at the end](#sqlite). |
 | `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | — | Standard Laravel. |
 | `CORTENDESK_EMBEDDED_SERVER` | `true` | Runs `hbbs` and `hbbr` in this container. `false` to use servers you run yourself. |
 | `CORTENDESK_ID_SERVER` | `<APP_URL host>:21116` | `host:21116`. Also the default host for the ws bridge. |
@@ -146,6 +131,8 @@ docker compose logs -f cortendesk
 | `CORTENDESK_ADMIN_USER` | `admin` | First-boot account only. |
 | `CORTENDESK_ADMIN_PASSWORD` | `changeme` | First-boot account only. |
 | `TRUSTED_PROXIES` | private ranges | Override if your proxy sits outside RFC1918. |
+| `CORTENDESK_BACKUPS_PATH` | `/data/backups` | Where [Backups](Backups) writes its archives. *Since 1.13.0.* |
+| `CORTENDESK_RUSTDESK_DIR` | `/data/rustdesk` when embedded | The ID server's data directory, so a backup carries the key pair and peer database and a restore puts them back. Empty with external servers. *Since 1.13.0.* |
 | `CORTENDESK_HTTP_PORT` | `8080` | Port nginx listens on inside the container. The healthcheck and the built-in `hbbs` follow it. Publish it with `-p <host>:<port>`. Not 9000 or 21115–21119; the container refuses to start on those. *Since 1.11.0.* |
 | `CORTENDESK_UPDATE_CHECK` | `true` | `false` stops the GitHub release check (every 6 hours) and hides the update badge and status line. *Since 1.11.0.* |
 | `CORTENDESK_LOG_LEVEL` | unset | One level for the console and `hbbs`/`hbbr`: `debug`, `info`, `notice`, `warning`, `error` or `critical`. `warning` and above also drop php-fpm's line per request. See below. *Since 1.11.0.* |
@@ -197,9 +184,6 @@ starts fewer, about one per 80 MB of the limit and never fewer than 5. A worker
 uses about 35 MB, most of it shared. If the log shows `server reached
 pm.max_children setting`, raise `CORTENDESK_FPM_MAX_CHILDREN`. With MySQL, keep
 it below the database's `max_connections`.
-
-SQLite commits one write at a time. For several hundred devices or more, use
-MySQL or MariaDB.
 
 nginx runs one worker per CPU with 4,096 connections each. Each proxied request
 holds two open files, so the container needs a high open-file limit. Many
@@ -320,3 +304,11 @@ makes the browser drop the session cookie on plain HTTP. Remove it, or use the
 **Locked out of SSO or 2FA.** Break-glass paths exist:
 `CORTENDESK_OIDC_DISABLED=true` in the environment, and
 `docker compose exec cortendesk php artisan cortendesk:2fa-reset <username>`.
+
+## SQLite
+
+With `DB_CONNECTION` unset, the container uses a SQLite file in the `/data`
+volume. It exists so the image starts with no database at all, which is
+convenient for a throwaway look at the UI. It is not a supported setup: SQLite
+commits one write at a time, every heartbeat is a write, and nothing here is
+tuned or tested for it beyond the test suite. Use MySQL or MariaDB.

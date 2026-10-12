@@ -11,7 +11,7 @@ package names for your distribution.
 - **PHP 8.3 or newer** (8.4 recommended) with `pdo_mysql`, `mbstring`, `intl`,
   `bcmath`, `xml`, `curl`, `zip`, `gd`, `opcache`
 - **Composer**
-- **MySQL 8** or **MariaDB 10.6+** (SQLite works for evaluation only)
+- **MySQL 8** or **MariaDB 10.6+**
 - **nginx** (or any Laravel-capable web server)
 - A running open-source **RustDesk server** (`hbbs`/`hbbr`) reachable from your
   devices
@@ -271,8 +271,7 @@ events {
 }
 ```
 
-Restart php-fpm and reload nginx afterwards. Use MySQL or MariaDB, not SQLite, past a few hundred devices: SQLite commits
-one write at a time.
+Restart php-fpm and reload nginx afterwards.
 
 ## Upgrading
 

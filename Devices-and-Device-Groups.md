@@ -195,6 +195,24 @@ Turn this on when you do not want an unknown machine appearing in the fleet just
 because someone pointed a client at your server. Devices already approved are
 unaffected when you toggle it.
 
+**Approve when the device's user signs in** (*since 1.13.0*, under the gate
+switch, off by default) approves a pending device the moment the RustDesk
+client on it signs in to this console with a user account, and makes that user
+the device's owner. The order does not matter: the device can register first
+and the user sign in later, or the user can sign in before the first heartbeat
+lands. A device whose client is not signed in still waits in Pending. A
+disabled account does not approve anything, and an owner already set is kept.
+
+## Default group for new devices
+
+*Since 1.13.0.* **Settings → Server → Default group for new devices**, none by
+default. Every device that appears for the first time, pending or not, is placed
+in that group. Devices in no group are visible only to administrators, so this
+is how support staff get to see new machines without an administrator filing
+each one: give their user group access to the default group. Existing devices
+are not moved, and a `--assign` that names a group still wins. Deleting the
+group turns the setting off.
+
 ## Possible duplicates
 
 *Since 1.12.0.* RustDesk gives a machine a new ID after a reinstall, a cloned

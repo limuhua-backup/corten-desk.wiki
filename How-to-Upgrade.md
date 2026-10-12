@@ -43,7 +43,7 @@ docker run -d --name cortendesk \
   marcpope/cortendesk:1.11.0
 ```
 
-The `/data` volume keeps your SQLite database and app key; a separate database
+The `/data` volume keeps the app key and the server key pair; the database
 volume keeps MySQL. Nothing in those volumes is removed by pulling a new image.
 
 > Only `docker compose down -v` or `docker volume rm` deletes your data. A plain

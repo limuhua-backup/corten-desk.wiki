@@ -13,8 +13,8 @@ it needs, and what it deliberately leaves to the RustDesk server.
 ## Install
 
 Work down this list in order. Since 1.5 the ID server and the relay ship inside
-the CortenDesk image, so a separate RustDesk server is no longer a prerequisite
-— run your own only if you want to.
+the CortenDesk image, so a separate RustDesk server is no longer a prerequisite.
+Already running one? [Upgrading to 1.5](Upgrading-to-1.5) moves it in.
 
 - [RustDesk server in Docker](RustDesk-Server-in-Docker) — only if you run
   `hbbs`/`hbbr` yourself: every port, the key, and the three things that usually
@@ -31,6 +31,8 @@ the CortenDesk image, so a separate RustDesk server is no longer a prerequisite
 
 ## Upgrade
 
+- [Backups](Backups) — daily, weekly or monthly archives of the database, settings
+  and server files; off-site copies to FTP or S3; restore
 - [How to upgrade](How-to-Upgrade) — Docker and manual installs, and what to back
   up first
 - [Releases and changelog](https://github.com/marcpope/cortendesk/releases)

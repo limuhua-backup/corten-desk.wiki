@@ -52,7 +52,7 @@ can ask a device to close one, but cannot itself see or intercept their contents
   `hbbr` itself. A manual install needs a RustDesk server (`hbbs`/`hbbr`)
   reachable by your devices.
 - **PHP 8.4+**, or just use the Docker image
-- **MySQL or MariaDB** (SQLite is fine for evaluation)
+- **MySQL or MariaDB**
 - **TLS** is recommended for the in-browser client. Over plain HTTP it falls
   back to H.264 only; see [Web client](Web-Client)
 
