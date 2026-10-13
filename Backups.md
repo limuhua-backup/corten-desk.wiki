@@ -58,13 +58,29 @@ manual, the new backup is uploaded and anything the server no longer has is
 removed there, whether retention pruned it or you deleted it on the tab (a
 delete on the tab also removes the off-site copy straight away). Backups that
 are missing at the target, say after it was set up or after a failed copy, go
-up on the next run. The local copy stays either way. A failed copy is reported
-on the tab and in the log and does not stop the next run.
+up on the next run, and so does one whose copy there has a different size, as
+an upload cut short would. The local copy stays either way. A failed copy is
+reported on the tab and in the log and does not stop the next run. A run that
+starts while another is still copying leaves the target alone; its backup goes
+up with the next run.
 
 **FTP / FTPS.** Host, port, username, password, directory (created if missing,
-relative to the sign-in directory), and a TLS switch for explicit FTPS. Plain
-FTP sends the password in clear. SFTP is a different protocol and is not
-supported.
+relative to the sign-in directory), and a TLS switch for explicit FTPS (AUTH
+TLS, usually port 21). Plain FTP sends the password in clear. Implicit FTPS on
+port 990 and SFTP are not supported.
+
+With TLS on, the data connections are encrypted too; a server that will not do
+that is refused rather than sent the archive in clear. The server's certificate
+is not verified, so self-signed certificates work, and so would an attacker
+who can intercept the connection.
+
+Transfers use passive mode, or active mode if the server refuses passive.
+Data connections go to the host you entered unless the server advertises a
+different public address, so a server behind NAT that advertises its private
+address still works; if the first choice does not connect, the other is tried.
+After each upload the size on the server is checked against the backup, and a
+short or broken upload is removed and reported, so it never passes for a
+finished copy.
 
 **S3-compatible storage.** Bucket, region, access key ID and secret. Leave the
 endpoint empty for AWS; MinIO, Backblaze B2, Wasabi, Cloudflare R2 and the like
@@ -72,8 +88,9 @@ need their own, and most self-hosted servers need **path-style addressing**.
 The optional folder is a key prefix. Only the direct children of that prefix
 are managed, so sharing a bucket with other things is fine.
 
-**Test connection** saves the settings and then signs in or lists the bucket
-with them.
+**Test connection** saves the settings, then does what a backup run does, and
+shows the result under the button. For FTP it signs in, lists the directory,
+uploads a small file and deletes it again. For S3 it lists the bucket.
 
 ## Restore
 
