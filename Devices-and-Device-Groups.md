@@ -150,8 +150,14 @@ Open a device to set:
 
 The RustDesk ID itself is only editable when pre-registering.
 
-Clicking a device ID opens `rustdesk://<id>`, which hands off to the installed
-desktop client. The web client is launched from the same row.
+Clicking a device ID opens `rustdesk://connection/new/<id>`, which hands off to
+the installed desktop client. The web client is launched from the same row.
+
+The ID travels in the path because the client lowercases the part right after
+`rustdesk://`; the old `rustdesk://<id>` form broke IDs with capitals. A client
+built with rdgen under another app name registers its own scheme, such as
+`level1-tech-support://`; set it in **Settings → Server → Client URL scheme**.
+*Since 1.14.0.*
 
 ## Device groups
 

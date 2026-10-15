@@ -94,6 +94,11 @@ A browser that passes is remembered for **30 days** by default
 (**trusted device days**), after which it is challenged again. Expired
 trusted-device records are cleaned up by the same scheduled job as invitations.
 
+The RustDesk client asks for the code too, in its own dialog, every time it
+signs in with a password: it has no cookie to be remembered by. If mail cannot
+be sent, client sign-in is refused rather than let through. Users with 2FA get
+the authenticator prompt instead. *Since 1.14.0.*
+
 This is not a replacement for [two-factor
 authentication](Two-Factor-Authentication). It verifies control of the mailbox,
 which is weaker than a TOTP app — but it is useful where enrolling everyone in

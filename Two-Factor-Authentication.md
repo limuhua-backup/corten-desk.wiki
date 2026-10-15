@@ -38,6 +38,22 @@ cannot use the console until they do. Only that screen and logout stay reachable
 Turning enforcement on does not sign anyone out. It takes effect on each user's
 next request.
 
+## In the RustDesk client
+
+*Since 1.14.0.* When a user with 2FA signs in to the RustDesk desktop or mobile
+client with a username and password, the client shows its own code dialog after
+the password, and the console issues a token only for a correct code. No client
+change is needed; the stock client has the dialog.
+
+- The prompt lasts 10 minutes, only works from the device that gave the
+  password, and allows five wrong codes before the password must be entered again.
+- Recovery codes work on the console only. The client's field takes 6 digits.
+- With 2FA required and the user not enrolled, the client refuses the sign-in
+  and tells them to set it up in the console first.
+- Clients that were already signed in keep their token. The rule applies at the
+  next password sign-in.
+- **Continue with SSO** is unaffected, as on the console.
+
 ## Administrator reset
 
 A user who has lost their authenticator and their recovery codes needs an

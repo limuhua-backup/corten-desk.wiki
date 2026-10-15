@@ -23,8 +23,9 @@ again after saving. **Send test** delivers a real message.
 ## Events
 
 Per-event switches: device pending approval, device offline, device recovered,
-failed console sign-in, security alarm, repeated remote connection failure.
-Device events can be scoped to chosen groups or devices.
+failed console sign-in, security alarm, repeated remote connection failure,
+backup completed, backup or off-site copy failed. Device events can be scoped to
+chosen groups or devices.
 
 The **cooldown** (default 15 minutes) is per event and subject — a flapping
 device cannot flood a channel, and one noisy device cannot silence another's
@@ -33,7 +34,8 @@ alarm.
 Each message carries an Apprise type, and Slack, Discord and similar colour it
 by that: device recovered is success, device offline is info, pending approval
 and failed console sign-in are warning, security alarm and repeated connection
-failure are failure. *Since 1.9.1; before that every message was warning.*
+failure are failure. Backup completed is success, a failed backup or off-site
+copy is failure *(since 1.14.0)*. *Since 1.9.1; before that every message was warning.*
 
 ## Offline alert grace
 

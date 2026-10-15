@@ -57,7 +57,9 @@ both ways in. Only accounts created by the provider are password-less.
 ## Requiring SSO
 
 **Disable password sign-in** hides the username and password form so SSO is the
-only way in.
+only way in. The RustDesk client is covered too: it refuses a username and
+password and offers only **Continue with SSO**. *Since 1.14.0; before that the
+client still accepted passwords.*
 
 It takes effect only while SSO is enabled **and configured** — meaning the
 discovery URL, client ID and client secret are all present. Switch SSO off, or

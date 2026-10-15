@@ -51,6 +51,11 @@ Anything no tier covers is deleted after each run. With the defaults you have ev
 week for two months and every month for half a year. Set a tier to 0 to turn
 it off; all three at 0 keeps everything.
 
+Every run, scheduled or manual, writes one line to the [console
+audit log](Audit-Logs) with its result, under **system** when the scheduler ran it.
+For an alert when a backup or its off-site copy fails, turn on the backup events
+under [Notifications](Notifications). *Since 1.14.0.*
+
 ## Off-site copy
 
 The target mirrors the list on this server. After each run, scheduled or
@@ -126,6 +131,10 @@ docker compose exec -u www-data cortendesk php artisan cortendesk:backup --no-co
 docker compose exec -u www-data cortendesk php artisan cortendesk:restore cortendesk-backup-20261012-033000.tar
 docker compose exec -u www-data cortendesk php artisan cortendesk:restore /data/backups/some.tar --force
 ```
+
+Since 1.14.0 the image switches artisan to `www-data` by itself, so `-u
+www-data` is optional there; keep it for older images, where a run as root left
+files the console could not read.
 
 `cortendesk:backup --scheduled` is what the scheduler runs; it honours the
 switch and runs at most once a day. A bare `cortendesk:backup` always runs,

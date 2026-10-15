@@ -32,6 +32,7 @@ the ID Server, Relay Server and Key from here. See
 | **Server access** | Open | **Approved devices only** makes the ID server refuse sessions to and from devices that are not approved. See [Server access control](Server-Access-Control). *Since 1.10.0.* |
 | **Identify signed-out devices by IP address** | Off | In approved-only mode, lets signed-out clients start sessions when an approved device registered from the same IP. Weak behind shared IPs and some Docker setups. *Since 1.10.0.* |
 | **rdgen URL** | — | Link to an [rdgen](https://github.com/bryangerlach/rdgen) instance for building custom clients. Adds the Build Installers item to the sidebar. Leave blank to hide it. |
+| **Client URL scheme** | `rustdesk` | Scheme of the links that open a device in the RustDesk client. A client built with rdgen under another app name registers its own. `CORTENDESK_CLIENT_URL_SCHEME` sets the default. *Since 1.14.0.* |
 | **Link to client downloads on the sign-in page** | On | Shows a "Download the client" link under the sign-in form when builds are published in [Client Downloads](Client-Downloads). *Since 1.8.0.* |
 
 > **Whitespace in the public key.** The key is compared exactly. A trailing
@@ -93,7 +94,7 @@ OpenID Connect for both the console and RustDesk clients. Full walkthrough in
 | **Allowed email domains** | Restrict which domains may sign in. |
 | **Require verified email** | Off by default deliberately: some providers send `email_verified: false` as a matter of policy, and turning this on rejects those users. |
 | **Provider sign-out** | Also sign out of the identity provider on logout. |
-| **Disable local login** | Hides password sign-in. |
+| **Disable local login** | Turns away password sign-in on the console and in the RustDesk client. |
 
 > **Before you disable local login, know how to get back in.** Password sign-in
 > returns automatically only when SSO stops being *usable as configured* — that
