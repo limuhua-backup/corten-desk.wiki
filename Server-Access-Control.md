@@ -42,7 +42,11 @@ red when something needs the link and it has not fetched for a minute.
 
 In approved-only mode, a device that starts a session has to be identified.
 Clients signed in to the console are identified by their access token, and
-the built-in web client by a ticket the console signs. Signed-out clients are
+the built-in web client by a ticket the console signs. Signing in also
+registers the client's device if the console has not seen it, which matters
+for phones: the iOS client never reports in, and Android only does while its
+incoming service runs. The device then follows the same approval rules as any
+other new device. Signed-out clients are
 refused unless you turn on **Identify signed-out devices by IP address**. That
 matches a signed-out client to an approved device that registered from the
 same IP. It is weak: devices behind one public IP, or behind a proxy that

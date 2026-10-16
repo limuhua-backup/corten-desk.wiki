@@ -22,10 +22,11 @@ again after saving. **Send test** delivers a real message.
 
 ## Events
 
-Per-event switches: device pending approval, device offline, device recovered,
+Per-event switches: device offline, device recovered, device pending approval,
 failed console sign-in, security alarm, repeated remote connection failure,
-backup completed, backup or off-site copy failed. Device events can be scoped to
-chosen groups or devices.
+backup completed, backup or off-site copy failed. Offline and recovery alerts
+can be limited to chosen groups or devices. Pending approval always covers
+every new device: it has only just appeared, so no list can name it yet.
 
 The **cooldown** (default 15 minutes) is per event and subject — a flapping
 device cannot flood a channel, and one noisy device cannot silence another's
