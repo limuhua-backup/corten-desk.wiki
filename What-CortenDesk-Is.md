@@ -51,7 +51,8 @@ can ask a device to close one, but cannot itself see or intercept their contents
 - Nothing else for the RustDesk side with the Docker image: it runs `hbbs` and
   `hbbr` itself. A manual install needs a RustDesk server (`hbbs`/`hbbr`)
   reachable by your devices.
-- **PHP 8.4+**, or just use the Docker image
+- **PHP 8.3+** (8.5 recommended, on a current patch release), or just use the
+  Docker image
 - **MySQL or MariaDB**
 - **TLS** is recommended for the in-browser client. Over plain HTTP it falls
   back to H.264 only; see [Web client](Web-Client)

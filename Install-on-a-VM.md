@@ -8,8 +8,10 @@ package names for your distribution.
 
 ## Requirements
 
-- **PHP 8.3 or newer** (8.4 recommended) with `pdo_mysql`, `mbstring`, `intl`,
-  `bcmath`, `xml`, `curl`, `zip`, `gd`, `opcache`
+- **PHP 8.3 or newer** (8.5 recommended) with `pdo_mysql`, `mbstring`, `intl`,
+  `bcmath`, `xml`, `curl`, `zip`, `gd`, `opcache`. Use 8.5.12, 8.4.27, 8.3.36
+  or later: older builds have two critical remote code execution bugs
+  (CVE-2026-109618, CVE-2026-109619).
 - **Composer**
 - **MySQL 8** or **MariaDB 10.6+**
 - **nginx** (or any Laravel-capable web server)
@@ -21,8 +23,8 @@ package names for your distribution.
 ```bash
 sudo apt update
 sudo apt install -y nginx mysql-server git unzip \
-  php8.4-fpm php8.4-mysql php8.4-mbstring php8.4-intl php8.4-bcmath \
-  php8.4-xml php8.4-curl php8.4-zip php8.4-gd
+  php8.5-fpm php8.5-mysql php8.5-mbstring php8.5-intl php8.5-bcmath \
+  php8.5-xml php8.5-curl php8.5-zip php8.5-gd
 ```
 
 If your distribution ships an older PHP, add a PPA (Ubuntu: `ondrej/php`) or use
@@ -148,7 +150,7 @@ server {
 
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.5-fpm.sock;
         fastcgi_read_timeout 300s;   # copying and hashing a large upload
     }
 

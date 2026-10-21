@@ -63,11 +63,15 @@ php artisan config:cache route:cache view:cache
 ```
 
 If you run php-fpm with OPcache and `validate_timestamps=0`, reload it so the
-new code is picked up:
+new code is picked up (use your PHP version in the service name):
 
 ```bash
-sudo systemctl reload php8.4-fpm
+sudo systemctl reload php8.5-fpm
 ```
+
+Upgrading CortenDesk does not upgrade PHP. Keep PHP on a current patch release
+with your package manager (`sudo apt upgrade`). The Docker image ships its own
+PHP, so there a new image is the update.
 
 That's it — reload the console in your browser (a hard refresh picks up new
 assets, which are cache-busted automatically).
