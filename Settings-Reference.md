@@ -84,8 +84,8 @@ OpenID Connect for both the console and RustDesk clients. Full walkthrough in
 | Setting | Notes |
 |---|---|
 | **Enable SSO** | Master switch. |
-| **Discovery URL** | Provider's `.well-known/openid-configuration`. |
-| **Public base URL** | Override when the browser reaches the provider at a different address than the server does — split-horizon DNS, or a container network. |
+| **Provider URL** | The provider's issuer, or its full `.well-known/openid-configuration` URL. Register `<console>/login/oidc/callback` and `<console>/login/oidc/client-callback` as redirect URIs at the provider. Examples: [SSO provider examples](SSO-Provider-Examples). |
+| **Browser-facing provider URL** (Advanced) | The provider's origin as browsers reach it (scheme, host, port; no path), when the server reaches it at a different address — split-horizon DNS, or a container network. |
 | **Client ID / Client secret** | From your provider. |
 | **Scopes** | Defaults are sufficient for most providers. |
 | **Button label** | Text on the sign-in button. |
@@ -93,7 +93,7 @@ OpenID Connect for both the console and RustDesk clients. Full walkthrough in
 | **Default administrator** | Whether provisioned users become administrators. Leave off. |
 | **Default group** | User group new accounts join. |
 | **Allowed email domains** | Restrict which domains may sign in. |
-| **Require verified email** | Off by default deliberately: some providers send `email_verified: false` as a matter of policy, and turning this on rejects those users. |
+| **Require the provider to assert email verification** | Off by default deliberately: Entra ID never sends `email_verified` and Authentik sends `false`, and turning this on refuses those users. |
 | **Provider sign-out** | Also sign out of the identity provider on logout. |
 | **Disable local login** | Turns away password sign-in on the console and in the RustDesk client. |
 

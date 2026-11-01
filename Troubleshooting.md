@@ -81,6 +81,30 @@ Work through these in order.
 > healthy endpoint reports 502 or times out. Use `openssl s_client` and look for
 > `101 Switching Protocols`.
 
+## Web client screen is slow or choppy
+
+Before 1.16.0 the web client acknowledged every frame before the host sent the
+next one, which held it to about one frame per round trip through the relay:
+roughly 10 fps, even with both machines on one desk. Update to 1.16.0 or later
+for up to 30 fps over HTTPS. Over plain HTTP the H.264 fallback still works the
+old way; serve the console over HTTPS. See [Web client and
+HTTPS](Web-Client-Requires-HTTPS).
+
+## Web client file transfer says "Wrong password"
+
+RustDesk 1.5.0 changes a device's one-time password as soon as someone signs in.
+Before 1.16.0 the web client's file transfer, terminal and camera windows signed
+in again as a new session and were refused. Update to 1.16.0 or later, or use a
+permanent password on the device.
+
+## Health check returns 503 with the bundled server
+
+Before 1.16.0, Diagnostics and `/health/ready` checked the bundled ID server and
+relay at their public address, which often does not loop back from inside the
+container, so a working install reported them down. Update to 1.16.0 or later.
+On an older version, map the public hostname to `127.0.0.1` inside the container
+(`extra_hosts: ["relay.example.com:127.0.0.1"]` in Compose).
+
 ## Cannot sign in
 
 - **2FA device lost** — `php artisan cortendesk:2fa-reset <username>`

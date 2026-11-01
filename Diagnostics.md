@@ -12,6 +12,11 @@ counts and the client version spread.
 manual install, with cron running, is the lock problem fixed in 1.10.1; see
 [Troubleshooting](Troubleshooting#scheduled-tasks-stopped-on-a-manual-install).
 
+With the ID server and relay bundled in the image, their cards check them over
+loopback rather than at the public address, which often does not loop back from
+inside the container (*since 1.16.0*; before that they could read FAIL on a
+working install). See [Health checks](Health-Checks).
+
 <img src="images/diagnostics.jpg" alt="Fleet diagnostics page with status cards for application, database, ID server, relay, API, WebSocket bridge, scheduler and SMTP" width="100%">
 
 Server probes are TCP with a one-second timeout. SMTP stays **Unknown** until a

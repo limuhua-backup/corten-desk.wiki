@@ -57,6 +57,7 @@ What the console does, and how to set each part up.
 | [Health checks](Health-Checks) | `/health/live` and `/health/ready` for load balancers and uptime monitors |
 | [Two-factor authentication](Two-Factor-Authentication) | TOTP, recovery codes, enforcement, and the break-glass reset |
 | [Single sign-on (OIDC)](Single-Sign-On-(OIDC)) | Console and RustDesk client sign-in through your identity provider |
+| [SSO provider examples](SSO-Provider-Examples) | Step-by-step setup for Entra ID, Keycloak, Google Workspace and Authentik |
 | [Audit logs](Audit-Logs) | Connections, session notes, file transfers, logins, alarms, console actions |
 | [Languages](Languages) | The console in 11 languages, how each user picks one, and how to correct or add a translation |
 | [Email, invitations and password reset](Email-and-Invitations) | SMTP, inviting users, self-service reset, sign-in codes |

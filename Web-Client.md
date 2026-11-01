@@ -14,6 +14,11 @@ is restricted to secure contexts, so over plain `http://` the client falls back
 to H.264 through Media Source Extensions, which is not. The fallback is
 automatic; it is limited to H.264 and reports no per-frame statistics.
 
+**Frame rate.** Over HTTPS the remote screen runs at up to 30 fps (*since
+1.16.0*). Before that the browser acknowledged every frame before the next was
+sent, which held it to about one frame per round trip through the relay, roughly
+10 fps. The plain-HTTP fallback still works that way.
+
 `http://localhost` counts as a secure context, so local evaluation gets the full
 path. See [Web client and HTTPS](Web-Client-Requires-HTTPS).
 
@@ -43,7 +48,9 @@ changed in Settings did not reach it.*
 - **File transfer** — a dual-pane manager inside the session: browse the remote
   filesystem, send and receive files and folders with progress, resume-aware
   digests, conflict prompts and drag-and-drop. Uses the File System Access API on
-  Chromium; falls back to a picker and the Downloads folder elsewhere.
+  Chromium; falls back to a picker and the Downloads folder elsewhere. It signs
+  in on the desktop session's password, so it works after a RustDesk 1.5 host
+  has rotated its one-time password (*fixed in 1.16.0*).
 
 Since 1.8.0, session controls matching the desktop client:
 

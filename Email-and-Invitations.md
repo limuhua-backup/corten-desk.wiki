@@ -32,6 +32,10 @@ Settings → Email like any other relay. Free tiers cover this comfortably: a
 console sends invitations, password resets and the occasional sign-in code, which
 is a handful of messages a week, not a mailing list.
 
+Emails are written in the [language](Languages) of whoever caused them: a
+sign-in code or password reset in the user's own, an invitation in the inviting
+administrator's.
+
 | Provider | Host | Ports |
 |---|---|---|
 | Amazon SES | `email-smtp.<region>.amazonaws.com` | 587 STARTTLS, 465 TLS |

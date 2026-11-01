@@ -15,6 +15,10 @@ password reset, or an emailed sign-in code.
 
 Only a full administrator can grant the administrator flag or assign a role.
 
+Accounts that [single sign-on](Single-Sign-On-(OIDC)) created under the
+**Pending** policy show as **Awaiting approval**, with an **Approve** action and a
+status filter to find them. They cannot sign in until approved. *Since 1.16.0.*
+
 ## The user detail page
 
 *Since 1.10.0.*

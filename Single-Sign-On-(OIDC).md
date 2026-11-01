@@ -4,12 +4,18 @@ Sign in with Keycloak, Authentik, Entra ID, Okta, Google Workspace, or anything
 else that speaks OpenID Connect. Covers both the **web console** and the
 **RustDesk client itself** — the client needs no modification or custom build.
 
+Step-by-step setup for Entra ID, Keycloak, Google Workspace and Authentik:
+[SSO provider examples](SSO-Provider-Examples).
+
 ## Setup
 
 **Settings → SSO.**
 
-1. Copy the callback URL shown at the top of the page and register it with your
-   provider as a valid redirect URI.
+1. Register two redirect URIs with your provider: the callback URL shown at the
+   top of the page (`https://<console>/login/oidc/callback`, for console sign-in)
+   and `https://<console>/login/oidc/client-callback` (for sign-in from the
+   RustDesk client). With **Sign out of the provider too**, also allow
+   `https://<console>/login` as a post-logout redirect.
 2. **Provider URL** — the issuer, e.g. `https://idp.example.com/realms/main`.
    `/.well-known/openid-configuration` is appended for you, or paste the full
    discovery URL.
@@ -50,10 +56,16 @@ Identity is keyed on the provider's issuer and subject, not the email address �
 `sub` is the only claim guaranteed stable and unique, while addresses get
 reassigned between people.
 
-An email is used only to link an existing local account on first sign-in, and
-only when the provider marks it **verified**. An unverified address is refused
-rather than trusted, because an address a user can set themselves would
-otherwise be a way to take over an existing account.
+An email is used only to link an existing local account on first sign-in. After
+that the account is pinned to the provider identity and the address no longer
+decides anything.
+
+The provider's `email_verified` claim is ignored by default (*since 0.9.2*).
+Entra ID never sends it and Authentik sends `false` for everyone, so refusing on
+it locked those providers out entirely. Turn on **Require the provider to assert
+email verification** only when your provider lets users choose their own
+address; then an unverified or unstated address is refused for linking and for
+new accounts.
 
 Linking an existing account does **not** remove its password. That account keeps
 both ways in. Only accounts created by the provider are password-less.
@@ -118,8 +130,10 @@ requires, so the console does not ask again.
 
 If the console reaches your provider over an internal address while your users'
 browsers use a public one — container networks, split DNS — set **Browser-facing
-provider URL** under Advanced. Only the URLs the browser is sent to are
+provider URL** under Advanced to the browser's origin: scheme, host and port,
+no path (`https://idp.example.com`). Only the URLs the browser is sent to are
 rewritten; token and key requests keep using the address the console can reach.
+The provider must declare the same issuer on both addresses.
 
 Most deployments do not need this.
 
@@ -133,11 +147,25 @@ as its API server. Check client Settings → Network → API Server.
 
 **"The ID token was issued by an unexpected issuer."** The issuer your provider
 declares does not match what it returns in tokens. Use Test Connection to see
-the issuer the console reads.
+the issuer the console reads. On Entra ID this means the Provider URL uses
+`common` or `organizations`; use your tenant ID. Test Connection passes for
+those, so it cannot catch this.
 
-**"Your identity provider has not verified this email address."** Working as
-intended — mark the address verified at the provider, or have an administrator
-create the account first.
+**The provider rejects the redirect URI when signing in from the RustDesk
+client.** Register `https://<console>/login/oidc/client-callback` too, not only
+the callback shown in Settings.
+
+**"Your account is waiting for administrator approval."** The new-user policy is
+**Pending**. Approve the account under **Users** (status **Awaiting
+approval**). *Since 1.16.0; before that, nothing in the console could approve it.*
+
+**"Your identity provider has not verified this email address."** Only with
+**Require the provider to assert email verification** on. Mark the address
+verified at the provider, turn the option off, or have an administrator create
+the account first.
+
+**Sign-in stops working after months of use.** The client secret expired at the
+provider. Create a new one and paste it into Settings → SSO.
 
 **Sign-in fails and you cannot get in at all.** Set `CORTENDESK_OIDC_DISABLED=true`
 in `.env` and restart. Password sign-in returns immediately.
