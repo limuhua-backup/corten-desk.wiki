@@ -49,6 +49,7 @@ What the console does, and how to set each part up.
 | [Address books](Address-Books) | Shared books, share rules, tags — modern and legacy client APIs |
 | [Strategies (device policies)](Strategies-(Device-Policies)) | Push client settings to devices over the heartbeat, with an impact preview, revision history and compliance |
 | [Web client](Web-Client) | The in-browser RustDesk client: video, audio, voice calls, clipboard, file transfer, terminal, session controls, remembered settings |
+| [WebRTC connections](WebRTC-Connections) | RustDesk 1.5 direct connections over WebRTC: what the server does, turning it on, your own STUN and TURN servers |
 | [Server access control](Server-Access-Control) | Approved devices only, incoming-only devices, LAN IP |
 | [Client downloads](Client-Downloads) | Publish your custom builds on a public downloads page |
 | [Updating clients](Updating-Clients) | What the client's auto-update does, what the console can and cannot do about it |

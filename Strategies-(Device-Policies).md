@@ -21,6 +21,8 @@ The console calls them **Strategies**, matching RustDesk's own terminology.
   and rules, IP whitelist, ID whitelist, auto-disconnect timeout, trusted
   devices, whether the device may have its settings changed locally
 - **Capture and display**
+- **Client and updates** — auto update
+- **Network** — WebRTC ICE servers
 
 Every control names the underlying client option key, so you can match it
 against a device's own settings screen.
@@ -29,6 +31,11 @@ against a device's own settings screen.
 connect to the device, comma-separated, with `*` wildcards. It needs RustDesk
 1.5.0 or later on the device; older clients ignore it. A refused ID shows in the
 alarm log as **ID whitelist block**. A typo can lock everyone out of the device.
+
+**WebRTC ICE servers** (`ice-servers`, *since 1.17.0*) sets the STUN and TURN
+servers RustDesk 1.5 uses for WebRTC connections. The format, and why every
+device in the strategy can read the TURN password, are on
+[WebRTC connections](WebRTC-Connections#stun-and-turn-servers).
 
 Leave an option unset and the strategy says nothing about it — the device keeps
 whatever it has. Only options you actually set are pushed.

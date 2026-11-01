@@ -34,6 +34,8 @@ the ID Server, Relay Server and Key from here. See
 | **Identify signed-out devices by IP address** | Off | In approved-only mode, lets signed-out clients start sessions when an approved device registered from the same IP. Weak behind shared IPs and some Docker setups. *Since 1.10.0.* |
 | **rdgen URL** | — | Link to an [rdgen](https://github.com/bryangerlach/rdgen) instance for building custom clients. Adds the Build Installers item to the sidebar. Leave blank to hide it. |
 | **Client URL scheme** | `rustdesk` | Scheme of the links that open a device in the RustDesk client. A client built with rdgen under another app name registers its own. `CORTENDESK_CLIENT_URL_SCHEME` sets the default. *Since 1.14.0.* |
+| **Web client uses WebRTC** | On | The web client connects straight to devices running RustDesk 1.5 or later, with the relay as fallback. See [WebRTC connections](WebRTC-Connections#the-web-client). *Since 1.17.0.* |
+| **Web client ICE servers** | — | STUN and TURN servers for the web client's WebRTC connections, comma-separated. Empty uses public STUN servers. *Since 1.17.0.* |
 | **Link to client downloads on the sign-in page** | On | Shows a "Download the client" link under the sign-in form when builds are published in [Client Downloads](Client-Downloads). *Since 1.8.0.* |
 
 > **Whitespace in the public key.** The key is compared exactly. A trailing

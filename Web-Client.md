@@ -5,6 +5,8 @@ without installing anything locally.
 
 It is a from-scratch TypeScript implementation of the RustDesk wire protocol —
 rendezvous, relay, NaCl handshake, login — not a WASM port of the desktop client.
+To devices running RustDesk 1.5 it also connects over WebRTC (*since 1.17.0*);
+see [below](#webrtc).
 
 ## Requirements
 
@@ -136,6 +138,22 @@ them back and resets the session you are in.
 A device's password can be saved for auto-login on subsequent connections. Saved
 passwords are hashed, never stored in plaintext.
 
+## WebRTC
+
+*Since 1.17.0.* To a device running RustDesk 1.5 or later, the web client offers
+a WebRTC connection alongside the relay and goes straight to the device when it
+can: on a LAN that is machine to machine instead of a round trip through the
+relay. The relay remains the fallback.
+
+- On by default. **Settings → Server → Web client uses WebRTC** turns it off.
+- See which path a session took in **Session → Details → Transport**: *WebRTC,
+  direct*, *WebRTC, through TURN* or *Relay*.
+- Browsers on mobile data or behind carrier NAT need a TURN server for WebRTC;
+  set **Web client ICE servers** in Settings. Without one they use the relay.
+- The browser and the device learn each other's IP addresses.
+
+Full details, including a coturn setup: [WebRTC connections](WebRTC-Connections).
+
 ## Turning it off
 
 Set `CORTENDESK_NATIVE_WEBCLIENT=false` to hide the web client. It is **enabled**
@@ -154,9 +172,15 @@ Add `?debug=1` to the web client's URL, or run `window.__rdDebug = true` in the
 browser console during a session, to log input mapping and display switching
 to the browser console. Off by default; it logs every input event.
 
+With `?debug=1` the console also shows the WebRTC exchange as `[rd:webrtc]`
+lines: candidates, ICE state, the selected candidate pair, and, when WebRTC is
+dropped, each pair with the checks it sent and the answers it got. A pair stuck
+at `req 9/0` sent nine checks and heard nothing back.
+
 ## Related
 
 - [Web client and HTTPS](Web-Client-Requires-HTTPS)
 - [Reverse proxy and TLS](Reverse-Proxy-and-TLS)
+- [WebRTC connections](WebRTC-Connections)
 - [Strategies (device policies)](Strategies-(Device-Policies))
 - [Troubleshooting](Troubleshooting)

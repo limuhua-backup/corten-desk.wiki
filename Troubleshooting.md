@@ -90,6 +90,21 @@ for up to 30 fps over HTTPS. Over plain HTTP the H.264 fallback still works the
 old way; serve the console over HTTPS. See [Web client and
 HTTPS](Web-Client-Requires-HTTPS).
 
+## Web client shows Transport: Relay
+
+The session works but did not use WebRTC (*1.17.0 and later*). In order of
+likelihood:
+
+- The device runs a RustDesk client older than 1.5.0, or WebRTC is off in
+  **Settings → Server → Web client uses WebRTC**.
+- The browser is on mobile data or behind carrier NAT, which blocks every
+  direct path. Set **Web client ICE servers** with a TURN server.
+- WebRTC connected only through TURN after the relay had already paired. Both
+  are relays, so the client keeps the one that arrived first. Expected.
+
+Add `?debug=1` and look at the `[rd:webrtc]` lines in the browser console. See
+[WebRTC connections](WebRTC-Connections#troubleshooting).
+
 ## Web client file transfer says "Wrong password"
 
 RustDesk 1.5.0 changes a device's one-time password as soon as someone signs in.
