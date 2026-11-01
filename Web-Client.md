@@ -32,7 +32,11 @@ changed in Settings did not reach it.*
 - **Screen** — hardware-accelerated video via WebCodecs (VP8, VP9, H.264, H.265
   and AV1 as the browser supports them)
 - **Audio**
-- **Keyboard and mouse**, including Ctrl+Alt+Del
+- **Keyboard and mouse**, including Ctrl+Alt+Del. Since 1.16.0, Windows and
+  Linux hosts on RustDesk 1.2.0 or later get the desktop client's map mode: the
+  browser sends the physical key and the host's own layout types the character,
+  so AltGr, dead keys and punctuation work on non-US layouts. With different
+  layouts on each side, pick **⋯ → Keyboard → Translate characters**.
 - **Clipboard** both directions
 - **Multi-monitor** switching
 - **Session statistics**

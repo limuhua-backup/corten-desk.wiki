@@ -58,6 +58,7 @@ What the console does, and how to set each part up.
 | [Two-factor authentication](Two-Factor-Authentication) | TOTP, recovery codes, enforcement, and the break-glass reset |
 | [Single sign-on (OIDC)](Single-Sign-On-(OIDC)) | Console and RustDesk client sign-in through your identity provider |
 | [Audit logs](Audit-Logs) | Connections, session notes, file transfers, logins, alarms, console actions |
+| [Languages](Languages) | The console in 11 languages, how each user picks one, and how to correct or add a translation |
 | [Email, invitations and password reset](Email-and-Invitations) | SMTP, inviting users, self-service reset, sign-in codes |
 | [Automation API](Automation-API) | Scoped bearer tokens, the REST API, and `--assign` for unattended rollout |
 | [Dashboard and active sessions](Dashboard-and-Active-Sessions) | Live stats, charts, and ending a session from the console |

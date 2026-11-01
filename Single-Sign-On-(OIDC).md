@@ -33,6 +33,10 @@ matches no console account:
 | Pending | Account is created, but an administrator must approve it |
 | Active | Account is created and signed in immediately |
 
+Pending accounts show as **Awaiting approval** under **Users**, with an
+**Approve** action and a status filter to find them. *Since 1.16.0;* before
+that, nothing in the console could approve them.
+
 You can also set a default group for new accounts and an **allowed email
 domains** list. Leave the domain list empty to accept any domain the provider
 authenticates.

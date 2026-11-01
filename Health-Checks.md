@@ -47,6 +47,13 @@ GET /health/ready
 `ready` is true only when all three are. When the database is down the server
 checks are skipped and reported false.
 
+With the ID server and relay bundled in the image, an address on this host (the
+ID server or relay address the container was given, or the host in `APP_URL`) is
+checked over loopback at 127.0.0.1:21116 and 21117. The public address often
+does not loop back from inside the container, so checking it failed on a
+working install. *Since 1.16.0.* External relays are still checked at their
+configured address.
+
 Point monitoring and load balancer health checks here.
 
 ## Rate limits

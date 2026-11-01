@@ -29,6 +29,7 @@ the ID Server, Relay Server and Key from here. See
 | **Require device approval** | Off | New devices register as pending and stay hidden until an administrator approves them. |
 | **Approve when the device's user signs in** | Off | With the gate on, a pending device whose client is signed in to this console with a user account is approved on arrival and that user becomes its owner. *Since 1.13.0.* |
 | **Default group for new devices** | None | Every first-seen device is placed in this group. See [Devices and device groups](Devices-and-Device-Groups#default-group-for-new-devices). *Since 1.13.0.* |
+| **New devices are incoming only** | Off | Every first-seen device starts [incoming only](Server-Access-Control#incoming-only): it can be controlled but cannot start sessions. *Since 1.16.0.* |
 | **Server access** | Open | **Approved devices only** makes the ID server refuse sessions to and from devices that are not approved. See [Server access control](Server-Access-Control). *Since 1.10.0.* |
 | **Identify signed-out devices by IP address** | Off | In approved-only mode, lets signed-out clients start sessions when an approved device registered from the same IP. Weak behind shared IPs and some Docker setups. *Since 1.10.0.* |
 | **rdgen URL** | — | Link to an [rdgen](https://github.com/bryangerlach/rdgen) instance for building custom clients. Adds the Build Installers item to the sidebar. Leave blank to hide it. |

@@ -60,6 +60,11 @@ the **Incoming only** bulk action (**Allow outgoing** undoes it). The device
 can be controlled, but `hbbs` refuses sessions it starts. The device page shows
 **Sessions: Incoming only**. Works in both modes (best effort for signed-out clients in Open mode).
 
+*Since 1.16.0.* **Settings → Server → New devices are incoming only** makes
+every device incoming only when it first appears, however it registers: on its
+own, by signing in, through an API token deploy, or with **Add device**.
+Existing devices are not changed; use the bulk action for those.
+
 ## What users see
 
 | Case | Message in the RustDesk client |

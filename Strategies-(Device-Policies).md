@@ -18,12 +18,17 @@ The console calls them **Strategies**, matching RustDesk's own terminology.
   terminal, tunnel, remote restart, recording, block input, privacy mode,
   remote printing, and the overall access mode
 - **Security** — verification method, approve mode, temporary password length
-  and rules, IP whitelist, auto-disconnect timeout, trusted devices, whether the
-  device may have its settings changed locally
+  and rules, IP whitelist, ID whitelist, auto-disconnect timeout, trusted
+  devices, whether the device may have its settings changed locally
 - **Capture and display**
 
 Every control names the underlying client option key, so you can match it
 against a device's own settings screen.
+
+**ID whitelist** (`id-whitelist`, *since 1.16.0*) lists the RustDesk IDs that may
+connect to the device, comma-separated, with `*` wildcards. It needs RustDesk
+1.5.0 or later on the device; older clients ignore it. A refused ID shows in the
+alarm log as **ID whitelist block**. A typo can lock everyone out of the device.
 
 Leave an option unset and the strategy says nothing about it — the device keeps
 whatever it has. Only options you actually set are pushed.
