@@ -80,3 +80,9 @@ What the console does, and how to set each part up.
 ## Help
 
 - [Report an issue](https://github.com/marcpope/cortendesk/issues)
+
+## Sponsor CortenDesk
+
+CortenDesk is free, with every feature included and no paid tier. If it saves
+you time or money, a small [monthly or one-time sponsorship](https://github.com/sponsors/marcpope)
+on GitHub Sponsors helps keep it going.
