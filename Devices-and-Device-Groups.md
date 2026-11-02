@@ -151,7 +151,10 @@ Open a device to set:
 The RustDesk ID itself is only editable when pre-registering.
 
 Clicking a device ID opens `rustdesk://connection/new/<id>`, which hands off to
-the installed desktop client. The web client is launched from the same row.
+the installed desktop client. The web client is launched from the same row:
+**Connect** opens a desktop session, and **Terminal** (*since 1.18.0*, Windows,
+macOS and Linux devices) opens a remote shell on its own. See
+[Web client](Web-Client#terminal-from-the-device-list).
 
 The ID travels in the path because the client lowercases the part right after
 `rustdesk://`; the old `rustdesk://<id>` form broke IDs with capitals. A client

@@ -32,6 +32,19 @@ connect to the device, comma-separated, with `*` wildcards. It needs RustDesk
 1.5.0 or later on the device; older clients ignore it. A refused ID shows in the
 alarm log as **ID whitelist block**. A typo can lock everyone out of the device.
 
+**ID whitelist: device groups** (*since 1.18.0*) adds whole device groups to it.
+Tick groups in the editor and the RustDesk IDs of every device in them are added
+to the ID whitelist, together with any IDs typed into the field above. The list
+is worked out at every delivery, so a device joining or leaving one of those
+groups reaches every device on the strategy at its next heartbeat, with no
+strategy edit. If the ticked groups hold no devices and no IDs are typed in,
+nobody can connect: an empty ID whitelist would allow everyone, so this fails
+closed. The web client connects as `web-` followed by the user's number; add
+that ID to the field to let a web client session through.
+
+The ID whitelist and the IP whitelist are separate checks on the device, and a
+connection has to pass both. The console cannot make it one or the other.
+
 **WebRTC ICE servers** (`ice-servers`, *since 1.17.0*) sets the STUN and TURN
 servers RustDesk 1.5 uses for WebRTC connections. The format, and why every
 device in the strategy can read the TURN password, are on

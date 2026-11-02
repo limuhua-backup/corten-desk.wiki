@@ -62,7 +62,9 @@ Since 1.8.0, session controls matching the desktop client:
 - **Display** — change the remote resolution, virtual displays, codec, quality
   and FPS, remote cursor behaviour
 - **Remote terminal** — text terminal sessions, shown only when the device
-  supports them; output is bounded and control-sequence-stripped
+  supports them; output is bounded and control-sequence-stripped. Since 1.18.0
+  it also opens on its own, without a desktop session; see
+  [Terminal from the device list](#terminal-from-the-device-list)
 - **Camera viewing** — likewise only when the device advertises it
 - **Local recording** — record the session in the browser; the file downloads
   locally and is never uploaded
@@ -132,6 +134,36 @@ stored in the browser and apply to every device, not one at a time.
 
 **Reset settings to defaults**, at the bottom of the **More options** menu, puts
 them back and resets the session you are in.
+
+## Terminal from the device list
+
+*Since 1.18.0.*
+
+The **Terminal** action next to **Connect** in the device list opens a remote
+shell in its own browser window, without starting a desktop session first. It
+shows for Windows, macOS and Linux devices; the device needs RustDesk 1.4.1 or
+later.
+
+It signs in on its own, with the same card as a desktop session: the device's
+password, **Save password on this device**, and automatic sign-in with a saved
+password. **Keep the terminal available after disconnect** leaves the shell
+running on the device so the next session picks it back up. **Disconnect**
+returns to the card.
+
+The page says why when it cannot open a shell: a wrong password, the device
+offline, the device not allowing terminal connections (including a device set
+to view only), or a RustDesk version without a terminal.
+
+On Windows, RustDesk can also ask for a Windows username and password before it
+opens a terminal. The web client cannot answer that prompt yet and shows the
+device's refusal as sent.
+
+## Two-factor codes
+
+*Since 1.18.0.* When a device has two-factor authentication on, the web client
+asks for its code after the password, in desktop and terminal sessions alike. A
+wrong code can be retried on the same connection. Before 1.18.0 these sessions
+failed with "2FA Required".
 
 ## Saved passwords
 
