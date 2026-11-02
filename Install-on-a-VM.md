@@ -54,10 +54,12 @@ cd /opt/cortendesk
 composer install --no-dev --optimize-autoloader
 ```
 
-`main` always equals the latest release. To pin a version:
+`main` always equals the latest release, so that is what you want. To pin a
+version instead, check out its tag from the
+[releases page](https://github.com/marcpope/cortendesk/releases):
 
 ```bash
-git checkout v1.11.0
+git checkout v<version>
 ```
 
 ## 3. Configure

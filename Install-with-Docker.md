@@ -8,23 +8,24 @@ it); the servers on the usual **21115–21119**.
 Images are published on every release:
 
 ```bash
-docker pull marcpope/cortendesk:1.11.0
-docker pull ghcr.io/marcpope/cortendesk:1.11.0
+docker pull marcpope/cortendesk:latest
+docker pull ghcr.io/marcpope/cortendesk:latest
 ```
 
-`latest` and the `<major>.<minor>` tag (e.g. `0.9`) move only on stable
-releases, never on a pre-release.
+`latest` always points at the newest stable release; use it for a new install.
+Every release also gets its own tag (such as `1.17.1`) and a `<major>.<minor>`
+tag (such as `1.17`) if you want to pin. None of these move on a pre-release.
 
 ## Before you start
 
-Since 1.5 the image contains the ID server and the relay, so there is nothing to
-set up first: `APP_URL` is the address your clients and browsers reach, and the
+The image contains the ID server and the relay, so there is nothing to set up
+first: `APP_URL` is the address your clients and browsers reach, and the
 ID server, relay address and public key are all derived from it on first boot.
 
 **Already running `hbbs`/`hbbr`?** Move them into the container. Mount the old
 data directory at `/data/rustdesk` and the key pair, device IDs and peer
 database carry over; no client needs reconfiguring. The steps are in
-[Upgrading to 1.5](Upgrading-to-1.5#consolidating-the-recommended-path).
+[Moving to the bundled server](Moving-to-the-Bundled-Server).
 
 Running separate servers is no longer the recommended setup. If you have to,
 `CORTENDESK_EMBEDDED_SERVER=false` plus the ID server, relay and public key
@@ -39,7 +40,7 @@ connect to anything afterwards — see
 ```yaml
 services:
   cortendesk:
-    image: marcpope/cortendesk:1.11.0
+    image: marcpope/cortendesk:latest
     ports:
       - "8080:8080"
       - "21115:21115"

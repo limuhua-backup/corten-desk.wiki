@@ -20,8 +20,7 @@ It gives you a management layer over a RustDesk deployment you already run:
 
 ## What it is not
 
-**It does not need a separate RustDesk server.** Since 1.5 the Docker image
-bundles `hbbs` and `hbbr` ([CortenDesk Server](https://github.com/marcpope/cortendesk-server),
+**It does not need a separate RustDesk server.** The Docker image bundles `hbbs` and `hbbr` ([CortenDesk Server](https://github.com/marcpope/cortendesk-server),
 our fork of the open-source server), so one container is the ID server, the
 relay and the console. If you already run your own `hbbs`/`hbbr`, set
 `CORTENDESK_EMBEDDED_SERVER=false` and CortenDesk is the console only; see

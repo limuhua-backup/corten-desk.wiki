@@ -8,9 +8,10 @@ untouched.
 Always check the [release notes](https://github.com/marcpope/cortendesk/releases)
 for the version you're moving to first.
 
-> **Coming from 1.1.x or earlier?** 1.5 moved the ID server and the relay inside
-> the CortenDesk image, so that upgrade has steps this page does not cover.
-> Follow [Upgrading to 1.5](Upgrading-to-1.5) instead.
+> **Still running separate `hbbs`/`hbbr` containers next to the console?**
+> Upgrade as below, then follow
+> [Moving to the bundled server](Moving-to-the-Bundled-Server) to bring them into
+> the CortenDesk container.
 
 ---
 
@@ -33,14 +34,14 @@ Pull the new image and recreate the container with the same options and volumes
 you started it with:
 
 ```bash
-docker pull marcpope/cortendesk:1.11.0              # or a newer tag / :latest
+docker pull marcpope/cortendesk:latest
 docker stop cortendesk && docker rm cortendesk
 docker run -d --name cortendesk \
   -p 8080:8080 -p 21115-21117:21115-21117 -p 21116:21116/udp \
   -v cortendesk-data:/data \
   -e APP_URL=https://console.example.com \
   # ...the rest of your original -e flags...
-  marcpope/cortendesk:1.11.0
+  marcpope/cortendesk:latest
 ```
 
 The `/data` volume keeps the app key and the server key pair; the database

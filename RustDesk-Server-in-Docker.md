@@ -1,6 +1,6 @@
 # RustDesk server in Docker
 
-> **Since 1.5 you probably do not need this page.** The CortenDesk image ships
+> **You probably do not need this page.** The CortenDesk image ships
 > `hbbs` and `hbbr` and wires them up itself — see
 > [Install with Docker](Install-with-Docker). This page is for running them as
 > separate containers, which is still supported and worth doing if you want the
