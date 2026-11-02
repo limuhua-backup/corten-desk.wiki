@@ -43,6 +43,29 @@ the ID Server, Relay Server and Key from here. See
 > and the symptom is indistinguishable from a genuinely wrong key — clients
 > simply fail to connect. Paste it with no surrounding whitespace.
 
+### Relay bandwidth
+
+*Since 1.19.0.* Limits for sessions that go through the relay bundled in the
+CortenDesk container. Direct and WebRTC connections are not limited.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Per session** | `128` Mb/s | Cap on one relayed session, about 16 MB/s. A large file transfer through the relay tops out here. |
+| **All sessions together** | `1024` Mb/s | Cap on the relay as a whole. Keep it at or below the server's upload speed. |
+| **Slow down long sessions** | On | After **After** minutes (`30`), a session that has averaged more than **Above** percent (`66`) of its per-session cap drops to **Slow to** (`32` Mb/s). Turn it off for long transfers. |
+
+A save applies to new relay sessions at once; sessions already running keep
+their per-session cap. The values are also written to `/data/rustdesk/.env`,
+which the relay reads at start, so they survive a restart and override
+`SINGLE_BANDWIDTH`, `TOTAL_BANDWIDTH`, `DOWNGRADE_START_CHECK`,
+`DOWNGRADE_THRESHOLD` and `LIMIT_SPEED` from the container environment.
+IPs listed one per line in `/data/rustdesk/blacklist.txt` always get the
+**Slow to** speed; IPs in `blocklist.txt` are refused. Both are read when the
+relay starts.
+
+With `CORTENDESK_EMBEDDED_SERVER=false` the card only lists those variables:
+set them on your own `hbbr`.
+
 ## Security
 
 | Setting | Default | What it does |
