@@ -6,7 +6,7 @@ Five log screens, under **Logs**. All of them filter and export to CSV.
 
 | Screen | What it records | Source |
 |---|---|---|
-| **Connections** | Remote sessions: who connected to which device, when, when it closed, and the session note | Reported by the RustDesk client |
+| **Connections** | Remote sessions: who connected to which device, when, when it closed, how it connected, and the session note | Reported by the RustDesk client and the server |
 | **File transfers** | Files sent and received during sessions | Reported by the RustDesk client |
 | **Alarms** | Security events — see below | Client and console |
 | **Logins** | Console sign-ins, successful and failed | Console |
@@ -78,6 +78,44 @@ The console's sign-in limiter is per-account *and* per-address, so an attacker
 spreading attempts across many usernames still trips the address limit. Both
 raise an alarm, and both are rate-limited so a sustained attack does not flood
 the log with thousands of identical rows.
+
+## How each session connected
+
+*Since 1.19.0, with CortenDesk Server 1.3.0.* The Connections log has a
+**Path** column and filter, the device page shows it on each recent
+connection, and the dashboard shows the split under the connections chart.
+
+| Path | Meaning |
+|---|---|
+| **Relay** | The session ran through the relay. Hover it for the amount it carried. |
+| **Direct** | Peer to peer, set up by a punch hole. |
+| **Direct / WebRTC** | Peer to peer: direct TCP/UDP or WebRTC. See below. |
+| **LAN** | Both on the same network, connected over local addresses. |
+| — | Not reported. See below. |
+
+**Relay** comes from the relay itself: it reports every session it carries
+to the console, so it works with any client version. RustDesk 1.5 clients
+race several connection attempts and keep whichever connects first; a relay
+attempt that loses that race is not counted.
+
+The other paths come from the ID server. It tags each request it sends a
+device, and RustDesk 1.5 devices send the tag back with their connection
+record. Older clients don't, so their direct sessions show —.
+
+What the server can't know:
+
+- **TCP or WebRTC.** When the controlling client offers WebRTC, the server
+  passes on both and only the controlling client sees which one won. These
+  show as **Direct / WebRTC**. The client's Quality Monitor shows the
+  transport during a session.
+- **WebRTC through a TURN server.** That relay is the TURN server's, not this
+  server's, so it also shows as **Direct / WebRTC**.
+- **Direct IP access.** No server is involved, so nothing is reported.
+- **A relay that is not the bundled one.** With your own `hbbr` from upstream,
+  only the ID server's tag is there: a session it set up as a relay shows
+  **Relay**, a punch hole that fell back to relay shows **Direct**.
+
+The CSV export has **Path** and **Relayed Bytes** columns.
 
 ## Active sessions
 
