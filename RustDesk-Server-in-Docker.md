@@ -148,7 +148,7 @@ hbbs also writes `db_v2.sqlite3` into that directory — the peer table. Back up
 | Port | Protocol | Process | Carries | Closed means |
 |---|---|---|---|---|
 | 21115 | TCP | hbbs | NAT-type test, and the "which of these peers are online" query | Clients cannot determine their NAT type; peers in the client's own list all show offline |
-| 21116 | **UDP** | hbbs | ID registration and heartbeat | **Devices never come online.** See below. |
+| 21116 | **UDP** | hbbs | ID registration and heartbeat; since Server 1.4.0 also the UDP NAT test and [UDP hole punching](Direct-Connections-over-UDP-and-IPv6) | **Devices never come online.** See below. |
 | 21116 | TCP | hbbs | Connection setup — punch-hole requests, local address exchange, relay negotiation | Sessions never start |
 | 21117 | TCP | hbbr | The relay itself | Any session that cannot go peer-to-peer fails |
 | 21118 | TCP | hbbs | The rendezvous protocol over WebSocket | The in-browser web client cannot reach the ID server |
@@ -248,6 +248,40 @@ hbbs with an error. Before, it wrote a new random `.pub` and every client got
 "Key mismatch". A `.pub` that doesn't match the private key is rewritten from
 it at start, with a warning: the private key is what hbbs signs with. A private
 key readable by group or others is set to `0600`.
+
+## Server settings
+
+Set on `hbbs` as environment variables (or the flag). The CortenDesk image
+passes them through to its built-in `hbbs` too.
+
+| Variable | Flag | Default | What it does |
+|---|---|---|---|
+| `MAX_NEW_IDS_PER_IP` | `--max-new-ids-per-ip` | `300` | Distinct IDs one public IP may register in 24 hours. Past it, new machines from that IP stay offline and connecting to them says "ID does not exist". Raise it when many machines share one IP (an office, an MSP). *Server 1.4.0.* |
+| `MAX_REGISTER_BURST_PER_IP` | `--max-register-burst-per-ip` | `30` | Registrations from one IP in a row without a 60-second pause. The client retries past it. *Server 1.4.0.* |
+| `MAX_PUNCH_REQUESTS` | — | `100000` | Connection requests kept in memory for the `punch-requests` admin command. `0` keeps none. *Server 1.4.0.* |
+| `UDP_PUNCH`, `IPV6_PUNCH` | — | `Y` | [UDP hole punching and IPv6 peer-to-peer](Direct-Connections-over-UDP-and-IPv6) for RustDesk 1.5. `N` turns either off. *Server 1.4.0.* |
+| `TRUSTED_PROXIES` | `--trusted-proxies` | none | Proxies whose `X-Forwarded-For` is believed on the WebSocket ports. See [Reverse proxy and TLS](Reverse-Proxy-and-TLS#websocket-clients-and-hbbshbbr). *Server 1.3.0.* |
+
+The full list is in the server's
+[environment variable reference](https://github.com/marcpope/cortendesk-server/blob/main/docs/environment-variables.md).
+
+### The admin console
+
+`hbbs` answers one command per connection on `127.0.0.1:21115`, and `hbbr` on
+`127.0.0.1:21117`. Loopback only.
+
+```bash
+printf 'release-id 123456789' | nc 127.0.0.1 21115   # free an ID (Server 1.4.0)
+printf 'ip-blocker 203.0.113.9' | nc 127.0.0.1 21115 # check an IP's registration limits
+printf 'ip-blocker 203.0.113.9 -' | nc 127.0.0.1 21115  # clear them
+printf 'h' | nc 127.0.0.1 21115            # list the commands
+```
+
+`release-id` frees an ID so a reinstalled machine can register it again. It
+answers `OK <id>`, `OK <id> online` (that machine is still running and may take
+it straight back), `NOT_FOUND <id>` or `ERROR <reason>`. With the bundled
+server, the **Release ID** button on the
+[device page](Devices-and-Device-Groups#release-id) does the same.
 
 ## Pointing CortenDesk at it
 
@@ -361,3 +395,16 @@ from the CortenDesk container, plus `wss://` URLs — see
 
 **Clients report an unknown NAT type, or every peer shows offline in the
 client's own list.** TCP 21115.
+
+**New machines from one office show "ID does not exist".** The per-IP limit of
+300 new IDs a day. Raise `MAX_NEW_IDS_PER_IP`, and clear the IP with
+`ip-blocker <ip> -` on the [admin console](#the-admin-console).
+
+**A reinstalled machine can't get its old ID back.** The server still holds it
+for the old install. `release-id <id>` on the admin console, or **Release ID**
+on the device page.
+
+**"Key mismatch" after an upgrade.** Since Server 1.4.0, hbbs rewrites a `.pub`
+that doesn't match `id_ed25519` and logs a warning. Clients that were given the
+wrong `.pub` need the key from the `Key:` line in the log. An `id_ed25519` hbbs
+can't read now stops it with an error; fix the file's owner or permissions.

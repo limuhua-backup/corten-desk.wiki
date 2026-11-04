@@ -338,7 +338,7 @@ networks that block the 2111x ports. On the client:
 
 - **ID server:** the console's hostname, no port.
 - **API server:** `https://<that host>`. That makes the client use `wss://`.
-- **`allow-websocket`:** on, by hand or pushed with a [strategy](Strategies-(Device-Policies)).
+- **`allow-websocket`:** on (Use WebSocket, in the client's network settings). [Strategies](Strategies-(Device-Policies)) can't push it: they leave network settings alone, so a bad value can't cut a device off.
 
 It then registers and connects through `wss://<host>/ws/id` and `/ws/relay`,
 the same paths the web client uses, so the proxy above already covers it. Its

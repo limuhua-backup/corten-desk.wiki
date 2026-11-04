@@ -94,6 +94,13 @@ assets, which are cache-busted automatically).
   `php artisan cortendesk:dedupe-audits` to see the copies, then add `--force`
   to remove them. See
   [Command-line reference](Command-Line-Reference#remove-duplicate-audit-records).
+- **Moving to 1.20.0 (Server 1.4.0):** the built-in `hbbs` now stops with an
+  error if `id_ed25519` exists but can't be read, instead of making a new key
+  that every client rejects. If devices go offline after the upgrade and the
+  container log shows a key error, check the owner and permissions of
+  `/data/rustdesk/id_ed25519`. A
+  `.pub` that doesn't match the private key is rewritten at start, with a
+  warning.
 - **Rollback:** re-deploy the previous version (pull the older image tag, or
   `git checkout` the previous release) and run migrations again. If a release
   ever ships a breaking migration it will be called out in its release notes;

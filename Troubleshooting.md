@@ -53,6 +53,19 @@ routes sessions through the relay rather than direct.
 Signing out also "works", at the cost of the address book. It is worth knowing
 as a diagnostic — if signing out fixes it, this is what you are looking at.
 
+## New devices show "ID does not exist"
+
+Many machines behind one public IP. The ID server lets one IP register 300 new
+IDs a day; past that, new machines stay offline. Set `MAX_NEW_IDS_PER_IP` higher
+on the container (or on `hbbs`) and restart. See
+[Server settings](RustDesk-Server-in-Docker#server-settings).
+
+## A reinstalled machine can't take back its ID
+
+The ID server still holds the ID for the old install. Open the old device and
+click **Release ID** (bundled server, 1.20.0), then let the machine register.
+See [Release ID](Devices-and-Device-Groups#release-id).
+
 ## Devices flicker between online and offline
 
 Raise **Settings → Server → online window** (default 60 seconds). A device counts

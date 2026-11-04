@@ -23,7 +23,9 @@ candidates between the two devices. It never sees session traffic.
    Server → Web client ICE servers** for the web client.
 
 Every step falls back to what you have today: when WebRTC cannot connect, the
-session uses the hole punch or the relay as before.
+session uses the hole punch or the relay as before. RustDesk 1.5 can also punch
+over UDP or connect over IPv6; see
+[Direct connections over UDP and IPv6](Direct-Connections-over-UDP-and-IPv6).
 
 ## Requirements
 
