@@ -243,6 +243,12 @@ start; hbbs uses existing files and only generates when both are absent. A
 malformed private key is fatal — hbbs exits rather than quietly minting a new
 one.
 
+Since Server 1.4.0, an `id_ed25519` that exists but can't be read also stops
+hbbs with an error. Before, it wrote a new random `.pub` and every client got
+"Key mismatch". A `.pub` that doesn't match the private key is rewritten from
+it at start, with a warning: the private key is what hbbs signs with. A private
+key readable by group or others is set to `0600`.
+
 ## Pointing CortenDesk at it
 
 Three values, all from the server you just built:

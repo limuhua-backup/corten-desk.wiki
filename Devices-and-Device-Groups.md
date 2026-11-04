@@ -135,6 +135,17 @@ excerpt. **Registered from** is the address the device first appeared from —
 captured once and never rewritten, unlike the IP column, which tracks the
 current address. Devices that registered before 1.8.0 show it blank.
 
+### Release ID
+
+*Since 1.20.0, with the bundled server.* A reinstalled machine can't take back
+its old custom ID: the ID server still holds it for the old install. **Release
+ID** on the device page frees it on the ID server, so the next machine to
+register that ID gets it. The console keeps its own record of the device. If the
+machine that holds the ID is still running, it registers again within seconds
+and keeps it. Needs write access to devices, and each release is in the
+[audit log](Audit-Logs). With your own hbbs (CortenDesk Server 1.4.0 or newer),
+run `printf 'release-id <id>' | nc 127.0.0.1 21115` on the server instead.
+
 ## Editing a device
 
 Open a device to set:

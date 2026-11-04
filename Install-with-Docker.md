@@ -143,6 +143,8 @@ MariaDB works the same way: swap the `db` image and the healthcheck command.
 | `CORTENDESK_AUDIT_LOG` | `false` | `true` also writes every audit record as one JSON line to the container log. See [Audit logs](Audit-Logs#streaming-to-a-log-shipper). *Since 1.19.0.* |
 | `CORTENDESK_AUDIT_LOG_STREAM` | `php://stderr` | Where those lines go. A file path writes there instead. *Since 1.19.0.* |
 | `CORTENDESK_WEBCLIENT_AB_PASSWORDS` | `true` | The web client signs in with a password from an address book the user can read. `false` always asks. See [Web client](Web-Client#address-book-passwords). *Since 1.19.0.* |
+| `CORTENDESK_PRIVATE_KEY_FILE` | unset | A file holding the server's private key (the content of `id_ed25519`), e.g. a Docker secret at `/run/secrets/rustdesk_key`. Installed as the bundled server's key on every start; the public key is derived from it. The container stops if the file is unreadable or not a key. *Since 1.20.0.* |
+| `UDP_PUNCH`, `IPV6_PUNCH` | `Y` | UDP hole punching and IPv6 peer-to-peer for RustDesk 1.5 clients that turn on `enable-udp-punch` or `enable-ipv6-punch`. Publish UDP 21116 for it. `N` turns either off. *Since 1.20.0 (Server 1.4.0).* |
 | `CORTENDESK_WS_TRUSTED_PROXIES` | `127.0.0.1/32` | Proxies whose `X-Forwarded-For` the built-in `hbbs` and `hbbr` believe for a WebSocket client. See [Reverse proxy and TLS](Reverse-Proxy-and-TLS#websocket-clients-and-hbbshbbr). *Since 1.19.0.* |
 
 Most settings can also be changed later in **Settings** without restarting.

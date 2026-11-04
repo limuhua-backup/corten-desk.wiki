@@ -345,15 +345,12 @@ the same paths the web client uses, so the proxy above already covers it. Its
 sessions always go through the relay. Give the proxy a read timeout of at least
 120 seconds on those two paths.
 
-## Plain HTTP breaks the web client
+## The web client over plain HTTP
 
-The console works fine over plain HTTP. The in-browser client does not, and it
-cannot be made to: `crypto.subtle` and `VideoDecoder` are only available in a
-secure context, so the handshake fails before the session opens. Getting a
-trusted certificate is the entire fix.
-
-Details and the options for internal networks that have no public DNS:
-[Web client and HTTPS](Web-Client-Requires-HTTPS).
+The web client works over plain HTTP, with less: H.264 only, no per-frame
+statistics, and a restricted clipboard. A trusted certificate gives it every
+codec and hardware decoding. Details and the options for internal networks with
+no public DNS: [Web client and HTTPS](Web-Client-Requires-HTTPS).
 
 ## Troubleshooting
 
