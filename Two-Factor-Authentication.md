@@ -84,7 +84,9 @@ protects against a stolen or guessed password. It is not a substitute for one.
 
 Repeated wrong codes are rate limited and raise a **Console brute force** entry
 in the alarm log — someone grinding second factors already holds a working
-password, which is worth knowing about.
+password, which is worth knowing about. Since 1.19.0 an account also gets at
+most 10 wrong codes (TOTP, recovery or email) in 15 minutes from any address,
+shared by the console and the RustDesk client.
 
 A code cannot be replayed: once a code from a given 30-second step has been
 accepted, that step and any earlier one are refused.

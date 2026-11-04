@@ -133,6 +133,34 @@ connection rows stayed on the dashboard as active sessions that never ended.
 remove the copies stored before you upgraded, run
 [`cortendesk:dedupe-audits`](Command-Line-Reference#remove-duplicate-audit-records).
 
+## Streaming to a log shipper
+
+*Since 1.19.0.* With `CORTENDESK_AUDIT_LOG=true`, every audit record is also
+written as one JSON line to the container log, so Loki, Elastic, Graylog or a
+SIEM that already collects container output gets it without polling the API.
+The database stays the record of truth.
+
+```json
+{"cortendesk_audit":1,"ts":"2026-11-04T09:12:03.000000Z","source":"connection","event":"connection.authorized","id":812,"device":"123456789","from_peer":"web-3","from_name":"Alice","conn_type":0,"conn_id":7,"session_id":"42","path":"punch","transport":"direct","ip":"192.0.2.20"}
+```
+
+- Every line starts with `{"cortendesk_audit":1,`, so a shipper can tell it
+  from nginx, php-fpm and `hbbs` output. Lines are at most 8000 bytes and never
+  split.
+- `source` is `console`, `login`, `connection`, `file_transfer`, `alarm` or
+  `api_token` (each admin-API call, and each refusal with its HTTP status).
+  `ts` is when the event happened, in UTC.
+- Left out: passwords, hashes, tokens, device uuids, session notes, and on a
+  failed sign-in a typed name that matches no account (`unknown_user: true`
+  instead).
+- `transport` on a connection line is best-effort: the relay link is made
+  later, when the relay reports the session. The connection log has the final
+  answer.
+- `CORTENDESK_AUDIT_LOG_STREAM` sends the lines to a file instead of the
+  container log.
+
+Based on a contribution by @alee-ibrahim.
+
 ## Retention
 
 **Settings → Maintenance → log retention days.** Default **365**. Set it to

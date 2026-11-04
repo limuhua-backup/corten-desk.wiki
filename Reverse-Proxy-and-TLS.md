@@ -308,6 +308,43 @@ goes in `.env`.
 Sign in and look at **Logs → Logins**. If the IP column shows your own address,
 forwarding is trusted. If it shows the proxy's address for everyone, it is not.
 
+### WebSocket clients and hbbs/hbbr
+
+*Since 1.19.0 (CortenDesk Server 1.3.0).* The built-in `hbbs` and `hbbr` take a
+WebSocket client's address from `X-Forwarded-For` only from a proxy listed in
+`CORTENDESK_WS_TRUSTED_PROXIES`. The default, `127.0.0.1/32`, is the
+container's own nginx, which carries `/ws/id` and `/ws/relay` from port 8080.
+Proxy everything to 8080 and there is nothing to set.
+
+If your proxy sends `/ws/id` and `/ws/relay` straight to published ports
+21118/21119 instead, add its address as the container sees it, usually the
+Docker gateway:
+
+```yaml
+environment:
+  CORTENDESK_WS_TRUSTED_PROXIES: "127.0.0.1/32,172.16.0.0/12"
+```
+
+That proxy must overwrite `X-Forwarded-For` with the client's address
+(`proxy_set_header X-Forwarded-For $remote_addr;` in nginx), not append to a
+header the client sent. Without the setting every WebSocket client shows the
+proxy's address. Running `hbbs`/`hbbr` yourself, the same setting is
+`TRUSTED_PROXIES` on [CortenDesk Server](https://github.com/marcpope/cortendesk-server#websocket-desktop-clients).
+
+## Desktop clients over port 443
+
+*Since 1.19.0.* RustDesk 1.4.9 and newer can run entirely over WebSocket, for
+networks that block the 2111x ports. On the client:
+
+- **ID server:** the console's hostname, no port.
+- **API server:** `https://<that host>`. That makes the client use `wss://`.
+- **`allow-websocket`:** on, by hand or pushed with a [strategy](Strategies-(Device-Policies)).
+
+It then registers and connects through `wss://<host>/ws/id` and `/ws/relay`,
+the same paths the web client uses, so the proxy above already covers it. Its
+sessions always go through the relay. Give the proxy a read timeout of at least
+120 seconds on those two paths.
+
 ## Plain HTTP breaks the web client
 
 The console works fine over plain HTTP. The in-browser client does not, and it

@@ -170,6 +170,25 @@ failed with "2FA Required".
 A device's password can be saved for auto-login on subsequent connections. Saved
 passwords are hashed, never stored in plaintext.
 
+## Address-book passwords
+
+*Since 1.19.0.* When a device's password is kept in an address book the user
+can read, the web client uses it, as the desktop client does. Connect from the
+device list then opens the session without a prompt.
+
+- Which entries count: a shared book the user has at least read access to, with
+  a password stored on the entry, or the user's own personal book. A shared
+  book wins over a personal one. Another user's personal book is never used,
+  admins included.
+- The browser never gets the password. At the device's login challenge it
+  sends the device's salt to the console and gets back the salted hash for that
+  device only. It is kept in memory for the session, never saved.
+- Each use is in **Logs → Console** as "Password handed to the web client".
+- If the device refuses it (the password changed), the page says so and the
+  next Connect asks for the password.
+- `CORTENDESK_WEBCLIENT_AB_PASSWORDS=false` turns it off; the web client then
+  always asks.
+
 ## WebRTC
 
 *Since 1.17.0.* To a device running RustDesk 1.5 or later, the web client offers

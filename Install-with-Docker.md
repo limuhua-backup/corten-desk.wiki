@@ -140,6 +140,10 @@ MariaDB works the same way: swap the `db` image and the healthcheck command.
 | `CORTENDESK_FPM_MAX_CHILDREN` | `24`, or less under a memory limit | PHP workers. See [sizing](#sizing-for-larger-fleets). *Since 1.11.0.* |
 | `CORTENDESK_NGINX_WORKER_CONNECTIONS` | `4096` | Connections per nginx worker, at least 64. See [sizing](#sizing-for-larger-fleets). *Since 1.11.0.* |
 | `CORTENDESK_NOTIFY_TIMEOUT` | `15` | Seconds (1 to 60) a scheduled [notification](Notifications#retries) waits for Apprise. *Since 1.11.0.* |
+| `CORTENDESK_AUDIT_LOG` | `false` | `true` also writes every audit record as one JSON line to the container log. See [Audit logs](Audit-Logs#streaming-to-a-log-shipper). *Since 1.19.0.* |
+| `CORTENDESK_AUDIT_LOG_STREAM` | `php://stderr` | Where those lines go. A file path writes there instead. *Since 1.19.0.* |
+| `CORTENDESK_WEBCLIENT_AB_PASSWORDS` | `true` | The web client signs in with a password from an address book the user can read. `false` always asks. See [Web client](Web-Client#address-book-passwords). *Since 1.19.0.* |
+| `CORTENDESK_WS_TRUSTED_PROXIES` | `127.0.0.1/32` | Proxies whose `X-Forwarded-For` the built-in `hbbs` and `hbbr` believe for a WebSocket client. See [Reverse proxy and TLS](Reverse-Proxy-and-TLS#websocket-clients-and-hbbshbbr). *Since 1.19.0.* |
 
 Most settings can also be changed later in **Settings** without restarting.
 
