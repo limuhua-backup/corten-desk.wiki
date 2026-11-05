@@ -37,19 +37,21 @@ its own link above the table.
 
 The table opens with ID, Device, Alias, Group, Owner, Version, Last Seen and
 Status. **Columns** (above the table) adds more: **OS**, **User**, **IP**,
-**LAN IP**, **CPU**, **Memory**, **UUID** and **First Seen**, or removes ones
-you don't need. ID, Status and the action links are always present. LAN IP
+**LAN IP**, **CPU**, **Memory**, **UUID**, **First Seen** and **Strategy**,
+or removes ones you don't need. Strategy shows the strategy in force on the
+device. *Strategy since 1.22.0.* ID, Status and the action links are always present. LAN IP
 comes from the ID server; see [Server access
 control](Server-Access-Control#lan-ip). *LAN IP since 1.10.0.*
 
 Click a column heading to sort, again to reverse; blanks sort last, and the
-choice is saved to your account. *Since 1.6.0.* The Device cell's small print
+choice is saved to your account. *Since 1.6.0.* IP sorts by address, so
+10.0.0.9 comes before 10.0.0.10 and IPv4 before IPv6. *Since 1.22.0.* The Device cell's small print
 only shows what has no column of its own on screen — enable OS and User and it
 is just the hostname. *Since 1.8.0.*
 
 The selection is saved to your account, so it survives signing out and follows
-you between browsers. **Defaults** puts the original set back. The Owner column
-is admin-only. On phones the card list keeps its fixed layout regardless.
+you between browsers. **Defaults** puts the original set back. The Owner and
+Strategy columns are admin-only. On phones the card list keeps its fixed layout regardless.
 
 CPU, memory and the rest arrive from the client's `sysinfo` report, so a
 freshly pre-registered device shows them empty until it first connects.

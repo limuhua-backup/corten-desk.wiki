@@ -90,6 +90,7 @@ SMTP for invitations, password resets and sign-in codes.
 | **Encryption** | TLS, STARTTLS or none, matching your relay. |
 | **Username / Password** | Blank for an unauthenticated relay. |
 | **From address / From name** | Must be an address your relay is allowed to send as. |
+| **Email footer** | The line at the bottom of every email. Blank shows "Sent by CortenDesk at" and the console address (`APP_URL`). *Since 1.22.0.* |
 | **Send test to** | Sends a real message and reports the exact error on failure. |
 
 Use the test send before relying on any email feature. It surfaces the provider's
