@@ -15,6 +15,7 @@ translated.
 | Polski | `pl` |
 | Português (Brasil) | `pt_BR` |
 | Русский | `ru` |
+| Slovenčina | `sk` |
 | 简体中文 | `zh_CN` |
 
 ## Choosing a language
@@ -39,7 +40,8 @@ the same form of address, so the console and the client read alike.
 ## Corrections and new languages
 
 Hungarian and German were contributed by
-[samu112](https://github.com/samu112) (#111). The others are new in 1.16.0 and
+[samu112](https://github.com/samu112) (#111), and Slovak, since 1.21.0, by
+[Vaso73](https://github.com/Vaso73) (#141). The others are new in 1.16.0 and
 have not been reviewed by native speakers yet. Corrections are welcome as an
 issue or a pull request.
 

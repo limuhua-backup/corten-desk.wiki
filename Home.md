@@ -50,6 +50,7 @@ What the console does, and how to set each part up.
 | [Address books](Address-Books) | Shared books, share rules, tags — modern and legacy client APIs |
 | [Strategies (device policies)](Strategies-(Device-Policies)) | Push client settings to devices over the heartbeat, with an impact preview, revision history and compliance |
 | [Web client](Web-Client) | The in-browser RustDesk client: video, audio, voice calls, clipboard, file transfer, terminal, session controls, remembered settings |
+| [Share links](Share-Links) | Send someone a link to one device; they connect from a browser and the person at the device accepts |
 | [WebRTC connections](WebRTC-Connections) | RustDesk 1.5 direct connections over WebRTC: what the server does, turning it on, your own STUN and TURN servers |
 | [Direct connections over UDP and IPv6](Direct-Connections-over-UDP-and-IPv6) | RustDesk 1.5 UDP hole punching and IPv6 peer-to-peer: turning it on, checking it, when it falls back |
 | [Server access control](Server-Access-Control) | Approved devices only, incoming-only devices, LAN IP |
@@ -62,7 +63,7 @@ What the console does, and how to set each part up.
 | [Single sign-on (OIDC)](Single-Sign-On-(OIDC)) | Console and RustDesk client sign-in through your identity provider |
 | [SSO provider examples](SSO-Provider-Examples) | Step-by-step setup for Entra ID, Keycloak, Google Workspace and Authentik |
 | [Audit logs](Audit-Logs) | Connections, session notes, file transfers, logins, alarms, console actions |
-| [Languages](Languages) | The console in 11 languages, how each user picks one, and how to correct or add a translation |
+| [Languages](Languages) | The console in 12 languages, how each user picks one, and how to correct or add a translation |
 | [Email, invitations and password reset](Email-and-Invitations) | SMTP, inviting users, self-service reset, sign-in codes |
 | [Automation API](Automation-API) | Scoped bearer tokens, the REST API, and `--assign` for unattended rollout |
 | [Dashboard and active sessions](Dashboard-and-Active-Sessions) | Live stats, charts, and ending a session from the console |

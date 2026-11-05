@@ -81,6 +81,38 @@ For touch screens the dock at the bottom has two input modes. In **Pointer**
 mode a touch acts as a pressed mouse button. In **Touch** mode a drag moves the
 cursor, a tap clicks and a long press right-clicks.
 
+## Phones and tablets
+
+*Since 1.21.0.*
+
+On a phone the top bar and dock make way for one bar of controls, at the
+bottom in portrait and at the side in landscape, so it never covers the remote
+screen. It holds the keyboard, extra keys, input mode, zoom, fullscreen,
+**More** and disconnect. **More** opens a sheet with the rest: clipboard,
+files, chat, details, view only, and which side the bar sits on.
+
+- **Input modes.** **Touch** (the default on touch screens): tap clicks, drag
+  drags, a long press or two-finger tap right-clicks, two fingers scroll, and a
+  pinch zooms the remote screen, not the page. **Trackpad**: slide to move a
+  cursor of your own, tap to click where it is, tap then drag to drag. When
+  zoomed in, the view scrolls once the cursor nears the edge. The choice is
+  remembered.
+- **Keyboard.** The keyboard button opens the phone's own keyboard. Text goes
+  to the device as text, so any script and emoji work. A three-finger tap also
+  opens it. Keyboard suggestions are off by default for more room; **More**
+  turns them back on. In landscape an optional compact keyboard (Latin letters
+  only) leaves more of the picture visible.
+- **Extra keys.** Esc, Tab, Ctrl, Alt, Win, arrows, F1 to F12 and shortcuts
+  such as Win+R and Ctrl+Alt+Del. Tap a modifier for the next key only;
+  double-tap or hold it to lock it.
+- **Reconnect.** When the connection drops, for example while Windows switches
+  to the sign-in screen, the client reconnects by itself, waiting a little
+  longer each time, for up to 5 minutes. A session the device ended on purpose
+  is not reconnected.
+- **Add to Home Screen.** Safari on iPhone has no fullscreen. **Share → Add to
+  Home Screen** opens the web client full screen without the browser bars; the
+  client says so once.
+
 ## Voice calls
 
 *Since 1.9.0.*

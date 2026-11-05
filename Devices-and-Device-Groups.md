@@ -124,6 +124,12 @@ that: which address books carry the device, and its recent connections (with
 [session notes](Audit-Logs#session-notes)), file transfers, alarms and
 notifications, each linking into the full log filtered to this device.
 
+Since 1.21.0 recent connections and file transfers also list the sessions this
+device started, as the controlling side: an **Outgoing** badge and the device
+it reached, linked when you can open it. A phone or a technician's laptop shows
+where it connected to. Users who see only some devices see outgoing sessions to
+those devices only, as in the logs.
+
 Since 1.10.0 the page has **Edit** and **Delete** buttons, which open the same
 editor and [delete dialog](#deleting-a-device) as the device list. Under
 **Address books** you can add the device to a book or remove it from one,
@@ -273,6 +279,11 @@ leaves address books alone unless you pass `remove_from_address_books=true`.
 
 Deleting a device is a soft delete. It moves to the recycle bin, where it can be
 **restored** or **permanently deleted**.
+
+Since 1.21.0 a [rejected](#the-approval-gate) device is listed there too,
+labelled **Rejected**, so its ID can be freed. Restoring it puts it back in
+Pending. Adding a device whose ID is taken says whether that ID is in the
+recycle bin, waiting in Pending, or registered.
 
 A recycled device stays invisible to the console and its heartbeats are
 deliberately ignored — the client keeps running and keeps trying, but presence is

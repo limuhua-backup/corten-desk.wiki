@@ -26,6 +26,32 @@ Three things to know:
 
 Tokens can also be deactivated, which takes effect immediately.
 
+### Add-only tokens for rollout scripts
+
+*Since 1.21.0.* A script that runs on the devices themselves ships its token to
+every machine, where anyone can read it. For that case, tick one or more shared
+address books under **Add entries only** in the token dialog. The token can
+then add entries to those books and do nothing else:
+
+- It may call only `POST /address-books/{id}/peers` for those books. Reading,
+  changing or deleting anything is `403`.
+- The answer is `201` with the new entry's `id` and nothing more.
+- A `rustdesk_id` that is already in the book gets `409` and nothing is added,
+  so the script can run twice.
+- Each add is in the console log as `address-book.peer-add`.
+
+Only someone who can manage address books can grant it. Personal books are not
+offered. The worst a stolen add-only token can do is add junk entries to those
+books.
+
+```bash
+curl -s -X POST "https://console.example.com/api/v1/address-books/4/peers" \
+  -H "Authorization: Bearer cdk_..." -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{"rustdesk_id":"123456789","alias":"Front desk PC","password":"s3cret"}'
+# {"code":0,"data":{"id":17},"message":"Peer added."}
+```
+
 ## Making a request
 
 ```bash
@@ -79,7 +105,19 @@ Grouped by the permission area that governs them.
 | `address_book` | `/address-books`, `/address-books/{id}/peers`, `/address-books/{id}/tags`, `/address-books/{id}/rules` |
 | `audit` | `/audits/conn`, `/audits/file`, `/audits/alarm`, `/audits/console` — read-only |
 
-Reads need `r` on the area; writes need `rw`.
+Reads need `r` on the area; writes need `rw`. Adding a peer also works with an
+[add-only token](#add-only-tokens-for-rollout-scripts) for that book.
+
+### Peer passwords
+
+*Since 1.21.0.* `POST` and `PUT /address-books/{id}/peers` take an optional
+`password`, the device password the RustDesk client and the
+[web client](Web-Client#address-book-passwords) sign in with. It is stored
+encrypted and never returned; peers carry `has_password` instead. On `PUT`,
+leaving it out keeps it, a new value replaces it, and `null` or `""` clears it.
+Shared books only: a password for a personal book is `422`, because those keep
+a hash the client makes. The console log says whether it was set, changed or
+cleared, never the value.
 
 ## Device payloads
 

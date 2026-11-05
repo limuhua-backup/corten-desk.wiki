@@ -42,7 +42,9 @@ red when something needs the link and it has not fetched for a minute.
 
 In approved-only mode, a device that starts a session has to be identified.
 Clients signed in to the console are identified by their access token, and
-the built-in web client by a ticket the console signs. Signing in also
+the built-in web client by a ticket the console signs. A
+[share link](Share-Links)'s ticket admits only the shared device (since 1.21.0,
+with Server 1.5.0). Signing in also
 registers the client's device if the console has not seen it, which matters
 for phones: the iOS client never reports in, and Android only does while its
 incoming service runs. The device then follows the same approval rules as any
