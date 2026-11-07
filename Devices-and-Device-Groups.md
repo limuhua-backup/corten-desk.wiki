@@ -138,6 +138,14 @@ editor and [delete dialog](#deleting-a-device) as the device list. Under
 limited to books you can write to. The alias in the device list links here, and
 read-only roles get the eye icon too.
 
+Since 1.23.0 the page has tabs. **Overview** shows a hardware summary (CPU
+with cores and threads, memory, OS and build, RustDesk version), a map of the
+recent sessions into and out of the device with the busiest peers and their
+session counts, the latest file transfer, alarm and notification, and
+shortcuts to the address books, the note and a new share link. **Connections**
+and **Activity** hold the lists, and **Details** has every fact, the note,
+address books and share links. The tab is kept in the address (`?tab=`).
+
 The activity sections follow the audit permission, like the log screens they
 excerpt. **Registered from** is the address the device first appeared from —
 captured once and never rewritten, unlike the IP column, which tracks the
@@ -256,8 +264,10 @@ this:
 Flagged devices get a badge on the list, and the **Possible duplicates** chip
 lists only them, with each pair together. The device page names the other
 device and offers **Open**, **Delete** and **Not a duplicate**. If both still
-report in, they are probably two machines cloned from one image: mark them
-**Not a duplicate** and the flag goes away for that pair. Devices in the
+report in, they are probably two machines cloned from one image. Since 1.23.0
+a pair whose devices have both reported in more than an hour after the newer
+one first appeared is left alone, since a reinstall leaves the old one quiet.
+For any other pair, mark them **Not a duplicate** and the flag goes away. Devices in the
 recycle bin or waiting for approval are not checked, and you only see pairs
 inside the devices you can see.
 

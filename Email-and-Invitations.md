@@ -14,6 +14,12 @@ Administrators are warned in the console while SMTP is unconfigured, because
 account recovery quietly depends on it — a user who forgets their password with
 no mail configured has no self-service path back in.
 
+**Skip certificate check** (*since 1.23.0*) lets the console send through a
+relay whose certificate is self-signed or does not match its host name. The
+connection is still encrypted, but the console no longer checks who it is
+talking to, so it sends the SMTP password to whatever server answers. Setting
+the host to the name on the certificate is the safer fix.
+
 Your from address must be one the relay is permitted to send as. Most delivery
 failures are the relay rejecting the sender, not CortenDesk.
 

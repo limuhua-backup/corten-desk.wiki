@@ -62,6 +62,17 @@ Entries come from four places:
 Deleting a device can also remove its entries from the books you can edit; see
 [Deleting a device](Devices-and-Device-Groups#deleting-a-device).
 
+## Default password for a shared book
+
+*Since 1.23.0.* Edit a shared book to set a **default password**. Clients use
+it to connect to any entry in the book that has no password of its own; an
+entry's own password still wins. The field is write-only: leave it blank to
+keep the stored password, or tick **Remove the default password** to clear it.
+
+Anyone who can read the book gets the password in their RustDesk client, the
+same as a per-entry password. Setting, changing and clearing it is written to
+the audit log, without the password.
+
 ## Audit trail
 
 Creating, renaming and deleting books, adding and removing tags, adding,

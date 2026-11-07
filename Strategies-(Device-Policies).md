@@ -53,6 +53,10 @@ device in the strategy can read the TURN password, are on
 Leave an option unset and the strategy says nothing about it — the device keeps
 whatever it has. Only options you actually set are pushed.
 
+**Duplicate** (*since 1.23.0*) on a strategy's row opens the editor with a copy
+of its settings, named "Copy of …". It is never the default, and nothing is
+assigned to it until you save and assign it.
+
 ## Reviewing the impact
 
 *Since 1.10.0.*

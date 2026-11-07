@@ -172,7 +172,9 @@ them back and resets the session you are in.
 *Since 1.18.0.*
 
 The **Terminal** action next to **Connect** in the device list opens a remote
-shell in its own browser window, without starting a desktop session first. It
+shell in its own browser window, without starting a desktop session first.
+Since 1.23.0 it is a full xterm.js terminal: colours, full-screen programs
+such as `top` and `vim`, resizing and clickable links. It
 shows for Windows, macOS and Linux devices; the device needs RustDesk 1.4.1 or
 later.
 
