@@ -3,10 +3,16 @@
 **New in 2.0 (beta).** *Since 2.0.0-beta.1.* Very early, for testing only. Not
 recommended for production. The stable release is 1.23.0.
 
+> **Monitoring and the agent are completely optional.** CortenDesk works
+> exactly the same without them: the console, the ID server, the relay, the
+> web client and stock RustDesk clients need no agent. Monitoring is off until
+> you turn it on, and nothing is installed on any machine unless you install
+> the agent there yourself.
+
 Monitoring adds the [CortenDesk Agent](https://github.com/marcpope/cortendesk-agent),
 a small service for Windows, macOS and Linux that reports health and inventory
 to the console, and can upgrade RustDesk, install OS updates and reboot when
-you allow it. It is optional and off by default.
+you allow it.
 
 ## Trying the beta
 

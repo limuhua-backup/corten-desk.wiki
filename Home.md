@@ -67,7 +67,7 @@ What the console does, and how to set each part up.
 | [Email, invitations and password reset](Email-and-Invitations) | SMTP, inviting users, self-service reset, sign-in codes |
 | [Automation API](Automation-API) | Scoped bearer tokens, the REST API, and `--assign` for unattended rollout |
 | [Dashboard and active sessions](Dashboard-and-Active-Sessions) | Live stats, charts, and ending a session from the console |
-| [Monitoring](Monitoring) **2.0 beta** | The CortenDesk Agent for Windows, macOS and Linux: health, inventory, what needs attention, RustDesk upgrades, OS updates and reboots. Very early, for testing only |
+| [Monitoring](Monitoring) **2.0 beta** | Optional, off by default, and not needed for anything else. The CortenDesk Agent for Windows, macOS and Linux: health, inventory, what needs attention, RustDesk upgrades, OS updates and reboots. Very early, for testing only |
 
 ## Documentation
 

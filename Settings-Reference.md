@@ -171,7 +171,7 @@ image already, but a manual install must add the cron entry.
 
 ## Monitoring
 
-**New in 2.0 (beta).** Enable Monitoring, the report interval, how long to keep
+**New in 2.0 (beta).** Optional and off by default. Enable Monitoring, the report interval, how long to keep
 history, the agent connection URL, remote commands and automatic agent
 updates. See [Monitoring](Monitoring#settings).
 
