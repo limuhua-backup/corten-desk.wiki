@@ -169,6 +169,12 @@ Retention covers connections, file transfers, logins, alarms and the console
 audit trail. Automatic pruning needs the scheduler — running inside the Docker
 image already, but a manual install must add the cron entry.
 
+## Monitoring
+
+**New in 2.0 (beta).** Enable Monitoring, the report interval, how long to keep
+history, the agent connection URL, remote commands and automatic agent
+updates. See [Monitoring](Monitoring#settings).
+
 ## Environment only
 
 Some settings have no screen and are read from the environment at start, among
