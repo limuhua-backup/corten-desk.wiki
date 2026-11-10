@@ -192,6 +192,9 @@ On Windows, RustDesk can also ask for a Windows username and password before it
 opens a terminal. The web client cannot answer that prompt yet and shows the
 device's refusal as sent.
 
+To use the same terminal from your own terminal app instead of a browser, see
+[rdterm](Community-Tools#rdterm) in Community tools.
+
 ## Two-factor codes
 
 *Since 1.18.0.* When a device has two-factor authentication on, the web client

@@ -79,6 +79,8 @@ What the console does, and how to set each part up.
   users, devices, address books and history
 - [Troubleshooting](Troubleshooting) — devices not appearing, web client
   failures, sign-in problems, mail
+- [Community tools](Community-Tools) — tools other users built for
+  CortenDesk, such as rdterm for a device terminal in your own terminal app
 
 ## Help
 
