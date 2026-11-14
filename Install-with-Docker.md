@@ -122,7 +122,7 @@ MariaDB works the same way: swap the `db` image and the healthcheck command.
 | `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | — | Standard Laravel. |
 | `CORTENDESK_EMBEDDED_SERVER` | `true` | Runs `hbbs` and `hbbr` in this container. `false` to use servers you run yourself. |
 | `CORTENDESK_ID_SERVER` | `<APP_URL host>:21116` | `host:21116`. Also the default host for the ws bridge. |
-| `CORTENDESK_RELAY_SERVER` | `<APP_URL host>:21117` | `host:21117`. What hbbs tells clients about the relay. |
+| `CORTENDESK_RELAY_SERVER` | `<APP_URL host>:21117` | `host:21117`. What hbbs tells clients about the relay. Since 1.23.1 a relay saved under **Settings → Server** wins over it. |
 | `CORTENDESK_PUBLIC_KEY` | from the key pair | Contents of `id_ed25519.pub`. Read from `/data/rustdesk` when the servers are embedded. |
 | `CORTENDESK_NATIVE_WEBCLIENT` | `true` | Enables the in-browser client. Set `false` to hide it. |
 | `CORTENDESK_WS_ID_URL` / `CORTENDESK_WS_RELAY_URL` | — | `wss://` URLs your proxy exposes. Browsers refuse `ws://` from an HTTPS page. |

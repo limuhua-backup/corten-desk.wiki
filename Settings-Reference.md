@@ -23,7 +23,7 @@ the ID Server, Relay Server and Key from here. See
 | Setting | Default | What it does |
 |---|---|---|
 | **ID server** | — | Your `hbbs` address, `host:21116`. Shown to clients. |
-| **Relay server** | — | Your `hbbr` address, `host:21117`. |
+| **Relay server** | — | Your `hbbr` address, `host:21117`. Since 1.23.1 the bundled ID server hands this address to clients when the **Relay servers** list below it is empty. With both empty it uses `CORTENDESK_RELAY_SERVER`. |
 | **Public key** | — | Contents of `id_ed25519.pub` from the RustDesk server. Must match exactly — see the warning below. With the bundled server it is derived from the server's private key and read-only (since 1.20.0). |
 | **Online window** | `60` seconds | How long after its last heartbeat a device still counts as online. Raise it if devices flicker on unreliable links. |
 | **Require device approval** | Off | New devices register as pending and stay hidden until an administrator approves them. |
