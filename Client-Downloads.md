@@ -22,6 +22,12 @@ audit trail.
 Files are stored privately in the data volume, under a random name, with a
 SHA-256 recorded so you can compare against what you built.
 
+Only installer types are accepted: `exe`, `msi`, `msix`, `dmg`, `pkg`, `deb`,
+`rpm`, `appimage`, `flatpak`, `apk`, `aab`, `ipa`, `zip`, `gz`, `xz` and `tgz`.
+Anything else (an `.iso`, for example) is refused. *Since 1.23.2 the browser
+refuses a wrong type or an oversize file before the upload starts, and the
+upload shows its progress.*
+
 ## Where they appear
 
 <img src="images/downloads-page.jpg" alt="Public downloads page listing the published builds grouped by platform" width="100%">
@@ -44,6 +50,12 @@ its own limit (nginx defaults to 1 MB), so raise `client_max_body_size` there
 too. A manual install needs nginx `client_max_body_size` and PHP
 `upload_max_filesize`/`post_max_size` raised to match; past those the request
 dies before CortenDesk can show an error. *512 MB since 1.10.0; 30 MB before.*
+
+An upload has to finish within a time window that grows with the limit: one
+hour at the default 512 MB, one more hour for every further 512 MB, up to a
+day. *Since 1.23.2. Before that the window was one hour whatever the limit, so
+a multi-gigabyte upload on a slow line failed after it had sent everything.*
+A reverse proxy in front needs timeouts that allow the same.
 
 ## Related
 

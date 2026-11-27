@@ -86,6 +86,10 @@ inside the container. It uses liveness on purpose: when the ID server or relay
 runs elsewhere, a relay outage would otherwise mark the console unhealthy and
 restart it for nothing.
 
+The probe is a loopback request and never goes through a proxy, whatever
+`http_proxy` and `no_proxy` say. *Since 1.23.2. Before that a container with
+`http_proxy` set sent the probe to the proxy and reported unhealthy.*
+
 ```bash
 docker inspect --format '{{.State.Health.Status}}' <container>
 ```

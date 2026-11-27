@@ -9,8 +9,9 @@ package names for your distribution.
 ## Requirements
 
 - **PHP 8.3 or newer** (8.5 recommended) with `pdo_mysql`, `mbstring`, `intl`,
-  `bcmath`, `xml`, `curl`, `zip`, `gd`, `opcache`. Use 8.5.12, 8.4.27, 8.3.36
-  or later: older builds have two critical remote code execution bugs
+  `bcmath`, `xml`, `curl`, `zip`, `gd`, `opcache`. Use 8.5.13, 8.4.28, 8.3.37
+  or later, the 2026-11-19 security releases. Builds before 8.5.12, 8.4.27
+  and 8.3.36 also have two critical remote code execution bugs
   (CVE-2026-109618, CVE-2026-109619).
 - **Composer**
 - **MySQL 8** or **MariaDB 10.6+**
