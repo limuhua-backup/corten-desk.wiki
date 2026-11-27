@@ -16,6 +16,7 @@ translated.
 | Português (Brasil) | `pt_BR` |
 | Русский | `ru` |
 | Slovenčina | `sk` |
+| Українська | `uk` |
 | 简体中文 | `zh_CN` |
 
 ## Choosing a language
@@ -41,8 +42,9 @@ the same form of address, so the console and the client read alike.
 
 Hungarian and German were contributed by
 [samu112](https://github.com/samu112) (#111), and Slovak, since 1.21.0, by
-[Vaso73](https://github.com/Vaso73) (#141). The others are new in 1.16.0 and
-have not been reviewed by native speakers yet. Corrections are welcome as an
+[Vaso73](https://github.com/Vaso73) (#141), and Ukrainian, since 1.24.0, by
+[bigvovan](https://github.com/bigvovan) (#187). The others are new in 1.16.0
+and have not been reviewed by native speakers yet. Corrections are welcome as an
 issue or a pull request.
 
 The strings live in `lang/<code>/*.php`, one file per screen, with English in
@@ -52,7 +54,7 @@ The strings live in `lang/<code>/*.php`, one file per screen, with English in
    `:placeholder` as it is.
 2. Plural strings separate their forms with `|`. Write as many forms as your
    language needs: one for Chinese, Japanese, Korean and Turkish, three for
-   Russian, Polish, Czech and Slovak, two for most others.
+   Russian, Ukrainian, Polish, Czech and Slovak, two for most others.
 3. Add the code and the language's own name to `User::LOCALES` in
    `app/Models/User.php`.
 4. Run `php artisan lang:check`. It reports missing or extra keys, changed
