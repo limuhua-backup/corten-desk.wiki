@@ -154,7 +154,7 @@ server {
     location ~ \.php$ {
         include snippets/fastcgi-php.conf;
         fastcgi_pass unix:/run/php/php8.5-fpm.sock;
-        fastcgi_read_timeout 300s;   # copying and hashing a large upload
+        fastcgi_read_timeout 3600s;  # hashing a large upload
     }
 
     location ~ /\.(?!well-known).* {
@@ -204,6 +204,7 @@ php-fpm:
 ; /etc/php/8.4/fpm/conf.d/99-cortendesk.ini
 upload_max_filesize = 528M
 post_max_size = 528M
+max_input_time = 3600
 ```
 
 See [Client downloads](Client-Downloads#size-limits).
@@ -344,3 +345,7 @@ then clear the stuck locks once:
 **Uploads of large installers fail with 413 or an empty error.** nginx
 `client_max_body_size` or PHP `upload_max_filesize`/`post_max_size` is below
 the file size. See step 6.
+
+**A large installer reaches 100% and then fails.** PHP ran out of time or the
+disk ran out of scratch space. See
+[Client downloads](Client-Downloads#large-files).

@@ -63,7 +63,7 @@ What the console does, and how to set each part up.
 | [Single sign-on (OIDC)](Single-Sign-On-(OIDC)) | Console and RustDesk client sign-in through your identity provider |
 | [SSO provider examples](SSO-Provider-Examples) | Step-by-step setup for Entra ID, Keycloak, Google Workspace and Authentik |
 | [Audit logs](Audit-Logs) | Connections, session notes, file transfers, logins, alarms, console actions |
-| [Languages](Languages) | The console in 13 languages, how each user picks one, and how to correct or add a translation |
+| [Languages](Languages) | The console in 14 languages, how each user picks one, and how to correct or add a translation |
 | [Email, invitations and password reset](Email-and-Invitations) | SMTP, inviting users, self-service reset, sign-in codes |
 | [Automation API](Automation-API) | Scoped bearer tokens, the REST API, and `--assign` for unattended rollout |
 | [Dashboard and active sessions](Dashboard-and-Active-Sessions) | Live stats, charts, and ending a session from the console |

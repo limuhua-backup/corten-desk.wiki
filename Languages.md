@@ -16,6 +16,7 @@ translated.
 | Português (Brasil) | `pt_BR` |
 | Русский | `ru` |
 | Slovenčina | `sk` |
+| Türkçe | `tr` |
 | Українська | `uk` |
 | 简体中文 | `zh_CN` |
 
@@ -42,8 +43,9 @@ the same form of address, so the console and the client read alike.
 
 Hungarian and German were contributed by
 [samu112](https://github.com/samu112) (#111), and Slovak, since 1.21.0, by
-[Vaso73](https://github.com/Vaso73) (#141), and Ukrainian, since 1.24.0, by
-[bigvovan](https://github.com/bigvovan) (#187). The others are new in 1.16.0
+[Vaso73](https://github.com/Vaso73) (#141). Ukrainian, since 1.24.0, is by
+[bigvovan](https://github.com/bigvovan) (#187), and Turkish, since 1.24.0, by
+[alperentpzz](https://github.com/alperentpzz) (#197). The others are new in 1.16.0
 and have not been reviewed by native speakers yet. Corrections are welcome as an
 issue or a pull request.
 

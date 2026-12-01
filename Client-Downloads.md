@@ -57,6 +57,35 @@ day. *Since 1.23.2. Before that the window was one hour whatever the limit, so
 a multi-gigabyte upload on a slow line failed after it had sent everything.*
 A reverse proxy in front needs timeouts that allow the same.
 
+## Large files
+
+A multi-gigabyte upload needs scratch space while it arrives: nginx buffers
+it, PHP writes it to a temporary file, and the console keeps it until you press
+Save. *Since 1.24.0* the Docker image keeps all of that in
+`.incoming` inside the downloads folder (`/data/downloads/.incoming`), so it
+uses the data volume and Save moves the file instead of copying it. Free space
+of about three times the file is enough. Before 1.24.0 the copies went into the
+container's own layer and a full Docker disk made the upload fail at 100% with
+nothing in the log.
+
+A reverse proxy in front buffers the upload once more by default. On nginx
+(Nginx Proxy Manager, NPMplus) turn that off for the console and allow a long
+wait, or the progress bar sits at 100% while the proxy forwards the file:
+
+```nginx
+proxy_request_buffering off;
+proxy_read_timeout 3600s;
+proxy_send_timeout 3600s;
+```
+
+If an upload still fails, the reason is in the container log
+(`docker logs cortendesk`) and in the proxy's error log. Check free space with
+`docker exec cortendesk df -h / /data`.
+
+A manual install: set `max_input_time = 3600` in php.ini, and set
+`CORTENDESK_UPLOAD_TMP` in `.env` to a folder on the same disk as the downloads
+folder (writable by the PHP user) so Save moves the file.
+
 ## Related
 
 - [Settings reference](Settings-Reference)

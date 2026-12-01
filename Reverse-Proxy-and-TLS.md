@@ -201,7 +201,8 @@ server {
     ssl_certificate     /etc/letsencrypt/live/console.example.com/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/console.example.com/privkey.pem;
 
-    client_max_body_size 64m;
+    # Client installer uploads: at least CORTENDESK_DOWNLOADS_MAX_MB plus a few MB.
+    client_max_body_size 528m;
 
     location / {
         proxy_pass http://127.0.0.1:8080;
@@ -366,6 +367,9 @@ check `RUSTDESK_WS_HOST` and the firewall on the RustDesk server.
 
 **Web-client sessions drop after about a minute of inactivity.** The proxy's
 read timeout. nginx defaults to 60s; raise `proxy_read_timeout` on `/ws/`.
+
+**A large installer upload fails.** The proxy's body size limit, timeout or
+buffering. See [Client downloads](Client-Downloads#large-files).
 
 **Sign-in redirects back to the login page.** `X-Forwarded-Proto` is not getting
 through or the proxy is not trusted. Confirm `APP_URL` is `https://`.
