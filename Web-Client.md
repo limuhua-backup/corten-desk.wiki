@@ -77,6 +77,13 @@ Since 1.8.0, session controls matching the desktop client:
 device: mouse, keyboard, clipboard sends and the remote terminal. Turning it on
 closes an open terminal. The picture, audio and voice calls carry on.
 
+**Custom scale**, in the toolbar's scale menu, draws the remote screen at 25 to
+400 % of its own pixels. Set it with the slider or type a number. 100 % is one
+remote pixel per screen pixel, whatever the display scaling or browser zoom. On
+a narrow window it is under **More options**, and on a touch screen it follows
+the pinch zoom. It is remembered like the other display settings. *Since
+1.24.0*, contributed by [jvengin](https://github.com/jvengin) (#202).
+
 For touch screens the dock at the bottom has two input modes. In **Pointer**
 mode a touch acts as a pressed mouse button. In **Touch** mode a drag moves the
 cursor, a tap clicks and a long press right-clicks.
@@ -160,8 +167,9 @@ lock when the session ends and gets no confirmation back.
 *Since 1.11.0.*
 
 Display and media choices carry over to the next session: image quality
-(including custom quality), FPS and adaptive FPS, codec, scale mode, the remote
-cursor options, text clipboard, and audio (receive, mute and volume). They are
+(including custom quality), FPS and adaptive FPS, codec, scale mode and custom
+scale, the remote cursor options, text clipboard, and audio (receive, mute and
+volume). They are
 stored in the browser and apply to every device, not one at a time.
 
 **Reset settings to defaults**, at the bottom of the **More options** menu, puts
